@@ -1,26 +1,156 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalle del producto | AgriMarket</title>
-    <link rel="stylesheet" href="../css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detalle de producto en AgriMarket Soacha–Sibaté.">
+  <title>Detalle del producto | AgriMarket</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/detalle-producto.css">
+  <link rel="stylesheet" href="../css/menu-cuenta.css">
+  <link rel="stylesheet" href="../css/detalle-producto-movil.css">
 </head>
 <body>
-    <header>
-        <h1>Detalle del producto</h1>
-        <nav>
-            <a href="../index.html">Inicio</a>
-            <a href="catalogo.html">Catálogo</a>
-            <a href="login.html">Iniciar sesión</a>
-        </nav>
-    </header>
+  <header class="site-header catalog-header detail-mobile-header">
+    <a class="brand" href="../index.html" aria-label="AgriMarket - Inicio">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M19.7 4.3C14.7 4 9.9 5.2 7 8.1c-2.6 2.6-2.7 6.1-2.5 8.1 2.2-4.2 5.8-6.7 10.9-8.4-4.3 2.2-7.5 5.3-9.2 9.6-.6 1.5-.9 2.8-1 3.8h2.1c.2-1.2.5-2.4 1-3.6 5.7.2 9.8-2.5 11.2-7.7.6-2.2.4-4.3.2-5.6Z"/></svg>
+      </span>
+      <span class="brand-name"><span class="brand-dark">Agri</span><span class="brand-green">Market</span></span>
+    </a>
 
-    <main>
-        <p>Pantalla base de Detalle del producto. Aquí construiremos la interfaz basada en Figma.</p>
-    </main>
+    <nav class="main-nav catalog-nav" aria-label="Navegación principal">
+      <a href="../index.html">Inicio</a>
+      <a class="active" href="catalogo.html">Productos</a>
+      <a href="catalogo.html#categorias">Categorías</a>
+      <a href="solicitudes.html">Mis solicitudes</a>
+    </nav>
 
-    <script src="../js/storage.js"></script>
-    <script src="../js/productos.js"></script>
+    <a class="profile-link" href="login.html" aria-label="Perfil de usuario">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0-7a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm0 9c-4.4 0-8 2.5-8 5.5V22h2v-2.5c0-2.1 2.7-3.5 6-3.5s6 1.4 6 3.5V22h2v-2.5c0-3-3.6-5.5-8-5.5Z"/>
+      </svg>
+    </a>
+  </header>
+
+  <main class="product-detail-shell">
+    <nav class="breadcrumbs" aria-label="Migas de pan">
+      <a href="catalogo.html">Productos</a>
+      <span>/</span>
+      <a id="breadcrumb-category" href="catalogo.html">Tubérculos</a>
+      <span>/</span>
+      <span id="breadcrumb-product">Papa criolla</span>
+    </nav>
+
+    <section class="product-detail-grid">
+      <div class="product-gallery-card">
+        <div class="main-product-image">
+          <img id="main-product-image" src="../assets/img/detalle/papa-principal.jpg" alt="Papa criolla">
+        </div>
+
+        <div id="product-thumbnails" class="product-thumbnails">
+          <button class="thumb active" type="button" data-image="../assets/img/detalle/papa-principal.jpg">
+            <img src="../assets/img/detalle/papa-canasta.jpg" alt="Papa criolla en canasta">
+          </button>
+          <button class="thumb" type="button" data-image="../assets/img/detalle/papa-canasta-2.jpg">
+            <img src="../assets/img/detalle/papa-canasta-2.jpg" alt="Papa criolla cosechada">
+          </button>
+          <button class="thumb" type="button" data-image="../assets/img/detalle/cultivo-local.jpg">
+            <img src="../assets/img/detalle/cultivo-local.jpg" alt="Cultivo agrícola local">
+          </button>
+        </div>
+
+        <p id="local-product-note" class="local-product-note">
+          Producto cultivado localmente en Soacha y Sibaté.
+        </p>
+      </div>
+
+      <div class="product-info-card">
+        <div class="product-title-row">
+          <div>
+            <h1 id="detail-product-name">Papa criolla</h1>
+            <div id="detail-product-price" class="detail-price">$4.500/kg</div>
+            <p class="detail-category">Categoría: <span id="detail-product-category">Tubérculos</span></p>
+          </div>
+          <span id="availability-badge" class="availability-badge">Disponible</span>
+        </div>
+
+        <section class="detail-description">
+          <h2>Descripción</h2>
+          <p id="detail-product-description">
+            Papa criolla fresca, cosechada localmente en Soacha y Sibaté.
+            Ideal para preparaciones tradicionales y compra directa al productor.
+          </p>
+        </section>
+
+        <section class="producer-card">
+          <img id="producer-avatar" src="../assets/img/detalle/marta-rojas.png" alt="Marta Lucía Rojas">
+          <div class="producer-copy">
+            <h2 id="producer-name">Marta Lucía Rojas</h2>
+            <p id="producer-role">Productora agrícola</p>
+            <div class="producer-location">
+              <span aria-hidden="true">📍</span>
+              <span id="producer-location">Sibaté, Cundinamarca</span>
+            </div>
+            <span id="producer-local-badge" class="local-producer-badge">🌳&nbsp; Productora Local</span>
+          </div>
+        </section>
+
+        <a id="producer-profile-link" class="producer-profile-button" href="productor.html">
+          <span class="profile-mini-icon" aria-hidden="true">♙</span>
+          <span>Ver perfil</span>
+          <span aria-hidden="true">›</span>
+        </a>
+
+        <div class="quantity-block">
+          <label for="quantity-value">Cantidad (<span id="quantity-unit-label">kg</span>)</label>
+          <div class="quantity-control">
+            <button id="decrease-quantity" type="button" aria-label="Disminuir cantidad">−</button>
+            <output id="quantity-value">1</output>
+            <button id="increase-quantity" type="button" aria-label="Aumentar cantidad">+</button>
+          </div>
+        </div>
+
+        <div class="detail-actions">
+          <button id="request-purchase" class="btn btn-primary detail-request-button" type="button">
+            Solicitar compra
+          </button>
+          <a class="btn detail-back-button" href="catalogo.html">Volver</a>
+        </div>
+
+        <div id="purchase-feedback" class="purchase-feedback" role="status" aria-live="polite" hidden>
+          Solicitud registrada correctamente.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/productos.js"></script>
+  <script src="../js/detalle-producto.js"></script>
+  <script src="../js/menu-cuenta-consumidor.js"></script>
+  <script>
+    // Reutilizar el menú de cuenta sin alterar su gestión de sesión.
+    (() => {
+      const header = document.querySelector('.detail-mobile-header');
+      const trigger = header?.querySelector('.ag-account-trigger');
+      const panel = header?.querySelector('.ag-account-panel');
+      if (!trigger || !panel) return;
+      trigger.insertAdjacentHTML('beforeend', '<svg class="ag-mobile-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>');
+      const navigation = document.createElement('div');
+      navigation.className = 'ag-mobile-navigation';
+      header.querySelectorAll('.catalog-nav a').forEach(link => {
+        const copy = link.cloneNode(true);
+        copy.className = 'ag-account-option';
+        copy.addEventListener('click', () => {
+          panel.hidden = true;
+          trigger.setAttribute('aria-expanded', 'false');
+        });
+        navigation.append(copy);
+      });
+      panel.querySelector('.ag-account-info').after(navigation);
+    })();
+  </script>
+  <script src="../js/menu-cuenta.js"></script>
 </body>
 </html>

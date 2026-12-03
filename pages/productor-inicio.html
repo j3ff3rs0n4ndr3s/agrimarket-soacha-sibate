@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel principal del productor en AgriMarket Soacha–Sibaté.">
+  <title>Panel del productor | AgriMarket</title>
+  <link rel="stylesheet" href="../css/productor-inicio.css">
+  <link rel="stylesheet" href="../css/menu-cuenta.css">
+  <link rel="stylesheet" href="../css/productor-movil.css">
+</head>
+<body>
+  <header class="producer-header">
+    <a class="producer-brand" href="productor-inicio.html" aria-label="AgriMarket - Inicio productor">
+      <svg class="brand-leaf" viewBox="54 50 20 22" aria-hidden="true">
+  <path d="M73.1988 53.4265C71.0938 51.7445 67.8535 50.74 64.5307 50.74C60.4218 50.74 57.0733 52.2526 55.3455 54.8905C54.534 56.1284 54.085 57.5962 54.0108 59.25C53.9451 60.7228 54.1798 62.3522 54.708 64.1048C56.5111 58.4032 61.5484 53.9398 67.356 53.9398C67.356 53.9398 61.9221 55.4473 58.5054 60.1186C57.7252 61.1774 57.0994 62.3533 56.6487 63.607C55.6842 66.0302 55.1877 68.632 55.1886 71.26H57.622C57.622 71.26 57.2521 68.8094 57.8946 65.9921C58.8448 66.134 59.8029 66.2098 60.7624 66.2192C63 66.2192 64.5903 65.7086 65.7694 64.6129C66.8256 63.6314 67.4083 62.3113 68.0251 60.9154C68.967 58.7816 70.0339 56.3645 73.1331 54.4978C73.2205 54.4453 73.2942 54.3706 73.3476 54.2806C73.4008 54.1906 73.4322 54.088 73.4386 53.9821C73.4452 53.8762 73.4266 53.7703 73.3848 53.6737C73.3429 53.5772 73.279 53.4933 73.1988 53.4291V53.4265Z" fill="#2E7D32"/>
+</svg>
+      <span><b>Agri</b><strong>Market</strong></span>
+    </a>
+
+    <nav class="producer-nav">
+      <a class="active" href="productor-inicio.html">Inicio</a>
+      <a id="top-products-link" href="#">Mis productos</a>
+      <a id="top-requests-link" href="#">Solicitudes</a>
+      <a id="top-profile-link" href="#">Perfil</a>
+    </nav>
+
+    <div class="producer-user-icon ag-account">
+      <button class="ag-account-trigger" type="button" aria-label="Menú de cuenta y navegación" aria-expanded="false" aria-controls="ag-account-panel"><svg aria-hidden="true" viewBox="0 0 32 32">
+        <circle cx="16" cy="10" r="5.6"></circle>
+        <path d="M6.5 27c.5-5.2 4.3-8.1 9.5-8.1S25 21.8 25.5 27"></path>
+      </svg><svg class="ag-mobile-menu-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div id="ag-account-panel" class="ag-account-panel" hidden>
+        <div class="ag-account-info"><strong id="ag-account-name">Mi cuenta</strong><small id="ag-account-role">Productor</small></div>
+        <div class="ag-mobile-navigation" role="group" aria-label="Navegación del productor">
+          <a class="ag-account-option" href="productor-inicio.html" aria-current="page">Inicio</a>
+          <a class="ag-account-option" href="mis-productos.html">Mis productos</a>
+          <a class="ag-account-option" href="publicar-producto.html">Publicar producto</a>
+          <a class="ag-account-option" href="solicitudes-recibidas.html">Solicitudes recibidas</a>
+        </div>
+        <a href="perfil.html" class="ag-account-option"><span aria-hidden="true">⚙</span> Mi perfil y configuración</a>
+        <button class="ag-account-option ag-account-logout" type="button"><span aria-hidden="true">↪</span> Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="producer-page">
+    <section class="producer-title-row">
+      <div>
+        <h1>Hola, <span id="producer-full-name">Productor</span></h1>
+        <p>Gestiona tus productos, solicitudes y disponibilidad desde un solo lugar.</p>
+      </div>
+
+      <button id="publish-product-top" class="publish-product-button" type="button">
+        Publicar producto
+      </button>
+    </section>
+
+    <div class="producer-dashboard-grid">
+      <aside class="producer-side-panel">
+        <div class="side-menu">
+          <div class="side-brand">
+            <svg class="brand-leaf" viewBox="54 50 20 22" aria-hidden="true">
+  <path d="M73.1988 53.4265C71.0938 51.7445 67.8535 50.74 64.5307 50.74C60.4218 50.74 57.0733 52.2526 55.3455 54.8905C54.534 56.1284 54.085 57.5962 54.0108 59.25C53.9451 60.7228 54.1798 62.3522 54.708 64.1048C56.5111 58.4032 61.5484 53.9398 67.356 53.9398C67.356 53.9398 61.9221 55.4473 58.5054 60.1186C57.7252 61.1774 57.0994 62.3533 56.6487 63.607C55.6842 66.0302 55.1877 68.632 55.1886 71.26H57.622C57.622 71.26 57.2521 68.8094 57.8946 65.9921C58.8448 66.134 59.8029 66.2098 60.7624 66.2192C63 66.2192 64.5903 65.7086 65.7694 64.6129C66.8256 63.6314 67.4083 62.3113 68.0251 60.9154C68.967 58.7816 70.0339 56.3645 73.1331 54.4978C73.2205 54.4453 73.2942 54.3706 73.3476 54.2806C73.4008 54.1906 73.4322 54.088 73.4386 53.9821C73.4452 53.8762 73.4266 53.7703 73.3848 53.6737C73.3429 53.5772 73.279 53.4933 73.1988 53.4291V53.4265Z" fill="#2E7D32"/>
+</svg>
+            <div>
+              <strong>Agri<span>Market</span></strong>
+              <small>Soacha–Sibaté</small>
+            </div>
+          </div>
+
+          <nav class="side-links">
+            <a class="active" href="productor-inicio.html">
+              <span class="side-icon">
+                <svg viewBox="0 0 32 32"><path d="M5 14 16 5l11 9v13h-8v-8h-6v8H5V14Z"></path></svg>
+              </span>
+              <b>Inicio</b>
+            </a>
+
+            <a id="side-requests-link" href="#">
+              <span class="side-icon muted">
+                <svg viewBox="0 0 32 32"><rect x="8" y="5" width="16" height="22" rx="2"></rect><path d="M12 11h8M12 16h8M12 21h6"></path></svg>
+              </span>
+              <span>Mis solicitudes</span>
+            </a>
+
+            <a id="side-profile-link" href="#">
+              <span class="side-icon muted">
+                <svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="5.5"></circle><path d="M6 27c.5-5.2 4.4-8.3 10-8.3S25.5 21.8 26 27"></path></svg>
+              </span>
+              <span>Mi perfil</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="side-welcome">
+          <h2>¡Hola, <span id="producer-first-name">Productor</span>!</h2>
+          <p>Aquí puedes gestionar<br>tus productos y solicitudes.</p>
+
+          <div class="side-action-card active">
+            <span class="mini-icon green">
+              <svg viewBox="0 0 32 32"><rect x="9" y="5" width="14" height="22" rx="2"></rect><path d="M13 11h6M13 16h6M13 21h5"></path></svg>
+            </span>
+            <b>Inicio</b>
+          </div>
+
+          <button id="side-card-requests" class="side-action-card" type="button">
+            <span class="mini-icon orange">
+              <svg viewBox="0 0 32 32"><rect x="9" y="5" width="14" height="22" rx="2"></rect><circle cx="16" cy="14" r="2"></circle></svg>
+            </span>
+            <b>Solicitudes</b>
+          </button>
+
+          <button id="side-card-profile" class="side-action-card" type="button">
+            <span class="mini-icon blue">
+              <svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="5.5"></circle><path d="M6 27c.5-5.2 4.4-8.3 10-8.3S25.5 21.8 26 27"></path></svg>
+            </span>
+            <b>Visitas al perfil</b>
+          </button>
+        </div>
+      </aside>
+
+      <section class="producer-main-area">
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon">
+              <svg viewBox="0 0 32 32"><path d="M8 11h16l2 16H6l2-16Z"></path><path d="M12 11V8a4 4 0 0 1 8 0v3"></path></svg>
+            </span>
+            <div>
+              <strong class="green-number" id="stat-published">0</strong>
+              <p>Productos publicados</p>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon">
+              <svg viewBox="0 0 32 32"><path d="M6 7h3l2 13h13l3-9H10"></path><circle cx="13" cy="25" r="1.8"></circle><circle cx="23" cy="25" r="1.8"></circle></svg>
+            </span>
+            <div>
+              <strong class="blue-number" id="stat-requests">0</strong>
+              <p>Solicitudes disponibles</p>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon">
+              <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"></circle><path d="M11 16h10"></path></svg>
+            </span>
+            <div>
+              <strong class="red-number" id="stat-soldout">0</strong>
+              <p>Producto agotado</p>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon">
+              <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"></circle><path d="M16 9v8l5 3"></path></svg>
+            </span>
+            <div>
+              <strong class="orange-number" id="stat-pending">0</strong>
+              <p>Solicitudes pendientes</p>
+            </div>
+          </article>
+        </div>
+
+        <section class="quick-actions-section">
+          <h2>Acciones rápidas</h2>
+
+          <div class="quick-actions-grid">
+            <button id="quick-publish" class="quick-action" type="button">
+              <span class="quick-icon">
+                <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"></circle><path d="M16 11v10M11 16h10"></path></svg>
+              </span>
+              <div><b>Publicar producto</b><small>Abrir</small></div>
+            </button>
+
+            <button id="quick-manage" class="quick-action" type="button">
+              <span class="quick-icon">
+                <svg viewBox="0 0 32 32"><path d="m7 24 2-7L21 5l6 6-12 12-8 1Z"></path></svg>
+              </span>
+              <div><b>Gestionar productos</b><small>Abrir</small></div>
+            </button>
+
+            <button id="quick-requests" class="quick-action" type="button">
+              <span class="quick-icon">
+                <svg viewBox="0 0 32 32"><path d="M6 7h3l2 13h13l3-9H10"></path><circle cx="13" cy="25" r="1.8"></circle><circle cx="23" cy="25" r="1.8"></circle></svg>
+              </span>
+              <div><b>Ver solicitudes</b><small>Abrir</small></div>
+            </button>
+
+            <button id="quick-profile" class="quick-action" type="button">
+              <span class="quick-icon">
+                <svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="5.5"></circle><path d="M6 27c.5-5.2 4.4-8.3 10-8.3S25.5 21.8 26 27"></path></svg>
+              </span>
+              <div><b>Mi perfil</b><small>Abrir</small></div>
+            </button>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <div id="producer-notice" class="producer-notice" hidden></div>
+  </main>
+
+  <script src="../js/productos.js"></script>
+  <script src="../js/productor-inicio-v2.js"></script>
+  <script src="../js/menu-cuenta.js" defer></script>
+</body>
+</html>

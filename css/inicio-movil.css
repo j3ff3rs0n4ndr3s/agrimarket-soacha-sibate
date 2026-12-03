@@ -1,0 +1,59 @@
+/* Página principal: Figma móvil 390 × 844. Solo afecta al inicio. */
+.ag-home .home-mobile-menu, .ag-home .home-mobile-intro { display: none; }
+@media (max-width: 600px) {
+  body.ag-home { min-width: 0; }
+  body.ag-home header.site-header:not(.catalog-header) {
+    position: relative; z-index: 5; width: calc(100% - 28px); min-height: 52px;
+    height: auto; margin: 12px auto 0; padding: 3px 12px;
+    grid-template-columns: minmax(0, 1fr) 44px; gap: 4px; border-radius: 10px;
+  }
+  body.ag-home header.site-header > a.brand { font-size: 16px; gap: 9px; color: #1b5e20; letter-spacing: 0; }
+  body.ag-home header.site-header .brand-dark, body.ag-home header.site-header .brand-green { color: #1b5e20; }
+  body.ag-home header.site-header .brand-icon { width: 19px; height: 20px; flex: 0 0 19px; }
+  body.ag-home header.site-header > nav.main-nav, body.ag-home header.site-header > .header-actions { display: none; }
+  body.ag-home .home-mobile-menu { display: block; grid-column: 2; grid-row: 1; justify-self: end; position: relative; }
+  body.ag-home .home-mobile-menu summary { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; color: var(--ag-green); list-style: none; border-radius: 50%; }
+  body.ag-home .home-mobile-menu summary::-webkit-details-marker { display: none; }
+  body.ag-home .home-mobile-menu[open] summary { background: #e8f5e9; }
+  body.ag-home .home-mobile-menu summary:focus-visible { outline: 2px solid var(--ag-green); outline-offset: 2px; }
+  body.ag-home .home-mobile-links { position: absolute; right: 0; top: calc(100% + 5px); width: min(288px, calc(100vw - 48px)); max-height: calc(100dvh - 85px); overflow: auto; padding: 6px; border: 1px solid var(--ag-border); border-radius: 10px; background: #fff; box-shadow: 0 10px 24px #26323820; }
+  body.ag-home .home-mobile-links a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+  body.ag-home .home-mobile-links a:hover, body.ag-home .home-mobile-links a:focus-visible { background: #eef7ef; }
+  body.ag-home .home-mobile-links a[aria-current] { color: var(--ag-green); font-weight: 700; }
+  body.ag-home .page-shell { display: flex; flex-direction: column; width: calc(100% - 40px); max-width: 100%; margin: 24px auto 36px; }
+  body.ag-home .hero { order: 0; min-height: 0; display: flex; flex-direction: column; align-items: stretch; padding: 0; gap: 18px; background: transparent; border-radius: 0; }
+  body.ag-home .hero h1 { margin: 0 0 6px; font-size: 24px; line-height: 1.2; letter-spacing: -.35px; font-weight: 750; max-width: none; }
+  body.ag-home .hero h1 br { display: none; }
+  body.ag-home .hero h1 span { color: inherit; }
+  body.ag-home .hero-copy { padding: 0; }
+  body.ag-home .hero-copy > p { font-size: 12px; line-height: 1.45; }
+  body.ag-home .home-desktop-intro { display: none; }
+  body.ag-home .home-mobile-intro { display: inline; }
+  body.ag-home .hero-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  body.ag-home .hero-actions .btn { width: 100%; min-height: 44px; justify-content: flex-start; padding: 8px 13px; font-size: 13px; border-radius: 8px; }
+  /* La acción de registro sigue disponible en el menú; Figma solo muestra el CTA principal. */
+  body.ag-home .hero-actions .btn-outline { display: none; }
+  body.ag-home .hero-media { height: 142px; border-radius: 12px; }
+  body.ag-home .hero-media img { object-fit: cover; object-position: center; }
+  body.ag-home .featured-products { order: 1; margin-top: 34px; }
+  body.ag-home .section-heading { margin-bottom: 15px; align-items: center; gap: 8px; }
+  body.ag-home .section-heading h2 { font-size: 17px; letter-spacing: -.2px; }
+  body.ag-home .section-heading a { margin: 0; font-size: 12px; }
+  body.ag-home .product-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  body.ag-home .product-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 4px 12px; padding: 12px; border-radius: 10px; align-items: center; }
+  body.ag-home .product-content { display: contents; }
+  body.ag-home .product-content h3 { grid-column: 1/-1; grid-row: 1; margin: 0; font-size: 14px; line-height: 1.25; }
+  body.ag-home .product-content strong { grid-column: 1/-1; grid-row: 2; font-size: 12px; font-weight: 600; color: var(--ag-muted); }
+  body.ag-home .product-card > img { grid-column: 1; grid-row: 3/5; width: 64px; height: 60px; border-radius: 6px; object-fit: cover; }
+  body.ag-home .product-content p { grid-column: 2; grid-row: 3; margin: 0; font-size: 11px; color: var(--ag-muted); overflow-wrap: anywhere; }
+  body.ag-home .product-actions { grid-column: 2; grid-row: 4; display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 6px; }
+  body.ag-home .product-button { min-height: 44px; height: auto; padding: 5px 6px; font-size: 12px; text-align: center; line-height: 1.2; border-radius: 8px; }
+  body.ag-home .favorite { min-height: 44px; width: 44px; font-size: 25px; border-radius: 8px; }
+  body.ag-home .benefits { order: 2; margin-top: 28px; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+  body.ag-home .benefit-card { min-height: 0; padding: 14px; gap: 12px; border-radius: 10px; }
+  body.ag-home .benefit-icon { width: 42px; height: 42px; }
+  body.ag-home .benefit-icon svg { width: 23px; height: 23px; }
+  body.ag-home .benefit-card h2 { font-size: 14px; margin-bottom: 5px; }
+  body.ag-home .benefit-card p { font-size: 12px; }
+  body.ag-home .benefit-card p br { display: none; }
+}

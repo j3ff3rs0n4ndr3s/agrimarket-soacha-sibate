@@ -1,12 +1,14 @@
+@import url("./agrimarket-ui.css");
+
 :root {
-  --green: #2e7d32;
+  --green: var(--ag-green);
   --green-action: #2f8f39;
   --green-soft: #eef7ef;
-  --text: #263238;
-  --muted: #607d8b;
-  --surface: #ffffff;
-  --background: #f7f9f7;
-  --border: #e0e0e0;
+  --text: var(--ag-text);
+  --muted: var(--ag-muted);
+  --surface: var(--ag-surface);
+  --background: var(--ag-bg);
+  --border: var(--ag-border);
   --radius-lg: 22px;
   --radius-md: 15px;
 }
@@ -22,7 +24,7 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--ag-font);
   color: var(--text);
   background: var(--background);
 }
@@ -119,7 +121,7 @@ a {
   align-items: center;
   justify-content: center;
   border: 2px solid transparent;
-  border-radius: 11px;
+  border-radius: var(--ag-radius-button);
   font: inherit;
   font-size: 19px;
   line-height: 1;

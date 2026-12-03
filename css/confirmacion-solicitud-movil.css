@@ -1,0 +1,33 @@
+/* Pantalla 08: confirmación móvil, según Figma. */
+body .confirmation-mobile-header .ag-mobile-menu-icon,
+body .confirmation-mobile-header .ag-mobile-navigation,
+body .confirmation-mobile-note,
+body .confirmation-mobile-return {display:none;}
+@media (max-width:600px) {
+  body header.confirmation-header.confirmation-mobile-header {width:calc(100% - 28px);min-height:52px;height:auto;margin:12px auto 0;padding:3px 12px;border-radius:10px;grid-template-columns:minmax(0,1fr) 44px;gap:4px;}
+  body header.confirmation-mobile-header > a.confirmation-brand {font-size:16px;gap:9px;color:#1b5e20;}
+  body .confirmation-mobile-header .confirmation-brand :is(b,strong) {color:#1b5e20;}
+  body .confirmation-mobile-header .brand-leaf {width:19px;height:20px;flex:0 0 19px;}
+  body header.confirmation-mobile-header > nav.confirmation-nav {display:none;}
+  body header.confirmation-mobile-header > .confirmation-user-icon {justify-self:end;width:44px;height:44px;}
+  body .confirmation-mobile-header .ag-account-trigger > svg:not(.ag-mobile-menu-icon) {display:none;}
+  body .confirmation-mobile-header .ag-account-trigger > svg.ag-mobile-menu-icon {display:block;width:22px;height:22px;stroke-width:2;fill:none;stroke:currentColor;}
+  body .confirmation-mobile-header .ag-mobile-navigation {display:block;border-bottom:1px solid var(--ag-border);padding-bottom:5px;margin-bottom:5px;}
+  body .confirmation-mobile-header .ag-account-panel {width:min(290px,calc(100vw - 40px));max-height:calc(100dvh - 84px);overflow:auto;}
+  body .confirmation-mobile-header .ag-account-option {min-height:44px;}
+  body .confirmation-shell {width:calc(100% - 40px);min-height:0;margin:24px auto 36px;display:block;}
+  body .confirmation-card {display:flex;flex-direction:column;align-items:stretch;width:100%;padding:0;min-height:0;background:transparent;border:0;border-radius:0;text-align:left;}
+  body .confirmation-card h1 {order:0;font-size:24px;line-height:1.25;letter-spacing:-.4px;margin:0;}
+  body .confirmation-message {order:1;margin:6px 0 0;font-size:13px;line-height:1.5;}
+  body .confirmation-message br {display:none;}
+  body .success-icon {order:2;width:100px;height:100px;margin:48px auto 0;}
+  body .success-icon circle {stroke:none;fill:#eef6ef;}
+  body .success-icon path {fill:none;stroke-width:5;}
+  body .confirmation-mobile-note {display:block;order:3;text-align:center;font-size:13px;line-height:1.5;margin:32px 0 0;}
+  body .confirmation-summary {order:4;flex-wrap:wrap;align-items:center;gap:5px 8px;width:100%;margin:18px 0 0;padding:12px;background:#fff;border-radius:9px;font-size:13px;text-align:center;overflow-wrap:anywhere;}
+  body .confirmation-summary[hidden] {display:none;}
+  body .confirmation-actions {order:5;margin:28px 0 0;display:grid;gap:12px;justify-items:stretch;}
+  body .confirmation-actions :is(.primary-action,.secondary-action) {width:100%;min-height:44px;display:flex;align-items:center;justify-content:flex-start;padding:11px 14px;border-radius:8px;font-size:14px;line-height:1.4;font-weight:600;}
+  body .confirmation-actions .confirmation-desktop-return {display:none;}
+  body .confirmation-actions .confirmation-mobile-return {display:flex;color:var(--green);background:#fff;border:1px solid var(--green);}
+}

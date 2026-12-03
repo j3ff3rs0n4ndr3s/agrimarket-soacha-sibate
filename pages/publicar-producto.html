@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Publicar un producto agrícola en AgriMarket Soacha–Sibaté.">
+  <title>Publicar producto | AgriMarket</title>
+  <link rel="stylesheet" href="../css/publicar-producto.css">
+  <link rel="stylesheet" href="../css/menu-cuenta.css">
+  <link rel="stylesheet" href="../css/publicar-producto-movil.css">
+</head>
+<body>
+  <header class="publish-header">
+    <a class="publish-brand" href="productor-inicio.html">
+      <svg class="brand-leaf" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M5.2 20.9C6.5 12.5 12.3 7.3 23.9 6.7C20.7 10.6 16.2 13.8 10.4 15.1C14.3 15.1 18.8 13.8 24.5 10.6C20.7 18.3 14.3 21.6 7.1 22.2L5.2 20.9Z" fill="#2E7D32"/>
+  <path d="M7.1 22.8C9.1 16.4 12.9 12.5 19.4 9.9" fill="none" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+      <span><b>Agri</b><strong>Market</strong></span>
+    </a>
+
+    <nav class="publish-nav">
+      <a href="productor-inicio.html">Inicio</a>
+      <a class="active" href="mis-productos.html">Mis productos</a>
+      <a id="publish-requests-link" href="#">Solicitudes</a>
+      <a id="publish-profile-link" href="#">Perfil</a>
+    </nav>
+
+    <div class="publish-user-icon ag-account">
+      <button class="ag-account-trigger" type="button" aria-label="Menú de cuenta y navegación" aria-expanded="false" aria-controls="ag-account-panel"><svg aria-hidden="true" viewBox="0 0 32 32">
+        <circle cx="16" cy="10" r="5.6"></circle>
+        <path d="M6.5 27c.5-5.2 4.3-8.1 9.5-8.1S25 21.8 25.5 27"></path>
+      </svg><svg class="ag-mobile-menu-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div id="ag-account-panel" class="ag-account-panel" hidden>
+        <div class="ag-account-info"><strong id="ag-account-name">Mi cuenta</strong><small id="ag-account-role">Productor</small></div>
+        <div class="ag-mobile-navigation" role="group" aria-label="Navegación del productor">
+          <a class="ag-account-option" href="productor-inicio.html">Inicio</a>
+          <a class="ag-account-option" href="mis-productos.html">Mis productos</a>
+          <a class="ag-account-option" href="publicar-producto.html" aria-current="page">Publicar producto</a>
+          <a class="ag-account-option" href="solicitudes-recibidas.html">Solicitudes recibidas</a>
+        </div>
+        <a href="perfil.html" class="ag-account-option"><span aria-hidden="true">⚙</span> Mi perfil y configuración</a>
+        <button class="ag-account-option ag-account-logout" type="button"><span aria-hidden="true">↪</span> Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="publish-shell">
+    <section class="publish-heading">
+      <h1 id="publish-title">Publicar nuevo producto</h1>
+      <p>Completa la información para mostrar tu producto en el catálogo.</p>
+    </section>
+
+    <div id="publish-banner" class="publish-banner" hidden>
+      <div>
+        <strong id="publish-banner-title"></strong>
+        <span id="publish-banner-text"></span>
+      </div>
+      <b id="publish-banner-status"></b>
+    </div>
+
+    <section class="publish-main-card">
+      <form id="publish-form" class="product-form" novalidate>
+        <div class="photo-section">
+          <label class="section-label">Fotografía</label>
+
+          <div class="photo-upload-row">
+            <button id="photo-button" class="camera-box" type="button" aria-label="Seleccionar fotografía">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M18 21h7l3-5h9l3 5h7a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6V27a6 6 0 0 1 6-6Z"></path>
+                <circle cx="32" cy="36" r="10"></circle>
+              </svg>
+              <img id="photo-preview" alt="Vista previa de la fotografía" hidden>
+            </button>
+
+            <button id="photo-text-button" class="upload-copy" type="button">
+              <strong>Subir imagen</strong>
+              <span>JPG o PNG</span>
+            </button>
+
+            <input id="product-photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+        </div>
+
+        <label for="product-name">Nombre del producto</label>
+        <input id="product-name" type="text" placeholder="Papa criolla" maxlength="80">
+
+        <div class="two-columns">
+          <label>
+            Precio (COP)
+            <input id="product-price" type="number" inputmode="numeric" min="1" step="100" placeholder="$ 4.500">
+          </label>
+
+          <label>
+            Disponibilidad
+            <select id="product-availability">
+              <option value="disponible">Disponible</option>
+              <option value="agotado">Agotado</option>
+            </select>
+          </label>
+        </div>
+
+        <label for="product-category">Categoría</label>
+        <select id="product-category">
+          <option value="">Seleccione una categoría</option>
+          <option value="frutas">Frutas</option>
+          <option value="verduras">Verduras y hortalizas</option>
+          <option value="tuberculos">Tubérculos</option>
+          <option value="granos">Granos</option>
+          <option value="otros">Otros productos</option>
+        </select>
+
+        <label for="product-description">Descripción</label>
+        <textarea id="product-description" rows="3" maxlength="350" placeholder="Describe tu producto..."></textarea>
+
+        <div id="field-error" class="field-error" hidden>
+          Hay campos obligatorios pendientes.
+        </div>
+
+        <button id="publish-submit" class="publish-button" type="submit">Publicar producto</button>
+      </form>
+
+      <aside class="publish-advice">
+        <h2>Consejos para publicar</h2>
+
+        <ol>
+          <li><b>1</b><span>Usa una fotografía clara del producto.</span></li>
+          <li><b>2</b><span>Escribe un nombre fácil de reconocer.</span></li>
+          <li><b>3</b><span>Indica precio y disponibilidad reales.</span></li>
+          <li><b>4</b><span>Describe brevemente el estado y origen.</span></li>
+        </ol>
+
+        <div class="preview-divider"></div>
+
+        <h3>Vista previa</h3>
+        <div id="live-preview" class="live-preview">
+          Producto · Categoría · $0/kg
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="../js/productos.js"></script>
+  <script src="../js/publicar-producto-v1.js"></script>
+  <script src="../js/menu-cuenta.js" defer></script>
+</body>
+</html>

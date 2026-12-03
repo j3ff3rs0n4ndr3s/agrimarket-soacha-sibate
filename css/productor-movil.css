@@ -1,0 +1,38 @@
+/* Panel del productor — Figma móvil 390 × 844. Mantiene el escritorio. */
+body .producer-header .ag-mobile-menu-icon, body .producer-header .ag-mobile-navigation { display:none; }
+@media (max-width: 600px) {
+  body header.producer-header { width:calc(100% - 28px); min-height:52px; height:auto; margin:12px auto 0; padding:3px 12px; border-radius:10px; grid-template-columns:minmax(0,1fr) 44px; gap:4px; }
+  body header.producer-header > .producer-brand { font-size:16px; gap:9px; color:#1b5e20; }
+  body .producer-header .producer-brand b, body .producer-header .producer-brand strong {color:#1b5e20;}
+  body .producer-header .brand-leaf {width:19px;height:20px;flex-basis:19px;}
+  body header.producer-header > nav.producer-nav {display:none;}
+  body .producer-header .ag-account-trigger > svg:not(.ag-mobile-menu-icon) {display:none;}
+  body .producer-header .ag-account-trigger > svg.ag-mobile-menu-icon {display:block;width:22px;height:22px;stroke-width:2;}
+  body .producer-header .ag-mobile-navigation {display:block;border-bottom:1px solid var(--ag-border);padding-bottom:5px;margin-bottom:5px;}
+  body .producer-header .ag-account-panel {width:min(290px,calc(100vw - 40px));max-height:calc(100dvh - 84px);overflow:auto;}
+  body .producer-header .ag-account-option {min-height:44px;}
+  body .producer-page {width:calc(100% - 40px);max-width:100%;margin:24px auto 40px;}
+  body .producer-title-row {display:block;}
+  body .producer-title-row h1 {font-size:23px;line-height:1.25;letter-spacing:-.3px;overflow-wrap:anywhere;}
+  body .producer-title-row p {font-size:13px;line-height:1.5;margin-top:6px;}
+  /* Las acciones duplicadas de la barra lateral quedan disponibles en el menú y en acciones rápidas. */
+  body .producer-title-row #publish-product-top, body .producer-dashboard-grid .producer-side-panel {display:none;}
+  body .producer-dashboard-grid {display:block;margin-top:32px;}
+  body .producer-main-area {width:100%;}
+  body .producer-main-area .stats-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;}
+  body .producer-main-area .stat-card {width:100%;height:auto;min-height:72px;border-radius:10px;padding:12px 14px;grid-template-columns:1fr;gap:0;}
+  body .producer-main-area .stat-icon {display:none;}
+  body .producer-main-area .stat-card > div {display:flex;flex-direction:column;gap:5px;}
+  body .producer-main-area .stat-card p {order:-1;margin:0;color:var(--ag-text);font-size:13px;font-weight:600;}
+  body .producer-main-area .stat-card strong {font-size:17px;line-height:1.2;}
+  body .quick-actions-section {margin-top:24px;}
+  body .quick-actions-section > h2 {display:none;}
+  body .quick-actions-section .quick-actions-grid {grid-template-columns:minmax(0,1fr);gap:12px;}
+  body .quick-actions-section .quick-action {width:100%;height:auto;min-height:72px;padding:14px;border-radius:10px;grid-template-columns:1fr;gap:0;}
+  body .quick-actions-section .quick-action .quick-icon {display:none;}
+  body .quick-actions-section .quick-action b {font-size:14px;}
+  body .quick-actions-section .quick-action small {color:var(--ag-muted);font-size:12px;margin-top:5px;}
+  body .quick-actions-section #quick-publish {min-height:44px;background:var(--ag-green);color:white;border-color:var(--ag-green);border-radius:8px;}
+  body .quick-actions-section #quick-publish small {display:none;}
+  body .producer-notice {max-width:100%;margin:16px 0 0;}
+}

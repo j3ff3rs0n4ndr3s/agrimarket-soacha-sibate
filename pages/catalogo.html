@@ -6,6 +6,8 @@
   <meta name="description" content="Catálogo de productos agrícolas locales de AgriMarket Soacha–Sibaté.">
   <title>Productos | AgriMarket Soacha–Sibaté</title>
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/menu-cuenta.css">
+  <link rel="stylesheet" href="../css/catalogo-movil.css">
 </head>
 <body>
   <header class="site-header catalog-header">
@@ -37,7 +39,11 @@
     </section>
 
     <div class="catalog-layout">
-      <aside class="filters-panel" aria-label="Filtros del catálogo">
+      <button class="catalog-mobile-filter" type="button" aria-expanded="false" aria-controls="catalog-filters">
+        <span>Filtros: categoría · disponibilidad · precio</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <aside id="catalog-filters" class="filters-panel" aria-label="Filtros del catálogo">
         <h2>Filtros</h2>
 
         <div class="filter-group">
@@ -51,7 +57,7 @@
         <div class="filter-group" id="categorias">
           <h3>Categorías</h3>
           <label class="check-row"><input type="checkbox" name="categoria" value="frutas"> <span>Frutas</span></label>
-          <label class="check-row"><input type="checkbox" name="categoria" value="verduras" checked> <span>Verduras y hortalizas</span></label>
+          <label class="check-row"><input type="checkbox" name="categoria" value="verduras"> <span>Verduras y hortalizas</span></label>
           <label class="check-row"><input type="checkbox" name="categoria" value="tuberculos"> <span>Tubérculos</span></label>
           <label class="check-row"><input type="checkbox" name="categoria" value="granos"> <span>Granos</span></label>
           <label class="check-row"><input type="checkbox" name="categoria" value="otros"> <span>Otros productos</span></label>
@@ -106,5 +112,60 @@
 
   <script src="../js/storage.js"></script>
   <script src="../js/productos.js"></script>
+  <script src="../js/menu-cuenta-consumidor.js"></script>
+  <script>
+    (() => {
+      // Aplica el filtro elegido en Explora por categorías antes del render inicial.
+      const params = new URLSearchParams(location.search);
+      const category = params.get('categoria');
+      const valid = ['frutas','verduras','tuberculos','granos','otros'];
+      if (valid.includes(category)) {
+        document.querySelectorAll('input[name="categoria"]').forEach(input => {
+          input.checked = input.value === category;
+        });
+      }
+      if (params.has('q')) {
+        const query = params.get('q') || '';
+        document.querySelector('#catalog-search').value = query;
+        document.querySelector('#sidebar-search').value = query;
+      }
+      const header = document.querySelector('.catalog-header');
+      const trigger = header?.querySelector('.ag-account-trigger');
+      const panel = header?.querySelector('.ag-account-panel');
+      if (trigger && panel) {
+        trigger.insertAdjacentHTML('beforeend', '<svg class="ag-mobile-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>');
+        const navigation = document.createElement('div');
+        navigation.className = 'ag-mobile-navigation';
+        header.querySelectorAll('.catalog-nav a').forEach(link => {
+          const copy = link.cloneNode(true);
+          copy.className = 'ag-account-option';
+          copy.addEventListener('click', () => {
+            panel.hidden = true;
+            trigger.setAttribute('aria-expanded', 'false');
+            if (copy.getAttribute('href')?.endsWith('#categorias')) setFilters(true);
+          });
+          navigation.append(copy);
+        });
+        panel.querySelector('.ag-account-info').after(navigation);
+      }
+      const toggle = document.querySelector('.catalog-mobile-filter');
+      const filters = document.querySelector('#catalog-filters');
+      const mobile = window.matchMedia('(max-width: 600px)');
+      function setFilters(open) {
+        filters.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      }
+      toggle.addEventListener('click', () => setFilters(!filters.classList.contains('is-open')));
+      document.querySelector('#aplicar-filtros').addEventListener('click', () => {
+        if (mobile.matches) { setFilters(false); toggle.focus({preventScroll:true}); }
+      });
+      function openCategories() {
+        if (location.hash === '#categorias') setFilters(true);
+      }
+      window.addEventListener('hashchange', openCategories);
+      openCategories();
+    })();
+  </script>
+  <script src="../js/menu-cuenta.js"></script>
 </body>
 </html>

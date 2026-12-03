@@ -1,0 +1,345 @@
+.requests-shell {
+  width: calc(100% - 104px);
+  max-width: 1344px;
+  margin: 38px auto 72px;
+}
+
+.requests-heading {
+  padding: 34px 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.requests-heading h1 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 44px);
+  letter-spacing: -1.2px;
+}
+
+.requests-heading p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.request-stats {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stat-card {
+  min-height: 118px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.stat-card span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stat-card strong {
+  color: var(--green);
+  font-size: 32px;
+}
+
+.requests-panel {
+  margin-top: 24px;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.requests-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.requests-toolbar h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.requests-toolbar p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.filter-chip {
+  min-height: 38px;
+  padding: 0 15px;
+  color: var(--muted);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.filter-chip:hover,
+.filter-chip.active {
+  color: var(--green);
+  background: var(--green-soft);
+  border-color: #b9dabd;
+}
+
+.filter-chip.active {
+  font-weight: 700;
+}
+
+.requests-list {
+  margin-top: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.request-card {
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.request-image {
+  height: 150px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #edf2ed;
+}
+
+.request-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.request-main {
+  min-width: 0;
+}
+
+.request-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.request-code {
+  color: #78909c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.request-title-row h3 {
+  margin: 5px 0 4px;
+  font-size: 23px;
+}
+
+.request-title-row p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.request-title-row p a {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.request-status {
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.status-pendiente {
+  color: var(--ag-pending);
+  background: var(--ag-pending-bg);
+}
+
+.status-aceptada {
+  color: var(--ag-accepted);
+  background: var(--ag-accepted-bg);
+}
+
+.status-rechazada {
+  color: var(--ag-rejected);
+  background: var(--ag-rejected-bg);
+}
+
+.status-cancelada {
+  color: var(--ag-cancelled);
+  background: var(--ag-cancelled-bg);
+}
+
+.request-details {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(110px, 1fr));
+  gap: 14px;
+}
+
+.request-details div {
+  padding: 11px 13px;
+  background: #f8faf8;
+  border-radius: 10px;
+}
+
+.request-details span,
+.request-details strong {
+  display: block;
+}
+
+.request-details span {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.request-details strong {
+  font-size: 14px;
+}
+
+.request-footer {
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.request-footer a {
+  color: var(--green);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.request-cancel {
+  padding: 0;
+  color: #9c3030;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.requests-empty,
+.filtered-empty {
+  margin-top: 24px;
+  padding: 54px 24px;
+  text-align: center;
+  background: #f8faf8;
+  border-radius: 16px;
+}
+
+.empty-icon {
+  font-size: 42px;
+}
+
+.requests-empty h2 {
+  margin: 10px 0 6px;
+}
+
+.requests-empty p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.filtered-empty {
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .requests-shell {
+    width: calc(100% - 36px);
+  }
+
+  .request-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .requests-toolbar,
+  .requests-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .status-filters {
+    justify-content: flex-start;
+  }
+
+  .request-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .request-card {
+    grid-template-columns: 1fr;
+  }
+
+  .request-image {
+    height: 220px;
+  }
+
+  .request-title-row {
+    flex-direction: column;
+  }
+
+  .request-details,
+  .request-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+.status-finalizada { color: var(--ag-finished); background: var(--ag-finished-bg); }
+.status-desconocida { color: var(--ag-cancelled); background: var(--ag-cancelled-bg); }
+.request-stats .stat-card { min-width: 0; padding: 18px; }
+.requests-empty[hidden], .requests-list[hidden] { display: none; }
+.request-image-fallback { display: grid; place-items: center; height: 100%; color: #607d8b; font-size: 12px; }
+@media (max-width: 1100px) and (min-width: 961px) { .request-stats {grid-template-columns: repeat(3, 1fr);} }

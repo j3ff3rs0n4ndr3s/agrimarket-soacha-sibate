@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitudes recibidas | AgriMarket</title>
+  <link rel="stylesheet" href="../css/solicitudes-recibidas.css">
+  <link rel="stylesheet" href="../css/menu-cuenta.css">
+  <link rel="stylesheet" href="../css/solicitudes-recibidas-movil.css">
+</head>
+<body>
+  <header class="requests-header">
+    <a class="requests-brand" href="productor-inicio.html">
+      <svg class="brand-leaf" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M5.2 20.9C6.5 12.5 12.3 7.3 23.9 6.7C20.7 10.6 16.2 13.8 10.4 15.1C14.3 15.1 18.8 13.8 24.5 10.6C20.7 18.3 14.3 21.6 7.1 22.2L5.2 20.9Z" fill="#2E7D32"/>
+  <path d="M7.1 22.8C9.1 16.4 12.9 12.5 19.4 9.9" fill="none" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+      <span><b>Agri</b><strong>Market</strong></span>
+    </a>
+
+    <nav class="requests-nav">
+      <a href="productor-inicio.html">Inicio</a>
+      <a href="mis-productos.html">Mis productos</a>
+      <a class="active" href="solicitudes-recibidas.html">Solicitudes</a>
+      <a id="requests-profile-link" href="#">Perfil</a>
+    </nav>
+
+    <div class="requests-user-icon ag-account">
+      <button class="ag-account-trigger" type="button" aria-label="Menú de cuenta y navegación" aria-expanded="false" aria-controls="ag-account-panel"><svg aria-hidden="true" viewBox="0 0 32 32">
+        <circle cx="16" cy="10" r="5.6"></circle>
+        <path d="M6.5 27c.5-5.2 4.3-8.1 9.5-8.1S25 21.8 25.5 27"></path>
+      </svg><svg class="ag-mobile-menu-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div id="ag-account-panel" class="ag-account-panel" hidden>
+        <div class="ag-account-info"><strong id="ag-account-name">Mi cuenta</strong><small id="ag-account-role">Productor</small></div>
+        <div class="ag-mobile-navigation" role="group" aria-label="Navegación del productor">
+          <a class="ag-account-option" href="productor-inicio.html">Inicio</a>
+          <a class="ag-account-option" href="mis-productos.html">Mis productos</a>
+          <a class="ag-account-option" href="publicar-producto.html">Publicar producto</a>
+          <a class="ag-account-option" href="solicitudes-recibidas.html" aria-current="page">Solicitudes recibidas</a>
+        </div>
+        <a href="perfil.html" class="ag-account-option"><span aria-hidden="true">⚙</span> Mi perfil y configuración</a>
+        <button class="ag-account-option ag-account-logout" type="button"><span aria-hidden="true">↪</span> Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="requests-shell">
+    <section class="requests-heading">
+      <h1>Solicitudes recibidas</h1>
+      <p>Revisa y gestiona las solicitudes de compra enviadas por los consumidores.</p>
+    </section>
+
+    <section class="requests-overview">
+      <div class="stats-row">
+        <article class="stat-card pending-stat">
+          <strong id="stat-pending">0</strong>
+          <span>Pendientes</span>
+        </article>
+
+        <article class="stat-card accepted-stat">
+          <strong id="stat-accepted">0</strong>
+          <span>Aceptadas</span>
+        </article>
+
+        <article class="stat-card finished-stat">
+          <strong id="stat-finished">0</strong>
+          <span>Finalizadas</span>
+        </article>
+      </div>
+
+      <label class="filter-card">
+        <span>Filtrar por</span>
+        <select id="request-filter">
+          <option value="Todas">Todas</option>
+          <option value="Pendiente">Pendientes</option>
+          <option value="Aceptada">Aceptadas</option>
+          <option value="Rechazada">Rechazadas</option>
+          <option value="Finalizada">Finalizadas</option>
+          <option value="Cancelada">Canceladas</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="requests-board">
+      <div class="request-list-panel">
+        <div class="request-tabs" role="tablist">
+          <button class="request-tab active" type="button" data-tab="Pendiente">
+            Pendientes (<span id="tab-pending-count">0</span>)
+          </button>
+          <button class="request-tab" type="button" data-tab="Aceptada">
+            Aceptadas (<span id="tab-accepted-count">0</span>)
+          </button>
+          <button class="request-tab" type="button" data-tab="Finalizada">
+            Finalizadas (<span id="tab-finished-count">0</span>)
+          </button>
+        </div>
+
+        <div id="request-card-list" class="request-card-list"></div>
+
+        <div id="requests-empty" class="requests-empty" hidden>
+          <strong>No hay solicitudes para mostrar.</strong>
+          <span>Cuando un consumidor solicite uno de tus productos aparecerá aquí.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="requests-tip">
+      <strong>Consejo</strong>
+      <span>Abre una solicitud para revisar detalles antes de aceptarla o finalizarla.</span>
+    </section>
+  </main>
+
+  <div id="request-detail-modal" class="request-modal" hidden>
+    <div class="request-modal-card" role="dialog" aria-modal="true" aria-labelledby="request-detail-title">
+      <button id="request-detail-close" class="modal-close" type="button" aria-label="Cerrar">×</button>
+      <h2 id="request-detail-title">Detalle de la solicitud</h2>
+
+      <div class="detail-product">
+        <img id="detail-product-image" src="" alt="">
+        <div>
+          <strong id="detail-product-name"></strong>
+          <span id="detail-status-badge" class="detail-status"></span>
+        </div>
+      </div>
+
+      <dl class="detail-list">
+        <div><dt>Comprador</dt><dd id="detail-buyer"></dd></div>
+        <div><dt>Cantidad</dt><dd id="detail-quantity"></dd></div>
+        <div><dt>Fecha</dt><dd id="detail-date"></dd></div>
+        <div><dt>Total estimado</dt><dd id="detail-total"></dd></div>
+      </dl>
+
+      <div class="detail-message">
+        <strong>Mensaje del comprador</strong>
+        <p id="detail-message"></p>
+      </div>
+
+      <div class="detail-actions">
+        <button id="detail-reject" class="btn-reject" type="button">Rechazar</button>
+        <button id="detail-accept" class="btn-accept" type="button">Aceptar solicitud</button>
+        <button id="detail-finish" class="btn-finish" type="button" hidden>Marcar finalizada</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="requests-toast" class="requests-toast" hidden></div>
+
+  <script src="../js/productos.js"></script>
+  <script src="../js/solicitudes-recibidas-v2.js"></script>
+  <script src="../js/menu-cuenta.js" defer></script>
+</body>
+</html>

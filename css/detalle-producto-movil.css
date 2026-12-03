@@ -1,0 +1,51 @@
+/* Detalle móvil: pantalla 06 de Figma. No modifica los estilos de escritorio. */
+body .detail-mobile-header .ag-mobile-menu-icon,
+body .detail-mobile-header .ag-mobile-navigation {display:none;}
+@media (max-width:600px) {
+  body header.site-header.detail-mobile-header {width:calc(100% - 28px);min-height:52px;height:auto;margin:12px auto 0;padding:3px 12px;border-radius:10px;grid-template-columns:minmax(0,1fr) 44px;gap:4px;}
+  body header.detail-mobile-header > a.brand {font-size:16px;gap:9px;color:#1b5e20;}
+  body .detail-mobile-header .brand-dark,body .detail-mobile-header .brand-green {color:#1b5e20;}
+  body .detail-mobile-header .brand-icon {width:19px;height:20px;flex:0 0 19px;}
+  body header.detail-mobile-header > nav.catalog-nav {display:none;}
+  body header.detail-mobile-header > .profile-link {justify-self:end;width:44px;height:44px;}
+  body .detail-mobile-header .ag-account-trigger > svg:not(.ag-mobile-menu-icon) {display:none;}
+  body .detail-mobile-header .ag-account-trigger > svg.ag-mobile-menu-icon {display:block;width:22px;height:22px;stroke-width:2;fill:none;stroke:currentColor;}
+  body .detail-mobile-header .ag-mobile-navigation {display:block;border-bottom:1px solid var(--ag-border);padding-bottom:5px;margin-bottom:5px;}
+  body .detail-mobile-header .ag-account-panel {width:min(290px,calc(100vw - 40px));max-height:calc(100dvh - 84px);overflow:auto;}
+  body .detail-mobile-header .ag-account-option {min-height:44px;}
+  body .product-detail-shell {width:calc(100% - 40px);max-width:100%;margin:24px auto 36px;}
+  body .product-detail-shell .breadcrumbs {display:none;}
+  body .product-detail-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start;}
+  body .product-detail-grid > .product-info-card {display:contents;}
+  body .product-detail-grid .product-title-row {grid-row:1;display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px;margin:0 0 24px;}
+  body .product-title-row > div {min-width:0;flex:1 1 145px;}
+  body .product-title-row h1 {font-size:24px;line-height:1.25;letter-spacing:-.4px;overflow-wrap:anywhere;}
+  body .detail-price {font-size:18px;line-height:1.35;margin-top:6px;}
+  body .detail-category {font-size:12px;line-height:1.4;margin:5px 0 0;}
+  body .availability-badge {min-width:0;max-width:100%;font-size:12px;padding:6px 10px;line-height:1.4;}
+  body .product-detail-grid > .product-gallery-card {grid-row:2;min-height:0;padding:0;border:0;border-radius:0;background:transparent;margin:0;}
+  body .main-product-image {height:auto;aspect-ratio:350/220;border-radius:12px;}
+  body .product-thumbnails {display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;}
+  body .product-thumbnails .thumb {width:78px;height:56px;border-radius:8px;}
+  body .local-product-note {font-size:12px;line-height:1.5;margin:10px 0 0;}
+  body .product-detail-grid .detail-description {grid-row:3;margin:24px 0 0;}
+  body .detail-description h2 {font-size:14px;line-height:1.4;margin:0 0 6px;}
+  body .detail-description p {font-size:13px;line-height:1.5;overflow-wrap:anywhere;}
+  body .product-detail-grid .producer-card {grid-row:4;margin:24px 0 0;padding:14px;grid-template-columns:56px minmax(0,1fr);gap:12px;border:1px solid var(--ag-border);border-radius:10px;background:#fff;}
+  body .producer-card > img {width:56px;height:56px;border-width:2px;}
+  body .producer-copy {min-width:0;overflow-wrap:anywhere;}
+  body .producer-copy h2 {font-size:15px;line-height:1.35;}
+  body .producer-copy p,body .producer-location {font-size:12px;line-height:1.4;}
+  body .local-producer-badge {font-size:11px;padding:5px 8px;margin-top:6px;max-width:100%;}
+  body .product-detail-grid .producer-profile-button {grid-row:5;width:100%;min-height:44px;margin-top:8px;padding:0 12px;border-width:1px;border-radius:8px;font-size:14px;grid-template-columns:24px 1fr 16px;}
+  body .profile-mini-icon {font-size:18px;}
+  body .product-detail-grid .quantity-block {grid-row:6;margin-top:22px;}
+  body .quantity-block label {font-size:13px;margin-bottom:8px;}
+  body .quantity-control {width:min(100%,180px);height:44px;}
+  body .quantity-control output {font-size:16px;}
+  body .product-detail-grid .detail-actions {grid-row:7;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px;}
+  body .product-detail-grid .detail-actions > :is(button,a) {width:100%;min-width:0;min-height:44px;padding:10px 14px;font-size:14px;border-radius:8px;justify-content:flex-start;line-height:1.4;}
+  body .product-detail-grid .detail-back-button {border-width:1px;color:var(--ag-green,#2e7d32);}
+  body .product-detail-grid .purchase-feedback {grid-row:8;font-size:13px;overflow-wrap:anywhere;}
+  body .product-detail-grid .purchase-feedback[hidden] {display:none;}
+}

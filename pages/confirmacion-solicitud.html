@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Confirmación de solicitud enviada en AgriMarket.">
+  <title>Solicitud enviada | AgriMarket</title>
+  <link rel="stylesheet" href="../css/confirmacion-solicitud.css">
+  <link rel="stylesheet" href="../css/menu-cuenta.css">
+  <link rel="stylesheet" href="../css/confirmacion-solicitud-movil.css">
+</head>
+<body>
+  <header class="confirmation-header confirmation-mobile-header">
+    <a class="confirmation-brand" href="consumidor.html" aria-label="AgriMarket - Inicio">
+      <svg class="brand-leaf" viewBox="54 50 20 22" aria-hidden="true">
+  <path d="M73.1988 53.4265C71.0938 51.7445 67.8535 50.74 64.5307 50.74C60.4218 50.74 57.0733 52.2526 55.3455 54.8905C54.534 56.1284 54.085 57.5962 54.0108 59.25C53.9451 60.7228 54.1798 62.3522 54.708 64.1048C56.5111 58.4032 61.5484 53.9398 67.356 53.9398C67.356 53.9398 61.9221 55.4473 58.5054 60.1186C57.7252 61.1774 57.0994 62.3533 56.6487 63.607C55.6842 66.0302 55.1877 68.632 55.1886 71.26H57.622C57.622 71.26 57.2521 68.8094 57.8946 65.9921C58.8448 66.134 59.8029 66.2098 60.7624 66.2192C63 66.2192 64.5903 65.7086 65.7694 64.6129C66.8256 63.6314 67.4083 62.3113 68.0251 60.9154C68.967 58.7816 70.0339 56.3645 73.1331 54.4978C73.2205 54.4453 73.2942 54.3706 73.3476 54.2806C73.4008 54.1906 73.4322 54.088 73.4386 53.9821C73.4452 53.8762 73.4266 53.7703 73.3848 53.6737C73.3429 53.5772 73.279 53.4933 73.1988 53.4291V53.4265Z" fill="#2E7D32"/>
+</svg>
+      <span><b>Agri</b><strong>Market</strong></span>
+    </a>
+
+    <nav class="confirmation-nav" aria-label="Navegación del consumidor">
+      <a href="consumidor.html">Inicio</a>
+      <a href="catalogo.html">Productos</a>
+      <a href="catalogo.html#categorias">Categorías</a>
+      <a href="solicitudes.html">Mis solicitudes</a>
+    </nav>
+
+    <div class="confirmation-user-icon" aria-hidden="true">
+      <svg viewBox="0 0 32 32">
+        <circle cx="16" cy="10" r="5.6"></circle>
+        <path d="M6.5 27c.5-5.2 4.3-8.1 9.5-8.1S25 21.8 25.5 27"></path>
+      </svg>
+    </div>
+  </header>
+
+  <main class="confirmation-shell">
+    <section class="confirmation-card">
+      <div class="success-icon" aria-hidden="true">
+        <svg viewBox="0 0 96 96">
+          <circle cx="48" cy="48" r="42"></circle>
+          <path d="M28 49.5 41.5 63 69 34"></path>
+        </svg>
+      </div>
+
+      <h1>¡Solicitud enviada!</h1>
+
+      <p class="confirmation-message">
+        Tu solicitud de compra ha sido enviada al productor. <br>
+        Te notificaremos cuando haya una respuesta.
+      </p>
+
+      <div id="confirmation-summary" class="confirmation-summary" hidden>
+        <span id="confirmation-product"></span>
+        <strong id="confirmation-quantity"></strong>
+      </div>
+
+      <p class="confirmation-mobile-note">Consulta el estado en Mis solicitudes.</p>
+      <div class="confirmation-actions">
+        <a class="primary-action" href="solicitudes.html">Ver mis solicitudes</a>
+        <a class="secondary-action confirmation-desktop-return" href="catalogo.html">Volver al catálogo</a>
+        <a class="secondary-action confirmation-mobile-return" href="consumidor.html">Volver al inicio</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/confirmacion-solicitud-v1.js"></script>
+  <script src="../js/menu-cuenta-consumidor.js"></script>
+  <script>
+    // Reutilizar el menú de cuenta sin alterar su gestión de sesión.
+    (() => {
+      const header = document.querySelector('.confirmation-mobile-header');
+      const trigger = header?.querySelector('.ag-account-trigger');
+      const panel = header?.querySelector('.ag-account-panel');
+      if (!trigger || !panel) return;
+      trigger.insertAdjacentHTML('beforeend', '<svg class="ag-mobile-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>');
+      const navigation = document.createElement('div');
+      navigation.className = 'ag-mobile-navigation';
+      header.querySelectorAll('.confirmation-nav a').forEach(link => {
+        const copy = link.cloneNode(true);
+        copy.className = 'ag-account-option';
+        copy.addEventListener('click', () => {
+          panel.hidden = true;
+          trigger.setAttribute('aria-expanded', 'false');
+        });
+        navigation.append(copy);
+      });
+      panel.querySelector('.ag-account-info').after(navigation);
+    })();
+  </script>
+  <script src="../js/menu-cuenta.js"></script>
+</body>
+</html>

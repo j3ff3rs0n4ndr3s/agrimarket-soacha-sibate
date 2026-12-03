@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel principal del consumidor de AgriMarket Soacha–Sibaté.">
+  <title>Inicio | AgriMarket</title>
+  <link rel="stylesheet" href="../css/consumidor.css">
+  <link rel="stylesheet" href="../css/menu-cuenta.css">
+  <link rel="stylesheet" href="../css/consumidor-movil.css">
+</head>
+<body>
+  <header class="consumer-header">
+    <a class="consumer-brand" href="consumidor.html" aria-label="AgriMarket - Inicio">
+      <svg class="brand-leaf" viewBox="54 50 20 22" aria-hidden="true">
+  <path d="M73.1988 53.4265C71.0938 51.7445 67.8535 50.74 64.5307 50.74C60.4218 50.74 57.0733 52.2526 55.3455 54.8905C54.534 56.1284 54.085 57.5962 54.0108 59.25C53.9451 60.7228 54.1798 62.3522 54.708 64.1048C56.5111 58.4032 61.5484 53.9398 67.356 53.9398C67.356 53.9398 61.9221 55.4473 58.5054 60.1186C57.7252 61.1774 57.0994 62.3533 56.6487 63.607C55.6842 66.0302 55.1877 68.632 55.1886 71.26H57.622C57.622 71.26 57.2521 68.8094 57.8946 65.9921C58.8448 66.134 59.8029 66.2098 60.7624 66.2192C63 66.2192 64.5903 65.7086 65.7694 64.6129C66.8256 63.6314 67.4083 62.3113 68.0251 60.9154C68.967 58.7816 70.0339 56.3645 73.1331 54.4978C73.2205 54.4453 73.2942 54.3706 73.3476 54.2806C73.4008 54.1906 73.4322 54.088 73.4386 53.9821C73.4452 53.8762 73.4266 53.7703 73.3848 53.6737C73.3429 53.5772 73.279 53.4933 73.1988 53.4291V53.4265Z" fill="#2E7D32"/>
+</svg>
+      <span><b>Agri</b><strong>Market</strong></span>
+    </a>
+
+    <nav class="consumer-nav" aria-label="Navegación del consumidor">
+      <a class="active" href="consumidor.html">Inicio</a>
+      <a href="catalogo.html">Productos</a>
+      <a href="#categorias">Categorías</a>
+      <a href="solicitudes.html">Mis solicitudes</a>
+    </nav>
+
+    <button id="consumer-profile-button" class="consumer-profile" type="button" aria-label="Perfil del usuario">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="10.2" r="5.8"></circle>
+        <path d="M6.5 27c.4-5.2 4.3-8.3 9.5-8.3s9.1 3.1 9.5 8.3"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main class="consumer-main">
+    <section class="consumer-welcome">
+      <h1>Hola, <span id="consumer-name">Juan Gómez</span></h1>
+      <p>Encuentra productos agrícolas frescos de Soacha y Sibaté</p>
+    </section>
+
+    <form id="consumer-search-form" class="consumer-search">
+      <label class="consumer-search-field" for="consumer-search-input">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="17" cy="17" r="11.5"></circle>
+          <path d="M25.5 25.5L35 35"></path>
+        </svg>
+        <input id="consumer-search-input" type="search" placeholder="Buscar productos agrícolas">
+      </label>
+      <button type="submit">Buscar</button>
+    </form>
+
+    <section class="category-section" id="categorias">
+      <div class="section-heading">
+        <h2>Categorías</h2>
+        <a href="catalogo.html">Ver todas <span>→</span></a>
+      </div>
+
+      <div class="category-list">
+        <button class="category-card" type="button" data-category="Frutas">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 10c-4-4-10-1-10 6 0 7 4 11 10 11s10-4 10-11c0-7-6-10-10-6Z"></path>
+            <path d="M16 10c0-4 2-6 5-7"></path>
+            <path d="M17 7c2-2 5-2 7-1-1 3-4 4-7 3"></path>
+          </svg>
+          <span>Frutas</span>
+        </button>
+
+        <button class="category-card" type="button" data-category="Verduras y hortalizas">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M26 7C16 7 8 12 7 23c8 1 15-4 19-16Z"></path>
+            <path d="M7 24c4-6 9-10 16-13"></path>
+          </svg>
+          <span>verduras<br> y hortalizas</span>
+        </button>
+
+        <button class="category-card" type="button" data-category="Tubérculos">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M21 5c5 3 7 9 4 15-3 7-10 9-15 5-5-4-4-11 0-16 3-4 7-6 11-4Z"></path>
+            <circle cx="13" cy="13" r="1"></circle>
+            <circle cx="20" cy="17" r="1"></circle>
+          </svg>
+          <span>Tubérculos</span>
+        </button>
+
+        <button class="category-card" type="button" data-category="Granos">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 27V7"></path>
+            <path d="M16 11c-5 0-7-3-7-6 4 0 7 2 7 6Zm0 5c5 0 7-3 7-6-4 0-7 2-7 6Zm0 5c-5 0-7-3-7-6 4 0 7 2 7 6Z"></path>
+          </svg>
+          <span>Granos</span>
+        </button>
+
+        <button class="category-card" type="button" data-category="Otros productos">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="5" y="5" width="8" height="8" rx="1"></rect>
+            <rect x="19" y="5" width="8" height="8" rx="1"></rect>
+            <rect x="5" y="19" width="8" height="8" rx="1"></rect>
+            <rect x="19" y="19" width="8" height="8" rx="1"></rect>
+          </svg>
+          <span>Otros</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="recommendations-section">
+      <div class="section-heading">
+        <h2 id="consumer-products-title">Productos recomendados</h2>
+        <a id="consumer-products-view-all" href="catalogo.html">Ver todos <span>→</span></a>
+      </div>
+
+      <div id="consumer-products-grid" class="recommendations-grid" aria-live="polite"></div>
+
+      <div id="consumer-products-empty" class="consumer-products-empty" hidden>
+        <strong>No hay productos disponibles en esta categoría.</strong>
+        <span>Puedes consultar el catálogo completo para ver las demás opciones.</span>
+        <a href="catalogo.html">Ver catálogo</a>
+      </div>
+    </section>
+
+    <aside class="consumer-tip">
+      <strong>Consejo</strong>
+      <span>Puedes revisar tus solicitudes desde el menú superior y consultar el estado de cada compra.</span>
+    </aside>
+  </main>
+
+  <script src="../js/productos.js"></script>
+  <script src="../js/consumidor.js"></script>
+  <script src="../js/menu-cuenta-consumidor.js"></script>
+  <script>
+    // Reutiliza el menú de cuenta existente sin duplicar eventos ni sesiones.
+    (() => {
+      const header = document.querySelector('.consumer-header');
+      const trigger = header?.querySelector('.ag-account-trigger');
+      const panel = header?.querySelector('.ag-account-panel');
+      if (!trigger || !panel) return;
+      trigger.insertAdjacentHTML('beforeend', '<svg class="ag-mobile-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>');
+      const navigation = document.createElement('div');
+      navigation.className = 'ag-mobile-navigation';
+      header.querySelectorAll('.consumer-nav a').forEach(link => {
+        const copy = link.cloneNode(true);
+        copy.className = 'ag-account-option';
+        copy.addEventListener('click', () => {
+          panel.hidden = true;
+          trigger.setAttribute('aria-expanded', 'false');
+        });
+        navigation.append(copy);
+      });
+      panel.querySelector('.ag-account-info').after(navigation);
+    })();
+  </script>
+  <script src="../js/menu-cuenta.js"></script>
+</body>
+</html>

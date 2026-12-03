@@ -1,26 +1,110 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel del productor | AgriMarket</title>
-    <link rel="stylesheet" href="../css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Perfil del productor y gestión de solicitudes en AgriMarket Soacha–Sibaté.">
+  <title>Productor | AgriMarket</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/productor.css">
+  <link rel="stylesheet" href="../css/menu-cuenta.css">
 </head>
 <body>
-    <header>
-        <h1>Panel del productor</h1>
-        <nav>
-            <a href="../index.html">Inicio</a>
-            <a href="catalogo.html">Catálogo</a>
-            <a href="login.html">Iniciar sesión</a>
-        </nav>
-    </header>
+  <header class="site-header catalog-header">
+    <a class="brand" href="../index.html" aria-label="AgriMarket - Inicio">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M19.7 4.3C14.7 4 9.9 5.2 7 8.1c-2.6 2.6-2.7 6.1-2.5 8.1 2.2-4.2 5.8-6.7 10.9-8.4-4.3 2.2-7.5 5.3-9.2 9.6-.6 1.5-.9 2.8-1 3.8h2.1c.2-1.2.5-2.4 1-3.6 5.7.2 9.8-2.5 11.2-7.7.6-2.2.4-4.3.2-5.6Z"/></svg>
+      </span>
+      <span class="brand-name"><span class="brand-dark">Agri</span><span class="brand-green">Market</span></span>
+    </a>
 
-    <main>
-        <p>Pantalla base de Panel del productor. Aquí construiremos la interfaz basada en Figma.</p>
-    </main>
+    <nav class="main-nav catalog-nav" aria-label="Navegación principal">
+      <a href="../index.html">Inicio</a>
+      <a href="catalogo.html">Productos</a>
+      <a href="catalogo.html#categorias">Categorías</a>
+      <a href="solicitudes.html">Mis solicitudes</a>
+    </nav>
 
-    <script src="../js/storage.js"></script>
-    <script src="../js/productos.js"></script>
+    <a class="profile-link" href="login.html" aria-label="Perfil de usuario">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0-7a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm0 9c-4.4 0-8 2.5-8 5.5V22h2v-2.5c0-2.1 2.7-3.5 6-3.5s6 1.4 6 3.5V22h2v-2.5c0-3-3.6-5.5-8-5.5Z"/>
+      </svg>
+    </a>
+  </header>
+
+  <main class="producer-shell">
+    <a class="back-link" href="javascript:history.back()">← Volver</a>
+
+    <section class="producer-hero">
+      <img id="producer-page-avatar" class="producer-page-avatar" src="../assets/img/productores/martha-rojas.webp" alt="Productor local">
+      <div class="producer-identity">
+        <span class="eyebrow">Productor local verificado</span>
+        <h1 id="producer-page-name">Marta Lucía Rojas</h1>
+        <p id="producer-page-role">Productora agrícola</p>
+        <div class="producer-meta">
+          <span>📍 <span id="producer-page-location">Sibaté, Cundinamarca</span></span>
+          <span>🌱 Producción local</span>
+        </div>
+        <p class="producer-description">
+          Productor de AgriMarket enfocado en ofrecer alimentos frescos y facilitar la compra directa entre campo y consumidor.
+        </p>
+      </div>
+      <div class="producer-hero-actions">
+        <a id="producer-demo-panel-link" class="btn btn-outline" href="#">Panel del productor</a>
+        <a class="btn btn-primary" href="catalogo.html">Ver catálogo</a>
+      </div>
+    </section>
+
+    <section class="producer-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Oferta agrícola</span>
+          <h2>Productos publicados</h2>
+        </div>
+        <strong id="producer-products-count">0 productos</strong>
+      </div>
+      <div id="producer-products-grid" class="producer-products-grid"></div>
+    </section>
+
+    <section id="producer-management" class="producer-section producer-management" hidden>
+      <div class="section-heading management-heading">
+        <div>
+          <span class="eyebrow">Panel del productor</span>
+          <h2>Solicitudes recibidas</h2>
+          <p>Aquí el productor puede aceptar o rechazar solicitudes. El cambio se refleja en “Mis solicitudes”.</p>
+        </div>
+        <a id="exit-producer-panel" class="btn btn-outline" href="#">Ver perfil público</a>
+      </div>
+
+      <div class="producer-stats">
+        <article>
+          <span>Total</span>
+          <strong id="producer-stat-total">0</strong>
+        </article>
+        <article>
+          <span>Pendientes</span>
+          <strong id="producer-stat-pendientes">0</strong>
+        </article>
+        <article>
+          <span>Aceptadas</span>
+          <strong id="producer-stat-aceptadas">0</strong>
+        </article>
+      </div>
+
+      <div id="producer-requests-list" class="producer-requests-list" aria-live="polite"></div>
+
+      <div id="producer-requests-empty" class="producer-empty" hidden>
+        <div aria-hidden="true">📥</div>
+        <h3>No hay solicitudes para este productor</h3>
+        <p>Realiza una solicitud desde el detalle de uno de sus productos para probar el flujo completo.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/productos.js"></script>
+  <script src="../js/productor.js"></script>
+  <script src="../js/menu-cuenta-consumidor.js"></script>
+  <script src="../js/menu-cuenta.js"></script>
 </body>
 </html>

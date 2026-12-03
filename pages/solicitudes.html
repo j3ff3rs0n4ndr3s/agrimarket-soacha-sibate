@@ -1,26 +1,129 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solicitudes | AgriMarket</title>
-    <link rel="stylesheet" href="../css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consulta el estado de tus solicitudes de compra en AgriMarket Soacha–Sibaté.">
+  <title>Mis solicitudes | AgriMarket</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/solicitudes.css">
+  <link rel="stylesheet" href="../css/menu-cuenta.css">
+  <link rel="stylesheet" href="../css/solicitudes-movil.css">
 </head>
 <body>
-    <header>
-        <h1>Solicitudes</h1>
-        <nav>
-            <a href="../index.html">Inicio</a>
-            <a href="catalogo.html">Catálogo</a>
-            <a href="login.html">Iniciar sesión</a>
-        </nav>
-    </header>
+  <header class="site-header catalog-header requests-mobile-header">
+    <a class="brand" href="../index.html" aria-label="AgriMarket - Inicio">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M19.7 4.3C14.7 4 9.9 5.2 7 8.1c-2.6 2.6-2.7 6.1-2.5 8.1 2.2-4.2 5.8-6.7 10.9-8.4-4.3 2.2-7.5 5.3-9.2 9.6-.6 1.5-.9 2.8-1 3.8h2.1c.2-1.2.5-2.4 1-3.6 5.7.2 9.8-2.5 11.2-7.7.6-2.2.4-4.3.2-5.6Z"/></svg>
+      </span>
+      <span class="brand-name"><span class="brand-dark">Agri</span><span class="brand-green">Market</span></span>
+    </a>
 
-    <main>
-        <p>Pantalla base de Solicitudes. Aquí construiremos la interfaz basada en Figma.</p>
-    </main>
+    <nav class="main-nav catalog-nav" aria-label="Navegación principal">
+      <a href="../index.html">Inicio</a>
+      <a href="catalogo.html">Productos</a>
+      <a href="catalogo.html#categorias">Categorías</a>
+      <a class="active" href="solicitudes.html">Mis solicitudes</a>
+    </nav>
 
-    <script src="../js/storage.js"></script>
-    <script src="../js/solicitudes.js"></script>
+    <a class="profile-link" href="login.html" aria-label="Perfil de usuario">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0-7a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm0 9c-4.4 0-8 2.5-8 5.5V22h2v-2.5c0-2.1 2.7-3.5 6-3.5s6 1.4 6 3.5V22h2v-2.5c0-3-3.6-5.5-8-5.5Z"/>
+      </svg>
+    </a>
+  </header>
+
+  <main class="requests-shell">
+    <section class="requests-heading">
+      <div>
+        <span class="eyebrow">Seguimiento de compras</span>
+        <h1>Mis solicitudes</h1>
+        <p>Consulta las compras que has enviado y revisa la respuesta de cada productor.</p>
+      </div>
+      <a class="btn btn-primary" href="catalogo.html">Explorar productos</a>
+    </section>
+
+    <section class="request-stats" aria-label="Resumen de solicitudes">
+      <article class="stat-card">
+        <span>Total</span>
+        <strong id="stat-total">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Pendientes</span>
+        <strong id="stat-pendientes">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Aceptadas</span>
+        <strong id="stat-aceptadas">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Rechazadas</span>
+        <strong id="stat-rechazadas">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Finalizadas</span>
+        <strong id="stat-finalizadas">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Canceladas</span>
+        <strong id="stat-canceladas">0</strong>
+      </article>
+    </section>
+
+    <section class="requests-panel">
+      <div class="requests-toolbar">
+        <div>
+          <h2>Historial</h2>
+          <p id="requests-count-copy">No tienes solicitudes registradas.</p>
+        </div>
+
+        <div class="status-filters" aria-label="Filtrar solicitudes por estado">
+          <button class="filter-chip active" type="button" data-filtro="Todas">Todas</button>
+          <button class="filter-chip" type="button" data-filtro="Pendiente">Pendientes</button>
+          <button class="filter-chip" type="button" data-filtro="Aceptada">Aceptadas</button>
+          <button class="filter-chip" type="button" data-filtro="Rechazada">Rechazadas</button>
+          <button class="filter-chip" type="button" data-filtro="Finalizada">Finalizadas</button>
+          <button class="filter-chip" type="button" data-filtro="Cancelada">Canceladas</button>
+        </div>
+      </div>
+
+      <div id="requests-list" class="requests-list" aria-live="polite"></div>
+
+      <div id="requests-empty" class="requests-empty" hidden>
+        <div class="empty-icon" aria-hidden="true">🌱</div>
+        <h2>Aún no hay solicitudes</h2>
+        <p>Cuando solicites un producto, aquí podrás seguir su estado.</p>
+        <a class="btn btn-primary" href="catalogo.html">Ir al catálogo</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/productos.js"></script>
+  <script src="../js/solicitudes.js"></script>
+  <script src="../js/menu-cuenta-consumidor.js"></script>
+  <script>
+    // Reutilizar el menú de cuenta sin alterar su gestión de sesión.
+    (() => {
+      const header = document.querySelector('.requests-mobile-header');
+      const trigger = header?.querySelector('.ag-account-trigger');
+      const panel = header?.querySelector('.ag-account-panel');
+      if (!trigger || !panel) return;
+      trigger.insertAdjacentHTML('beforeend', '<svg class="ag-mobile-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>');
+      const navigation = document.createElement('div');
+      navigation.className = 'ag-mobile-navigation';
+      header.querySelectorAll('.catalog-nav a').forEach(link => {
+        const copy = link.cloneNode(true);
+        copy.className = 'ag-account-option';
+        copy.addEventListener('click', () => {
+          panel.hidden = true;
+          trigger.setAttribute('aria-expanded', 'false');
+        });
+        navigation.append(copy);
+      });
+      panel.querySelector('.ag-account-info').after(navigation);
+    })();
+  </script>
+  <script src="../js/menu-cuenta.js"></script>
 </body>
 </html>

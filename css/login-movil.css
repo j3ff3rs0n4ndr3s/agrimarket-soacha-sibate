@@ -1,0 +1,39 @@
+/* AgriMarket — pantalla 02 del Figma móvil (390 × 844).
+   Estilos aislados: no cambian el registro ni el escritorio. */
+.ag-login .login-mobile-menu, .ag-login .login-mobile-copy { display: none; }
+@media (max-width: 600px) {
+  body.ag-login { min-width: 0; }
+  body.ag-login .auth-topbar { position: relative; z-index: 5; width: calc(100% - 28px); height: auto; min-height: 52px; margin: 12px auto 0; padding: 3px 12px; border-radius: 10px; gap: 4px; }
+  body.ag-login .auth-topbar .auth-brand { color: #1b5e20; font-size: 16px; gap: 9px; letter-spacing: 0; }
+  body.ag-login .auth-topbar .auth-brand strong { color: inherit; }
+  body.ag-login .auth-topbar .figma-leaf { width: 19px; height: 20px; flex: 0 0 19px; }
+  body.ag-login .auth-location { display: none; }
+  body.ag-login .login-mobile-menu { display: block; position: relative; flex: 0 0 44px; }
+  body.ag-login .login-mobile-menu summary { display: grid; place-items: center; width: 44px; height: 44px; list-style: none; color: var(--ag-green); cursor: pointer; border-radius: 50%; }
+  body.ag-login .login-mobile-menu summary::-webkit-details-marker { display: none; }
+  body.ag-login .login-mobile-menu[open] summary { background: #e8f5e9; }
+  body.ag-login .login-mobile-links { position: absolute; right: 0; top: calc(100% + 5px); width: min(288px, calc(100vw - 48px)); max-height: calc(100dvh - 85px); overflow: auto; padding: 6px; border: 1px solid var(--ag-border); border-radius: 10px; background: #fff; box-shadow: 0 10px 24px #26323820; }
+  body.ag-login .login-mobile-links a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+  body.ag-login .login-mobile-links a:hover, body.ag-login .login-mobile-links a:focus-visible { background: #eef7ef; }
+  body.ag-login .login-mobile-links a[aria-current] { color: var(--ag-green); font-weight: 700; }
+  body.ag-login .login-layout { display: block; width: calc(100% - 40px); max-width: 100%; height: auto; min-height: 0; margin: 24px auto 0; padding: 0; border: 0; border-radius: 0; background: transparent; overflow: visible; }
+  body.ag-login .login-panel, body.ag-login .login-card { display: block; width: 100%; max-width: none; height: auto; min-height: 0; margin: 0; padding: 0; border: 0; background: transparent; border-radius: 0; }
+  body.ag-login .login-card .auth-card-brand, body.ag-login .local-products-panel, body.ag-login .login-desktop-copy { display: none; }
+  body.ag-login .login-mobile-copy { display: inline; }
+  body.ag-login .login-card h1 { text-align: left; margin: 0 0 6px; font-size: 24px; line-height: 1.2; letter-spacing: -.35px; font-weight: 750; }
+  body.ag-login .login-card .auth-subtitle { text-align: left; font-size: 12px; line-height: 1.45; margin: 0 0 48px; }
+  body.ag-login #login-form { display: grid; grid-template-columns: minmax(0,1fr); }
+  body.ag-login #login-form label { font-size: 12px; font-weight: 600; margin: 0 0 5px; }
+  body.ag-login #login-form label:not(:first-child) { margin-top: 24px; }
+  body.ag-login #login-form input { width: 100%; min-width: 0; min-height: 44px; height: 44px; padding: 0 12px; border: 1px solid var(--ag-border); border-radius: 8px; font-size: 16px; background: #fff; }
+  body.ag-login #login-form input::placeholder { color: var(--ag-muted); }
+  body.ag-login #login-form .password-field { min-width: 0; }
+  body.ag-login #login-form .password-toggle { right: 2px; width: 44px; height: 44px; }
+  body.ag-login .forgot-link { min-height: 32px; font-size: 12px; margin: 3px 0 4px; text-align: right; }
+  body.ag-login #login-form .auth-primary { width: 100%; height: auto; min-height: 44px; margin: 0; border-radius: 8px; padding: 9px 13px; text-align: left; font-size: 13px; font-weight: 600; }
+  body.ag-login .register-copy { margin: 17px 0 0; text-align: center; font-size: 12px; line-height: 1.5; color: var(--ag-green); }
+  body.ag-login .register-copy a { display: inline; font-weight: 600; }
+  body.ag-login .admin-access-inside { position: static; width: 100%; height: auto; min-height: 44px; margin: 36px 0 0; padding: 9px 13px; text-align: left; font-size: 13px; font-weight: 600; color: var(--ag-green); border: 1px solid var(--ag-green); border-radius: 8px; transform: none; }
+  body.ag-login .auth-message { margin: -24px 0 18px; overflow-wrap: anywhere; }
+  body.ag-login .auth-footer { padding: 32px 16px 24px; font-size: 11px; }
+}

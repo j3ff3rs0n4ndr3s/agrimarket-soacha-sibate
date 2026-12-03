@@ -6,8 +6,9 @@
   <meta name="description" content="AgriMarket Soacha–Sibaté conecta consumidores con productores agrícolas locales.">
   <title>AgriMarket Soacha–Sibaté</title>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/inicio-movil.css">
 </head>
-<body>
+<body class="ag-home">
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="AgriMarket - Inicio">
       <span class="brand-icon" aria-hidden="true">
@@ -25,18 +26,31 @@
 
     <div class="header-actions">
       <a class="btn btn-outline btn-small" href="pages/login.html">Iniciar sesión</a>
-      <a class="btn btn-primary btn-small" href="pages/login.html#registro">Registrarse</a>
+      <a class="btn btn-primary btn-small" href="pages/registro.html">Registrarse</a>
     </div>
+    <details class="home-mobile-menu">
+      <summary aria-label="Menú de navegación">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg>
+      </summary>
+      <nav class="home-mobile-links" aria-label="Navegación móvil">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="pages/catalogo.html">Productos</a>
+        <a href="pages/categorias.html">Categorías</a>
+        <a href="#beneficios">Sobre nosotros</a>
+        <a href="pages/login.html">Iniciar sesión</a>
+        <a href="pages/registro.html">Registrarse</a>
+      </nav>
+    </details>
   </header>
 
   <main class="page-shell">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">Conectando<br>el campo con<br><span>tu hogar</span></h1>
-        <p>Productos agrícolas frescos de Soacha y Sibaté,<br>directamente de nuestros productores locales.</p>
+        <h1 id="hero-title">Conectando <br>el campo con <br><span>tu hogar</span></h1>
+        <p><span class="home-desktop-intro">Productos agrícolas frescos de Soacha y Sibaté,<br>directamente de nuestros productores locales.</span><span class="home-mobile-intro">Productos locales de Soacha y Sibaté.</span></p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="pages/catalogo.html">Ver productos</a>
-          <a class="btn btn-outline" href="pages/login.html#registro">Registrarse</a>
+          <a class="btn btn-primary" href="pages/catalogo.html"><span class="home-desktop-intro">Ver productos</span><span class="home-mobile-intro">Explorar productos</span></a>
+          <a class="btn btn-outline" href="pages/registro.html">Registrarse</a>
         </div>
       </div>
 
@@ -45,14 +59,14 @@
       </div>
     </section>
 
-    <section class="benefits" aria-label="Beneficios de AgriMarket">
+    <section class="benefits" id="beneficios" aria-label="Beneficios de AgriMarket">
       <article class="benefit-card">
         <span class="benefit-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="m12 2 8 4.5v9L12 20l-8-4.5v-9L12 2Zm0 2.3L6.1 7.6 12 11l5.9-3.4L12 4.3Zm-6 5v5.1l5 2.9v-5.1L6 9.3Zm7 8 5-2.9V9.3l-5 2.9v5.1Z"/></svg>
         </span>
         <div>
           <h2>Productos locales</h2>
-          <p>Apoya a productores de<br>Soacha y Sibaté.</p>
+          <p>Apoya a productores de <br>Soacha y Sibaté.</p>
         </div>
       </article>
 
@@ -62,7 +76,7 @@
         </span>
         <div>
           <h2>Precios justos</h2>
-          <p>Sin intermediarios y<br>con trato directo.</p>
+          <p>Sin intermediarios y <br>con trato directo.</p>
         </div>
       </article>
 
@@ -72,7 +86,7 @@
         </span>
         <div>
           <h2>Comunidad sostenible</h2>
-          <p>Consumo responsable y<br>desarrollo local.</p>
+          <p>Consumo responsable y <br>desarrollo local.</p>
         </div>
       </article>
     </section>
@@ -91,7 +105,7 @@
             <strong>$4.500/kg</strong>
             <p>Productora: Marta Rojas</p>
             <div class="product-actions">
-              <a class="btn btn-primary product-button" href="pages/producto.html?producto=papa-criolla">Ver productos</a>
+              <a class="btn btn-primary product-button" href="pages/producto.html?producto=1">Ver productos</a>
               <button class="favorite" type="button" aria-label="Agregar Papa criolla a favoritos">♡</button>
             </div>
           </div>
@@ -104,7 +118,7 @@
             <strong>$5.000/kg</strong>
             <p>Productor: Carlos Méndez</p>
             <div class="product-actions">
-              <a class="btn btn-primary product-button" href="pages/producto.html?producto=tomate">Ver productos</a>
+              <a class="btn btn-primary product-button" href="pages/producto.html?producto=3">Ver productos</a>
               <button class="favorite" type="button" aria-label="Agregar Tomate a favoritos">♡</button>
             </div>
           </div>
@@ -117,7 +131,7 @@
             <strong>$3.800/kg</strong>
             <p>Productora: Ana Torres</p>
             <div class="product-actions">
-              <a class="btn btn-primary product-button" href="pages/producto.html?producto=zanahoria">Ver productos</a>
+              <a class="btn btn-primary product-button" href="pages/producto.html?producto=5">Ver productos</a>
               <button class="favorite" type="button" aria-label="Agregar Zanahoria a favoritos">♡</button>
             </div>
           </div>
@@ -130,7 +144,7 @@
             <strong>$2.500/und</strong>
             <p>Productor: Luis Pérez</p>
             <div class="product-actions">
-              <a class="btn btn-primary product-button" href="pages/producto.html?producto=lechuga">Ver productos</a>
+              <a class="btn btn-primary product-button" href="pages/producto.html?producto=6">Ver productos</a>
               <button class="favorite" type="button" aria-label="Agregar Lechuga a favoritos">♡</button>
             </div>
           </div>

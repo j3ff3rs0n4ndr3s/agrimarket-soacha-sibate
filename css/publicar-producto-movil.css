@@ -1,0 +1,50 @@
+/* Publicar/editar producto: adaptación Figma móvil, sin cambios de lógica. */
+body .publish-header .ag-mobile-menu-icon, body .publish-header .ag-mobile-navigation {display:none;}
+@media (max-width:600px) {
+  body header.publish-header {width:calc(100% - 28px);min-height:52px;height:auto;margin:12px auto 0;padding:3px 12px;border-radius:10px;grid-template-columns:minmax(0,1fr) 44px;gap:4px;}
+  body header.publish-header > .publish-brand {font-size:16px;gap:9px;color:#1b5e20;}
+  body .publish-header .publish-brand b, body .publish-header .publish-brand strong {color:#1b5e20;}
+  body .publish-header .brand-leaf {width:19px;height:20px;flex-basis:19px;}
+  body header.publish-header > nav.publish-nav {display:none;}
+  body .publish-header .ag-account-trigger > svg:not(.ag-mobile-menu-icon) {display:none;}
+  body .publish-header .ag-account-trigger > svg.ag-mobile-menu-icon {display:block;width:22px;height:22px;stroke-width:2;}
+  body .publish-header .ag-mobile-navigation {display:block;border-bottom:1px solid var(--ag-border);padding-bottom:5px;margin-bottom:5px;}
+  body .publish-header .ag-account-panel {width:min(290px,calc(100vw - 40px));max-height:calc(100dvh - 84px);overflow:auto;}
+  body .publish-header .ag-account-option {min-height:44px;}
+  body .publish-shell {width:calc(100% - 40px);max-width:100%;margin:24px auto 40px;}
+  body .publish-heading h1 {font-size:23px;line-height:1.25;letter-spacing:-.3px;overflow-wrap:anywhere;}
+  body .publish-heading p {font-size:13px;line-height:1.5;margin-top:6px;}
+  body .publish-banner:not([hidden]) {min-height:0;padding:12px;flex-wrap:wrap;gap:8px;overflow-wrap:anywhere;}
+  body .publish-main-card {width:100%;min-height:0;margin:30px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;border:0;border-radius:0;background:transparent;}
+  body .product-form {width:100%;min-height:0;padding:0;border:0;border-radius:0;display:flex;flex-direction:column;reading-flow:flex-visual;}
+  body .product-form > label, body .product-form .two-columns label, body .product-form .section-label {font-size:13px;line-height:1.4;font-weight:600;margin:0 0 5px;}
+  body .product-form > label:not(:first-of-type) {margin:0 0 5px;}
+  body .product-form > label[for="product-name"] {order:1;}
+  body .product-form > #product-name {order:2;margin-bottom:22px;}
+  body .product-form > label[for="product-category"] {order:3;}
+  body .product-form > #product-category {order:4;margin-bottom:22px;}
+  body .product-form > .two-columns {order:5;grid-template-columns:minmax(0,1fr);gap:17px;margin:0 0 17px;}
+  body .product-form .two-columns label {display:grid;gap:5px;}
+  body .product-form > label[for="product-description"] {order:6;}
+  body .product-form > #product-description {order:7;min-height:68px;margin-bottom:18px;}
+  body .product-form > .photo-section {order:8;min-width:0;}
+  body .product-form > .field-error {order:9;}
+  body .product-form > .publish-button {order:10;}
+  body .product-form :is(input,select,textarea) {font-size:16px;min-width:0;border:1px solid var(--ag-border);border-radius:8px;}
+  body .product-form :is(input:not([type="file"]),select) {height:44px;padding:0 12px;}
+  body .product-form textarea {padding:10px 12px;line-height:1.4;}
+  body .product-form .photo-upload-row {grid-template-columns:76px minmax(0,1fr);gap:10px;margin:0;}
+  body .product-form :is(.camera-box,.upload-copy) {height:64px;border:1px dashed #aabcc5;border-radius:8px;}
+  body .product-form .camera-box svg {width:32px;height:32px;}
+  body .product-form .upload-copy {padding:0 12px;gap:3px;}
+  body .product-form .upload-copy strong {font-size:13px;}
+  body .product-form .upload-copy span {font-size:11px;}
+  body .product-form .publish-button {height:auto;min-height:44px;margin-top:24px;border-radius:8px;padding:12px 14px;text-align:left;font-size:14px;font-weight:600;}
+  body .publish-advice {min-height:0;padding:16px;border-radius:10px;}
+  body .publish-advice h2 {font-size:17px;}
+  body .publish-advice ol {margin-top:14px;gap:12px;}
+  body .publish-advice li {grid-template-columns:18px 1fr;gap:8px;}
+  body .publish-advice li span {font-size:13px;}
+  body .publish-advice .preview-divider {margin:18px 0 12px;}
+  body .publish-advice .live-preview {min-height:44px;padding:10px 12px;overflow-wrap:anywhere;}
+}

@@ -1,26 +1,99 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar sesión | AgriMarket</title>
-    <link rel="stylesheet" href="../css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inicio de sesión de AgriMarket Soacha–Sibaté.">
+  <title>Iniciar sesión | AgriMarket</title>
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/login-movil.css">
 </head>
-<body>
-    <header>
-        <h1>Iniciar sesión</h1>
-        <nav>
-            <a href="../index.html">Inicio</a>
-            <a href="catalogo.html">Catálogo</a>
-            <a href="login.html">Iniciar sesión</a>
-        </nav>
-    </header>
+<body class="auth-page ag-login">
+  <header class="auth-topbar">
+    <a class="auth-brand" href="../index.html" aria-label="AgriMarket - Inicio">
+      <svg class="figma-leaf" viewBox="54 50 20 22" aria-hidden="true">
+  <path d="M73.1988 53.4265C71.0938 51.7445 67.8535 50.74 64.5307 50.74C60.4218 50.74 57.0733 52.2526 55.3455 54.8905C54.534 56.1284 54.085 57.5962 54.0108 59.25C53.9451 60.7228 54.1798 62.3522 54.708 64.1048C56.5111 58.4032 61.5484 53.9398 67.356 53.9398C67.356 53.9398 61.9221 55.4473 58.5054 60.1186C57.7252 61.1774 57.0994 62.3533 56.6487 63.607C55.6842 66.0302 55.1877 68.632 55.1886 71.26H57.622C57.622 71.26 57.2521 68.8094 57.8946 65.9921C58.8448 66.134 59.8029 66.2098 60.7624 66.2192C63 66.2192 64.5903 65.7086 65.7694 64.6129C66.8256 63.6314 67.4083 62.3113 68.0251 60.9154C68.967 58.7816 70.0339 56.3645 73.1331 54.4978C73.2205 54.4453 73.2942 54.3706 73.3476 54.2806C73.4008 54.1906 73.4322 54.088 73.4386 53.9821C73.4452 53.8762 73.4266 53.7703 73.3848 53.6737C73.3429 53.5772 73.279 53.4933 73.1988 53.4291V53.4265Z" fill="#2E7D32"/>
+</svg>
+      <span><b>Agri</b><strong>Market</strong></span>
+    </a>
+    <span class="auth-location">Soacha · Sibaté</span>
+    <details class="login-mobile-menu">
+      <summary aria-label="Menú de navegación"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg></summary>
+      <nav class="login-mobile-links" aria-label="Navegación móvil">
+        <a href="../index.html">Inicio</a>
+        <a href="catalogo.html">Productos</a>
+        <a href="login.html" aria-current="page">Iniciar sesión</a>
+        <a href="registro.html">Registrarse</a>
+      </nav>
+    </details>
+  </header>
 
-    <main>
-        <p>Pantalla base de Iniciar sesión. Aquí construiremos la interfaz basada en Figma.</p>
-    </main>
+  <main class="login-layout">
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="login-card">
+        <div class="auth-card-brand">
+          <svg class="figma-leaf" viewBox="54 50 20 22" aria-hidden="true">
+  <path d="M73.1988 53.4265C71.0938 51.7445 67.8535 50.74 64.5307 50.74C60.4218 50.74 57.0733 52.2526 55.3455 54.8905C54.534 56.1284 54.085 57.5962 54.0108 59.25C53.9451 60.7228 54.1798 62.3522 54.708 64.1048C56.5111 58.4032 61.5484 53.9398 67.356 53.9398C67.356 53.9398 61.9221 55.4473 58.5054 60.1186C57.7252 61.1774 57.0994 62.3533 56.6487 63.607C55.6842 66.0302 55.1877 68.632 55.1886 71.26H57.622C57.622 71.26 57.2521 68.8094 57.8946 65.9921C58.8448 66.134 59.8029 66.2098 60.7624 66.2192C63 66.2192 64.5903 65.7086 65.7694 64.6129C66.8256 63.6314 67.4083 62.3113 68.0251 60.9154C68.967 58.7816 70.0339 56.3645 73.1331 54.4978C73.2205 54.4453 73.2942 54.3706 73.3476 54.2806C73.4008 54.1906 73.4322 54.088 73.4386 53.9821C73.4452 53.8762 73.4266 53.7703 73.3848 53.6737C73.3429 53.5772 73.279 53.4933 73.1988 53.4291V53.4265Z" fill="#2E7D32"/>
+</svg>
+          <span><b>Agri</b><strong>Market</strong></span>
+        </div>
 
-    <script src="../js/storage.js"></script>
-    <script src="../js/auth.js"></script>
+        <h1 id="login-title"><span class="login-desktop-copy">Bienvenido a AgriMarket</span><span class="login-mobile-copy">Iniciar sesión</span></h1>
+        <p class="auth-subtitle"><span class="login-desktop-copy">Ingresa a tu cuenta</span><span class="login-mobile-copy">Accede a tu cuenta.</span></p>
+
+        <div id="login-message" class="auth-message" hidden></div>
+
+        <form id="login-form" novalidate>
+          <label for="login-email">Correo electrónico</label>
+          <input id="login-email" name="email" type="email" autocomplete="email"
+                 placeholder="correo@ejemplo.com" required>
+
+          <label for="login-password">Contraseña</label>
+          <div class="password-field">
+            <input id="login-password" name="password" type="password"
+                   autocomplete="current-password" placeholder="••••••••" required>
+            <button class="password-toggle" type="button" data-toggle-password="login-password"
+                    aria-label="Mostrar contraseña">👁</button>
+          </div>
+
+          <button id="forgot-password" class="forgot-link" type="button">
+            ¿Olvidaste tu contraseña?
+          </button>
+
+          <button class="auth-primary" type="submit">Iniciar sesión</button>
+        </form>
+
+        <p class="register-copy">
+          ¿No tienes una cuenta?
+          <a href="registro.html">Regístrate</a>
+        </p>
+
+        <button id="admin-access" class="admin-access admin-access-inside" type="button">
+          Acceso administrador
+        </button>
+
+      </div>
+    </section>
+
+    <aside class="local-products-panel">
+      <img src="../assets/img/auth/campo-login.webp"
+           alt="Producción agrícola local de Soacha y Sibaté">
+      <h2>Productos locales</h2>
+      <h3>para una comunidad más fuerte</h3>
+      <p>
+        Conecta directamente con productores de Soacha y Sibaté,<br>
+        apoya la economía local y encuentra alimentos frescos.
+      </p>
+      <ul>
+        <li>Compra directamente a productores</li>
+        <li>Apoya la economía local</li>
+        <li>Encuentra productos frescos y cercanos</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="auth-footer">AgriMarket · Inicio de sesión</footer>
+
+  <script src="../js/auth.js"></script>
 </body>
 </html>

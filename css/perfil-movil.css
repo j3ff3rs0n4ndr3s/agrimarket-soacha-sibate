@@ -1,0 +1,41 @@
+/* Perfil móvil: se conserva el perfil de escritorio y sus controles originales. */
+body .profile-mobile-account {display:none;}
+@media (max-width:600px) {
+  body header.profile-header {width:calc(100% - 28px);min-height:52px;height:auto;margin:12px auto 0;padding:3px 12px;border-radius:10px;grid-template-columns:minmax(0,1fr) 44px;gap:4px;}
+  body header.profile-header > .profile-brand {font-size:16px;gap:9px;color:#1b5e20;}
+  body .profile-header .profile-brand b,body .profile-header .profile-brand strong {color:#1b5e20;}
+  body .profile-header .brand-leaf {width:19px;height:20px;flex-basis:19px;}
+  body header.profile-header > nav.profile-nav {display:none;}
+  body header.profile-header > .profile-mobile-account {display:block;grid-row:1;grid-column:2;justify-self:end;color:var(--ag-green);}
+  body .profile-mobile-account .ag-account-trigger > svg:not(.ag-mobile-menu-icon) {display:none;}
+  body .profile-mobile-account .ag-mobile-menu-icon {display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+  body .profile-mobile-account .ag-account-panel {width:min(290px,calc(100vw - 40px));max-height:calc(100dvh - 84px);overflow:auto;}
+  body .profile-mobile-account .ag-mobile-navigation {border-bottom:1px solid var(--ag-border);padding-bottom:5px;margin-bottom:5px;}
+  body .profile-mobile-account .ag-account-option {min-height:44px;}
+  body .profile-shell {width:calc(100% - 40px);max-width:100%;margin:24px auto 40px;}
+  body .profile-heading h1 {font-size:23px;line-height:1.25;letter-spacing:-.3px;}
+  body .profile-heading p {font-size:13px;line-height:1.5;margin-top:6px;}
+  body .profile-card {width:100%;min-height:0;margin:30px 0 0;padding:0;background:transparent;border:0;border-radius:0;}
+  body .profile-identity {padding:16px 14px;min-height:90px;background:#fff;border:1px solid var(--ag-border);border-radius:10px;gap:12px;}
+  body .profile-avatar {width:48px;height:48px;flex:0 0 48px;font-size:18px;}
+  body .identity-copy {min-width:0;overflow-wrap:anywhere;}
+  body .identity-copy h2 {font-size:15px;line-height:1.35;}
+  body .identity-copy p {font-size:12px;margin:4px 0;}
+  body .profile-role-badge {font-size:10px;padding:4px 8px;}
+  body .profile-divider {display:none;}
+  body .profile-information {margin-top:24px;}
+  body .profile-information h3 {font-size:14px;margin:0 0 16px;}
+  body .profile-form-grid {grid-template-columns:minmax(0,1fr);gap:18px;}
+  body .profile-form-grid label {min-width:0;gap:6px;font-weight:600;font-size:12px;}
+  body .profile-information input,body .profile-information select {width:100%;min-width:0;min-height:44px;height:auto;padding:10px 12px;border:1px solid var(--ag-border);border-radius:8px;font-size:16px;font-weight:400;}
+  body .profile-actions {margin-top:28px;display:flex;flex-direction:column;gap:12px;}
+  body .profile-actions button {width:100%;min-width:0;min-height:44px;height:auto;padding:12px 14px;text-align:left;font-size:14px;font-weight:600;border-radius:8px;}
+  body .profile-note {font-size:11px;line-height:1.5;margin-top:18px;}
+  body .profile-success {width:100%;margin:18px 0 0;min-height:0;}
+  body .password-modal {padding:14px;}
+  body .password-card {width:100%;max-height:calc(100dvh - 28px);overflow:auto;padding:22px 16px;}
+  body .password-card h2 {font-size:20px;padding-right:36px;}
+  body #password-form input {min-width:0;min-height:44px;font-size:16px;}
+  body .password-actions {flex-wrap:wrap;gap:8px;}
+  body .password-actions button {flex:1 1 120px;min-width:0;min-height:44px;height:auto;padding:10px;font-size:14px;}
+}

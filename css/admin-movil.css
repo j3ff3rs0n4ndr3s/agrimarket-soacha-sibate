@@ -1,0 +1,61 @@
+/* Pantalla 17 del Figma móvil. La lógica administrativa permanece intacta. */
+.ag-admin .admin-mobile-toggle,.ag-admin .admin-mobile-suffix {display:none;}
+@media (max-width:600px) {
+  body.ag-admin header.topbar {width:calc(100% - 28px);min-height:52px;height:auto;margin:12px auto 0;padding:3px 12px;border-radius:10px;grid-template-columns:minmax(0,1fr) 44px;gap:4px;z-index:5;}
+  body.ag-admin header.topbar > a.brand {font-size:16px;gap:9px;color:#1b5e20;letter-spacing:0;}
+  body.ag-admin header.topbar .brand :is(b,strong,.admin-mobile-suffix) {color:#1b5e20;}
+  body.ag-admin .admin-mobile-suffix {display:inline;}
+  body.ag-admin header.topbar .brand svg {width:19px;height:20px;flex:0 0 19px;}
+  body.ag-admin .admin-mobile-toggle {display:grid;place-items:center;width:44px;height:44px;grid-column:2;grid-row:1;justify-self:end;border:0;background:transparent;border-radius:50%;color:var(--green);padding:0;}
+  body.ag-admin .admin-mobile-toggle[aria-expanded="true"] {background:#e7f3e8;}
+  body.ag-admin header.topbar > nav {display:none;}
+  body.ag-admin header.topbar.admin-menu-open > nav {display:flex;position:absolute;top:calc(100% + 5px);right:0;left:auto;grid-column:auto;grid-row:auto;width:min(290px,calc(100vw - 40px));margin:0;padding:6px;flex-direction:column;align-items:stretch;gap:2px;border:1px solid var(--border);border-radius:10px;background:#fff;box-shadow:0 8px 24px #26323818;}
+  body.ag-admin header.topbar > nav .nav-button {justify-content:flex-start;text-align:left;padding:10px 12px;min-height:44px;border-radius:7px;font-size:14px;}
+  body.ag-admin .nav-button.active {background:#edf6ee;}
+  body.ag-admin .nav-button.active::after {display:none;}
+  body.ag-admin #nav-logout {color:#b32626;}
+  body.ag-admin main#admin-main {width:calc(100% - 40px);max-width:100%;margin:24px auto 36px;}
+  body.ag-admin .heading h1 {font-size:24px;line-height:1.25;letter-spacing:-.4px;}
+  body.ag-admin .heading p {font-size:13px;line-height:1.5;margin:6px 0 0;}
+  body.ag-admin #admin-main .stats {width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:30px 0 30px;}
+  body.ag-admin .stat {min-width:0;min-height:88px;padding:12px;border-radius:10px;}
+  body.ag-admin .stat::before {display:none;}
+  body.ag-admin .stat h2 {font-size:13px;line-height:1.3;color:var(--text);margin:0 0 7px;overflow-wrap:anywhere;}
+  body.ag-admin .stat strong {font-size:20px;line-height:1.2;color:var(--green);}
+  body.ag-admin .stat.blue strong {color:#0288d1;}
+  body.ag-admin .stat.orange strong {color:var(--ag-pending);}
+  body.ag-admin .stat.red strong {color:#b32626;}
+  body.ag-admin .stat p {font-size:11px;line-height:1.35;overflow-wrap:anywhere;}
+  body.ag-admin #admin-main .panel {width:100%;min-height:0;padding:14px 12px;margin:0 0 20px;border-radius:10px;}
+  body.ag-admin .panel h2 {font-size:16px;line-height:1.3;margin:0 0 12px;}
+  body.ag-admin .table-scroll {overflow:visible;width:100%;min-width:0;}
+  body.ag-admin .panel table {display:block;width:100%;min-width:0;table-layout:auto;}
+  body.ag-admin .panel thead {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+  body.ag-admin .panel tbody {display:grid;gap:10px;min-width:0;}
+  body.ag-admin .panel tbody tr {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding:11px 0;border-top:1px solid var(--border);min-width:0;align-items:center;}
+  body.ag-admin .panel tbody tr:first-child {border-top:0;padding-top:0;}
+  body.ag-admin .panel td {border:0;padding:0;height:auto;min-width:0;font-size:12px;line-height:1.4;overflow-wrap:anywhere;}
+  body.ag-admin .panel td:nth-child(1) {grid-column:1;grid-row:1;font-size:14px;font-weight:650;}
+  body.ag-admin .panel td:nth-child(2) {grid-column:1/-1;grid-row:2;}
+  body.ag-admin .panel td:nth-child(3) {grid-column:1/-1;grid-row:3;color:var(--muted);}
+  body.ag-admin .panel td:nth-child(4) {grid-column:2;grid-row:1;justify-self:end;}
+  body.ag-admin .panel td:nth-child(5) {grid-column:1/-1;grid-row:4;}
+  body.ag-admin .panel td.empty {grid-column:1/-1;grid-row:auto;padding:10px 0;}
+  body.ag-admin .pill {min-width:0;max-width:100%;padding:6px 9px;font-size:11px;}
+  body.ag-admin .row-actions {display:flex;gap:8px;flex-wrap:wrap;}
+  body.ag-admin .row-actions .action {flex:1 1 90px;min-height:44px;text-align:center;font-size:12px;}
+  body.ag-admin #admin-dialog {width:calc(100% - 24px);max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);min-height:0;padding:18px 14px;border-radius:12px;overflow:auto;}
+  body.ag-admin #admin-dialog::backdrop {background:rgba(38,50,56,.38);}
+  body.ag-admin #admin-dialog h2 {font-size:20px;margin-bottom:10px;}
+  body.ag-admin #admin-dialog > p {font-size:13px;line-height:1.5;}
+  body.ag-admin #dialog-content {min-height:0;}
+  body.ag-admin .list-tools {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;}
+  body.ag-admin .list-tools :is(input,select) {width:100%;min-height:44px;font-size:16px;}
+  body.ag-admin .modal-row {grid-template-columns:minmax(0,1fr);min-width:0;overflow-wrap:anywhere;}
+  body.ag-admin .modal-list {max-height:45dvh;}
+  body.ag-admin .detail {grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0;}
+  body.ag-admin .detail-buttons {gap:8px;}
+  body.ag-admin .detail-buttons .action {flex:1 1 120px;min-height:44px;text-align:center;font-size:12px;}
+  body.ag-admin .dialog-actions .primary {width:100%;min-width:0;min-height:44px;text-align:center;}
+  body.ag-admin #admin-toast {bottom:12px;right:12px;max-width:calc(100% - 24px);}
+}

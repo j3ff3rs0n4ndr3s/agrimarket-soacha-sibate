@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Perfil privado de usuario en AgriMarket.">
+  <title>Mi perfil | AgriMarket</title>
+  <link rel="stylesheet" href="../css/perfil.css">
+  <link rel="stylesheet" href="../css/menu-cuenta.css">
+  <link rel="stylesheet" href="../css/perfil-movil.css">
+</head>
+<body>
+  <header class="profile-header">
+    <a id="profile-brand-link" class="profile-brand" href="#">
+      <svg class="brand-leaf" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M5.2 20.9C6.5 12.5 12.3 7.3 23.9 6.7C20.7 10.6 16.2 13.8 10.4 15.1C14.3 15.1 18.8 13.8 24.5 10.6C20.7 18.3 14.3 21.6 7.1 22.2L5.2 20.9Z" fill="#2E7D32"/>
+  <path d="M7.1 22.8C9.1 16.4 12.9 12.5 19.4 9.9" fill="none" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+      <span><b>Agri</b><strong>Market</strong></span>
+    </a>
+
+    <nav id="profile-nav" class="profile-nav" aria-label="Navegación principal"></nav>
+    <div class="profile-mobile-account ag-account">
+<button aria-controls="ag-account-panel" aria-expanded="false" aria-label="Menú de cuenta y navegación" class="ag-account-trigger" type="button"><svg aria-hidden="true" viewbox="0 0 32 32">
+<circle cx="16" cy="10" r="5.6"></circle>
+<path d="M6.5 27c.5-5.2 4.3-8.1 9.5-8.1S25 21.8 25.5 27"></path>
+</svg><svg aria-hidden="true" class="ag-mobile-menu-icon" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+<div class="ag-account-panel" hidden="" id="ag-account-panel">
+<div class="ag-account-info"><strong id="ag-account-name">Mi cuenta</strong><small id="ag-account-role">Productor</small></div>
+<div aria-label="Navegación principal" class="ag-mobile-navigation" role="group"></div>
+<a class="ag-account-option" href="perfil.html"><span aria-hidden="true">⚙</span> Mi perfil y configuración</a>
+<button class="ag-account-option ag-account-logout" type="button"><span aria-hidden="true">↪</span> Cerrar sesión</button>
+</div>
+</div>
+  </header>
+
+  <main class="profile-shell">
+    <section class="profile-heading">
+      <h1>Mi perfil</h1>
+      <p>Consulta y actualiza tu información personal.</p>
+    </section>
+
+    <div id="profile-success" class="profile-success" hidden>
+      <div>
+        <strong>Cambios guardados</strong>
+        <span>La información de tu perfil se actualizó correctamente.</span>
+      </div>
+    </div>
+
+    <section class="profile-card">
+      <div class="profile-identity">
+        <div id="profile-avatar" class="profile-avatar">U</div>
+
+        <div class="identity-copy">
+          <h2 id="profile-display-name">Usuario</h2>
+          <p id="profile-role-description">Usuario de AgriMarket</p>
+          <span id="profile-role-badge" class="profile-role-badge">Usuario</span>
+        </div>
+      </div>
+
+      <div class="profile-divider"></div>
+
+      <section class="profile-information">
+        <h3>Información personal</h3>
+
+        <form id="profile-form" novalidate>
+          <div class="profile-form-grid">
+            <label>
+              Nombre completo
+              <input id="profile-name" type="text" autocomplete="name">
+            </label>
+
+            <label>
+              Correo electrónico
+              <input id="profile-email" type="email" autocomplete="email">
+            </label>
+
+            <label>
+              Teléfono
+              <input id="profile-phone" type="tel" placeholder="Ej. 300 000 0000" autocomplete="tel">
+            </label>
+
+            <label>
+              Municipio
+              <select id="profile-city">
+                <option value="Soacha">Soacha, Cundinamarca</option>
+                <option value="Sibaté">Sibaté, Cundinamarca</option>
+              </select>
+            </label>
+
+            <label>
+              Tipo de usuario
+              <input id="profile-role" type="text" disabled>
+            </label>
+
+            <label>
+              <span id="profile-extra-label">Información adicional</span>
+              <input id="profile-extra" type="text" maxlength="120">
+            </label>
+          </div>
+
+          <div id="profile-error" class="profile-error" hidden></div>
+
+          <div class="profile-actions">
+            <button class="btn-save" type="submit">Guardar cambios</button>
+            <button id="change-password-open" class="btn-outline" type="button">Cambiar contraseña</button>
+            <button id="logout-button" class="btn-outline" type="button">Cerrar sesión</button>
+          </div>
+        </form>
+      </section>
+
+      <p class="profile-note">
+        Los datos se utilizan únicamente para las funciones necesarias de AgriMarket.
+      </p>
+    </section>
+  </main>
+
+  <div id="password-modal" class="password-modal" hidden>
+    <div class="password-card" role="dialog" aria-modal="true" aria-labelledby="password-title">
+      <button id="password-close" class="password-close" type="button" aria-label="Cerrar">×</button>
+
+      <h2 id="password-title">Cambiar contraseña</h2>
+      <p>Actualiza la contraseña de tu cuenta.</p>
+
+      <form id="password-form">
+        <label>
+          Contraseña actual
+          <input id="current-password" type="password" autocomplete="current-password">
+        </label>
+
+        <label>
+          Nueva contraseña
+          <input id="new-password" type="password" minlength="6" autocomplete="new-password">
+        </label>
+
+        <label>
+          Confirmar nueva contraseña
+          <input id="confirm-password" type="password" minlength="6" autocomplete="new-password">
+        </label>
+
+        <div id="password-error" class="profile-error" hidden></div>
+
+        <div class="password-actions">
+          <button id="password-cancel" class="btn-outline" type="button">Cancelar</button>
+          <button class="btn-save" type="submit">Guardar contraseña</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/perfil-v1.js"></script>
+  <script src="../js/menu-cuenta.js"></script>
+  <script>
+    // Reutiliza la navegación de perfil según el rol, sin cambiar la lógica de la cuenta.
+    document.addEventListener('DOMContentLoaded', () => {
+      const nav = document.querySelector('#profile-nav');
+      const mobile = document.querySelector('.profile-mobile-account .ag-mobile-navigation');
+      const links = [...nav.querySelectorAll('a')];
+      links.filter(link => link.getAttribute('href') !== 'perfil.html').forEach(link => {
+        const item = link.cloneNode(true);
+        item.className = 'ag-account-option';
+        mobile.append(item);
+      });
+      const producer = links.some(link => link.getAttribute('href') === 'mis-productos.html');
+      if (!links.length) return;
+      const extra = document.createElement('a');
+      extra.className = 'ag-account-option';
+      extra.href = producer ? 'publicar-producto.html' : 'favoritos.html';
+      extra.textContent = producer ? 'Publicar producto' : 'Mis favoritos';
+      mobile.append(extra);
+      document.querySelector('.profile-mobile-account a[href="perfil.html"]').setAttribute('aria-current','page');
+    });
+  </script>
+</body>
+</html>

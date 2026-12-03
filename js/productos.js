@@ -28,6 +28,65 @@ const productosBase = [
   { id: 24, nombre: "Mora", precio: 7800, unidad: "kg", productor: "Jorge Ramírez", categoria: "frutas", disponible: true, imagen: "../assets/img/productos/mora.jpg", fecha: 1 }
 ];
 
+
+// Productos creados o editados desde el panel del productor.
+// Si un ID ya existe, el registro guardado en localStorage actúa como actualización.
+try {
+  const productosGuardados = JSON.parse(
+    localStorage.getItem("agrimarket_productos_publicados") || "[]"
+  );
+
+  if (Array.isArray(productosGuardados)) {
+    productosGuardados.forEach(productoGuardado => {
+      const indice = productosBase.findIndex(
+        producto => Number(producto.id) === Number(productoGuardado.id)
+      );
+
+      if (indice >= 0) {
+        productosBase[indice] = {
+          ...productosBase[indice],
+          ...productoGuardado
+        };
+      } else {
+        productosBase.push(productoGuardado);
+      }
+    });
+  }
+} catch (error) {
+  console.warn("No fue posible cargar los productos publicados localmente.", error);
+}
+
+
+// Ocultar productos eliminados desde "Mis productos".
+try {
+  const idsEliminados = JSON.parse(
+    localStorage.getItem("agrimarket_productos_eliminados") || "[]"
+  );
+
+  if (Array.isArray(idsEliminados) && idsEliminados.length) {
+    const conjuntoEliminados = new Set(idsEliminados.map(Number));
+
+    for (let i = productosBase.length - 1; i >= 0; i--) {
+      if (conjuntoEliminados.has(Number(productosBase[i].id))) {
+        productosBase.splice(i, 1);
+      }
+    }
+  }
+} catch (error) {
+  console.warn("No fue posible aplicar los productos eliminados.", error);
+}
+
+// Moderación administrativa: conservar el inventario privado y el historial.
+try {
+  const vista = location.pathname.split('/').pop();
+  if (['catalogo.html','consumidor.html','favoritos.html','producto.html','solicitud-compra.html','productor.html','index.html',''].includes(vista)) {
+    const estados = JSON.parse(localStorage.getItem('agrimarket_moderacion_productos') || '{}');
+    for (let i = productosBase.length - 1; i >= 0; i--) {
+      if (['oculto','revision'].includes(estados[String(productosBase[i].id)])) productosBase.splice(i,1);
+    }
+  }
+} catch (error) { console.warn('No fue posible cargar la moderación.', error); }
+
 const PAGE_SIZE = 6;
 let paginaActual = 1;
 let filtrosAplicados = {
@@ -42,24 +101,40 @@ let filtrosAplicados = {
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
-function favoritosGuardados() {
+// Favoritos privados por identificador estable de la cuenta (MVP local).
+function claveFavoritosCuenta() {
   try {
-    return JSON.parse(localStorage.getItem("agrimarket_favoritos") || "[]");
-  } catch {
-    return [];
-  }
+    const sesion = JSON.parse(localStorage.getItem("agrimarket_sesion") || "null");
+    if (sesion?.rol !== "consumidor") return null;
+    const identidad = sesion.id ? `id:${sesion.id}` : sesion.email ? `email:${sesion.email.trim().toLowerCase()}` : null;
+    return identidad ? `agrimarket_favoritos_cuenta:${encodeURIComponent(identidad)}` : null;
+  } catch { return null; }
 }
-
+function favoritosGuardados() {
+  const clave = claveFavoritosCuenta();
+  if (!clave) return [];
+  try {
+    const ids = JSON.parse(localStorage.getItem(clave) || "[]");
+    return Array.isArray(ids) ? [...new Set(ids.map(Number).filter(n => Number.isSafeInteger(n) && n > 0))] : [];
+  } catch { return []; }
+}
 function guardarFavoritos(ids) {
-  localStorage.setItem("agrimarket_favoritos", JSON.stringify(ids));
+  const clave = claveFavoritosCuenta();
+  if (!clave) return false;
+  try { localStorage.setItem(clave, JSON.stringify(ids)); return true; }
+  catch { alert("No fue posible guardar tus favoritos en este navegador."); return false; }
 }
-
-function toggleFavorito(id) {
+function alternarFavoritoCuenta(id) {
+  if (!claveFavoritosCuenta()) {
+    window.location.href = "login.html";
+    return false;
+  }
   const favoritos = favoritosGuardados();
-  const existe = favoritos.includes(id);
-  const nuevos = existe ? favoritos.filter(item => item !== id) : [...favoritos, id];
-  guardarFavoritos(nuevos);
-  render();
+  const nuevos = favoritos.includes(id) ? favoritos.filter(item => item !== id) : [...favoritos, id];
+  return guardarFavoritos(nuevos);
+}
+function toggleFavorito(id) {
+  if (alternarFavoritoCuenta(id)) render();
 }
 
 function leerFiltros() {
@@ -117,7 +192,7 @@ function formatoPrecio(valor) {
 }
 
 function tarjetaProducto(producto, favoritos) {
-  const esFavorito = favoritos.includes(producto.id);
+  const esFavorito = favoritos.includes(Number(producto.id));
 
   return `
     <article class="catalog-product-card">
@@ -132,6 +207,7 @@ function tarjetaProducto(producto, favoritos) {
             class="favorite ${esFavorito ? "is-favorite" : ""}"
             type="button"
             data-favorito="${producto.id}"
+            aria-pressed="${esFavorito}"
             aria-label="${esFavorito ? "Quitar" : "Agregar"} ${producto.nombre} ${esFavorito ? "de" : "a"} favoritos"
           >${esFavorito ? "♥" : "♡"}</button>
         </div>
@@ -172,6 +248,7 @@ function render() {
   if (!grid) return;
 
   const filtrados = ordenarProductos(aplicarFiltros(productosBase));
+  paginaActual = Math.min(paginaActual, Math.max(1, Math.ceil(filtrados.length / PAGE_SIZE)));
   const inicio = (paginaActual - 1) * PAGE_SIZE;
   const pagina = filtrados.slice(inicio, inicio + PAGE_SIZE);
   const favoritos = favoritosGuardados();
@@ -229,14 +306,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  filtrosAplicados = {
-    texto: "",
-    categorias: [],
-    min: null,
-    max: null,
-    disponibles: false,
-    agotados: false
-  };
-
+  if ($("#catalog-product-grid")) leerFiltros();
   render();
+});
+
+window.addEventListener("pageshow", event => { if (event.persisted) render(); });
+window.addEventListener("storage", event => {
+  if (event.key === "agrimarket_sesion" || event.key === claveFavoritosCuenta()) render();
 });
