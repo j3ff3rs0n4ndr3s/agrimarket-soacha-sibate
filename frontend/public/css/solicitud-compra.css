@@ -1,0 +1,493 @@
+@import url("./agrimarket-ui.css");
+
+:root {
+  --green: var(--ag-green);
+  --green-dark: var(--ag-green-dark);
+  --green-soft: #d8efd9;
+  --text: var(--ag-text);
+  --muted: var(--ag-muted);
+  --border: var(--ag-border);
+  --bg: var(--ag-bg);
+  --white: var(--ag-surface);
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--ag-font);
+}
+
+a { color: inherit; text-decoration: none; }
+button, textarea { font: inherit; }
+
+/* Header */
+.request-header {
+  width: calc(100% - 64px);
+  max-width: 1384px;
+  height: 78px;
+  margin: 22px auto 0;
+  padding: 0 29px 0 20px;
+  display: grid;
+  grid-template-columns: 300px 1fr 80px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 15px;
+}
+
+.request-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.request-brand strong { color: var(--green); }
+
+.brand-leaf {
+  width: 25px;
+  height: 28px;
+  display: block;
+  flex: 0 0 25px;
+}
+
+.request-nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 54px;
+  font-size: 14px;
+}
+
+.request-nav a {
+  padding: 9px 2px;
+  color: var(--text);
+}
+
+.request-nav a.active {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.request-user-icon {
+  justify-self: end;
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+}
+
+.request-user-icon svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Main */
+.request-shell {
+  width: calc(100% - 140px);
+  max-width: 1308px;
+  margin: 44px auto 70px;
+}
+
+.request-heading h1 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.12;
+  letter-spacing: -.7px;
+}
+
+.request-heading p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.request-layout {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: 408px minmax(0, 1fr);
+  gap: 42px;
+  align-items: stretch;
+}
+
+/* Left product card */
+.product-summary-card,
+.request-form-card {
+  background: #fff;
+  border: 1px solid #dfe4e1;
+  border-radius: 18px;
+}
+
+.product-summary-card {
+  min-height: 632px;
+  padding: 28px 28px 18px;
+}
+
+.request-product-image {
+  width: 100%;
+  height: 225px;
+  display: block;
+  object-fit: cover;
+  background: #edf2ed;
+  border-radius: 12px;
+}
+
+.product-summary-copy {
+  margin-top: 32px;
+}
+
+.product-summary-copy h2 {
+  margin: 0;
+  font-size: 29px;
+  line-height: 1.08;
+}
+
+.product-summary-copy strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--green);
+  font-size: 27px;
+  line-height: 1.05;
+}
+
+.product-summary-copy p {
+  margin: 15px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.producer-summary {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 15px;
+  align-items: center;
+}
+
+.producer-summary > img {
+  width: 108px;
+  height: 108px;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #e8eee9;
+}
+
+.producer-summary h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+.producer-summary p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.producer-summary span {
+  margin-top: 8px;
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.producer-summary b {
+  margin-top: 10px;
+  padding: 7px 10px;
+  display: inline-flex;
+  color: #37843e;
+  background: #cfeacf;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.producer-profile-link {
+  width: 100%;
+  height: 42px;
+  margin-top: 19px;
+  padding: 0 12px;
+  display: grid;
+  grid-template-columns: 34px 1fr 24px;
+  align-items: center;
+  color: var(--green);
+  border: 1.5px solid var(--green);
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+.producer-profile-link svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.producer-profile-link b {
+  justify-self: end;
+  font-size: 29px;
+  font-weight: 400;
+}
+
+/* Right form */
+.request-form-card {
+  min-height: 632px;
+  padding: 35px 37px 18px;
+}
+
+.request-form-card > h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+#purchase-request-form {
+  margin-top: 36px;
+}
+
+.field-group > label {
+  display: block;
+  margin-bottom: 15px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.quantity-control {
+  width: 244px;
+  height: 53px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  border: 1px solid #d8ddda;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.quantity-control button {
+  height: 100%;
+  color: var(--text);
+  background: #fff;
+  border: 0;
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.quantity-control strong {
+  text-align: center;
+  font-size: 17px;
+}
+
+.message-group {
+  margin-top: 40px;
+}
+
+.message-group textarea {
+  width: 100%;
+  height: 171px;
+  padding: 18px;
+  resize: vertical;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid #d7ddda;
+  border-radius: 11px;
+  outline: 0;
+  line-height: 1.45;
+}
+
+.message-group textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, .08);
+}
+
+.message-group textarea::placeholder {
+  color: #9fb1ba;
+}
+
+.request-total-box {
+  min-height: 72px;
+  margin-top: 40px;
+  padding: 13px 16px;
+  display: grid;
+  align-content: center;
+  gap: 7px;
+  border: 1px solid #d8ddda;
+  border-radius: 10px;
+}
+
+.request-total-box strong {
+  color: var(--green);
+  font-size: 13px;
+}
+
+.request-total-box span {
+  font-size: 14px;
+}
+
+.request-error {
+  margin-top: 13px;
+  padding: 10px 12px;
+  color: #9b3030;
+  background: #fdecec;
+  border: 1px solid #f1c8c8;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.request-actions {
+  margin-top: 25px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 84px;
+}
+
+.request-actions button {
+  width: 138px;
+  height: 55px;
+  border-radius: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  color: var(--text);
+  background: #fff;
+  border: 1.5px solid var(--green);
+}
+
+.btn-send {
+  color: #fff;
+  background: var(--green);
+  border: 1px solid var(--green);
+}
+
+.btn-send:hover {
+  background: var(--green-dark);
+}
+
+/* Laptop adaptation */
+@media (min-width: 1001px) and (max-height: 900px) {
+  .request-shell {
+    margin-top: 30px;
+    margin-bottom: 32px;
+  }
+
+  .request-heading h1 { font-size: 32px; }
+
+  .request-layout {
+    margin-top: 25px;
+    grid-template-columns: 370px minmax(0, 1fr);
+  }
+
+  .product-summary-card,
+  .request-form-card {
+    min-height: 560px;
+  }
+
+  .product-summary-card {
+    padding: 23px 24px 16px;
+  }
+
+  .request-product-image {
+    height: 190px;
+  }
+
+  .product-summary-copy {
+    margin-top: 23px;
+  }
+
+  .producer-summary {
+    margin-top: 22px;
+    grid-template-columns: 90px 1fr;
+  }
+
+  .producer-summary > img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .request-form-card {
+    padding-top: 29px;
+  }
+
+  #purchase-request-form {
+    margin-top: 27px;
+  }
+
+  .message-group {
+    margin-top: 28px;
+  }
+
+  .message-group textarea {
+    height: 135px;
+  }
+
+  .request-total-box {
+    margin-top: 27px;
+  }
+
+  .request-actions {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .request-header {
+    width: calc(100% - 30px);
+    grid-template-columns: 1fr auto;
+  }
+
+  .request-nav { display: none; }
+
+  .request-shell {
+    width: calc(100% - 36px);
+  }
+
+  .request-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .product-summary-card,
+  .request-form-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 580px) {
+  .request-heading h1 { font-size: 29px; }
+
+  .product-summary-card,
+  .request-form-card {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .producer-summary {
+    grid-template-columns: 76px 1fr;
+  }
+
+  .producer-summary > img {
+    width: 76px;
+    height: 76px;
+  }
+
+  .request-actions {
+    gap: 10px;
+  }
+
+  .request-actions button {
+    width: 50%;
+  }
+}

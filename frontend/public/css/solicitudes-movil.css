@@ -1,0 +1,61 @@
+/* Pantalla 13 de Figma: Mis solicitudes (390 x 844).
+   Se mantienen los controles originales y los cinco estados. */
+body .requests-mobile-header .ag-mobile-menu-icon,
+body .requests-mobile-header .ag-mobile-navigation {display:none;}
+@media (max-width:600px) {
+  body header.site-header.requests-mobile-header {width:calc(100% - 28px);min-height:52px;height:auto;margin:12px auto 0;padding:3px 12px;border-radius:10px;grid-template-columns:minmax(0,1fr) 44px;gap:4px;}
+  body header.requests-mobile-header > a.brand {font-size:16px;gap:9px;color:#1b5e20;}
+  body .requests-mobile-header :is(.brand-dark,.brand-green) {color:#1b5e20;}
+  body .requests-mobile-header .brand-icon {width:19px;height:20px;flex:0 0 19px;}
+  body header.requests-mobile-header > nav.catalog-nav {display:none;}
+  body header.requests-mobile-header > .profile-link {justify-self:end;width:44px;height:44px;}
+  body .requests-mobile-header .ag-account-trigger > svg:not(.ag-mobile-menu-icon) {display:none;}
+  body .requests-mobile-header .ag-account-trigger > svg.ag-mobile-menu-icon {display:block;width:22px;height:22px;stroke-width:2;fill:none;stroke:currentColor;}
+  body .requests-mobile-header .ag-mobile-navigation {display:block;border-bottom:1px solid var(--ag-border);padding-bottom:5px;margin-bottom:5px;}
+  body .requests-mobile-header .ag-account-panel {width:min(290px,calc(100vw - 40px));max-height:calc(100dvh - 84px);overflow:auto;}
+  body .requests-mobile-header .ag-account-option {min-height:44px;}
+  body .requests-shell {width:calc(100% - 40px);max-width:100%;margin:24px auto 36px;}
+  body .requests-heading {display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:0;background:transparent;border:0;border-radius:0;}
+  body .requests-heading .eyebrow {display:none;}
+  body .requests-heading h1 {font-size:24px;line-height:1.25;letter-spacing:-.4px;}
+  body .requests-heading p {font-size:13px;line-height:1.5;margin:6px 0 0;}
+  body .requests-heading .btn,body .requests-empty .btn {width:100%;min-height:44px;font-size:14px;line-height:1.4;border-radius:8px;}
+  body .request-stats {margin:18px 0 0;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  body .request-stats .stat-card {min-height:68px;padding:10px 8px;gap:5px;border-radius:9px;min-width:0;}
+  body .request-stats .stat-card span {font-size:11px;line-height:1.3;overflow-wrap:anywhere;}
+  body .request-stats .stat-card strong {font-size:20px;line-height:1.2;}
+  body #stat-pendientes {color:var(--ag-pending);}
+  body #stat-aceptadas {color:var(--ag-accepted);}
+  body #stat-rechazadas {color:var(--ag-rejected);}
+  body #stat-finalizadas {color:var(--ag-finished);}
+  body #stat-canceladas {color:var(--ag-cancelled);}
+  body .requests-panel {margin-top:22px;padding:0;background:transparent;border:0;border-radius:0;}
+  body .requests-toolbar {align-items:stretch;gap:12px;padding:0;border:0;}
+  body .requests-toolbar h2 {font-size:16px;}
+  body .requests-toolbar p {font-size:12px;line-height:1.4;margin:4px 0 0;}
+  body .status-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+  body .filter-chip {min-height:44px;padding:5px 3px;font-size:11px;line-height:1.3;border-radius:8px;white-space:normal;overflow-wrap:anywhere;}
+  body .requests-list {margin-top:14px;gap:14px;}
+  body .request-card {display:grid;grid-template-columns:64px minmax(0,1fr);align-items:start;gap:10px;padding:12px;border-radius:10px;min-width:0;}
+  body .request-image {width:64px;height:64px;border-radius:8px;}
+  body .request-main {display:contents;}
+  body .request-title-row {grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;overflow-wrap:anywhere;}
+  body .request-code {font-size:10px;line-height:1.3;}
+  body .request-title-row h3 {font-size:15px;line-height:1.3;margin:3px 0;}
+  body .request-title-row p {font-size:12px;line-height:1.4;}
+  body .request-status {font-size:11px;line-height:1.3;padding:6px 9px;}
+  body .request-details {grid-column:1/-1;margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+  body .request-details div {min-width:0;padding:9px;border-radius:7px;overflow-wrap:anywhere;}
+  body .request-details span {font-size:11px;line-height:1.4;}
+  body .request-details strong {font-size:12px;line-height:1.4;}
+  body .request-footer {grid-column:1/-1;display:flex;justify-content:space-between;align-items:stretch;margin:0;gap:6px;}
+  body .request-footer > :is(a,button) {min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:5px 4px;font-size:12px;text-align:center;line-height:1.4;flex:1 1 100px;}
+  body .requests-empty,body .filtered-empty {margin:14px 0 0;padding:22px 14px;background:#fff;border:1px solid var(--ag-border);border-radius:10px;font-size:13px;}
+  body .requests-empty h2 {font-size:17px;}
+  body .requests-empty p {font-size:13px;line-height:1.5;}
+  body .requests-empty[hidden],body .requests-list[hidden] {display:none;}
+}
+@media (max-width:350px) {
+  body .request-stats {grid-template-columns:repeat(2,minmax(0,1fr));}
+  body .status-filters {grid-template-columns:repeat(2,minmax(0,1fr));}
+}

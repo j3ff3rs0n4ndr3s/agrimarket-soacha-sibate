@@ -1,0 +1,960 @@
+@import url("./agrimarket-ui.css");
+
+:root {
+  --auth-green: var(--ag-green);
+  --auth-green-dark: var(--ag-green-dark);
+  --auth-green-soft: #eef7ef;
+  --auth-text: var(--ag-text);
+  --auth-muted: var(--ag-muted);
+  --auth-border: var(--ag-border);
+  --auth-bg: var(--ag-bg);
+  --auth-white: var(--ag-surface);
+  --auth-danger: #a23636;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--auth-bg); }
+
+body.auth-page {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--auth-text);
+  background: var(--auth-bg);
+  font-family: var(--ag-font);
+}
+
+a { color: inherit; text-decoration: none; }
+
+button, input, select { font: inherit; }
+
+.auth-topbar {
+  width: calc(100% - 64px);
+  max-width: 1384px;
+  height: 78px;
+  margin: 22px auto 0;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--auth-white);
+  border: 1px solid var(--auth-border);
+  border-radius: 15px;
+}
+
+.auth-brand,
+.auth-card-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.auth-brand strong,
+.auth-card-brand strong { color: var(--auth-green); }
+
+.auth-leaf {
+  color: var(--auth-green);
+  font-size: 30px;
+  line-height: 1;
+  transform: rotate(-22deg);
+}
+
+.auth-leaf.big { font-size: 39px; }
+
+.auth-location {
+  color: var(--auth-muted);
+  font-size: 14px;
+}
+
+.auth-link:hover { color: var(--auth-green); }
+
+.login-layout {
+  width: calc(100% - 232px);
+  max-width: 1172px;
+  min-height: 760px;
+  margin: 56px auto 0;
+  display: grid;
+  grid-template-columns: 1.12fr .96fr;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--auth-border);
+  border-radius: 26px;
+}
+
+.login-panel {
+  display: grid;
+  place-items: center;
+  padding: 64px 46px;
+}
+
+.login-card {
+  width: min(100%, 430px);
+  padding: 34px 25px 20px;
+  border: 3px solid #e6ebe7;
+  border-radius: 26px;
+}
+
+.auth-card-brand {
+  justify-content: center;
+  margin-bottom: 22px;
+  font-size: 31px;
+}
+
+.auth-card-brand.compact {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.login-card h1,
+.register-card h2 {
+  margin: 0;
+  text-align: center;
+  font-size: 25px;
+}
+
+.auth-subtitle {
+  margin: 8px 0 28px;
+  text-align: center;
+  color: var(--auth-muted);
+}
+
+#login-form,
+#register-form {
+  display: grid;
+}
+
+#login-form label,
+#register-form label {
+  margin: 0 0 7px;
+  font-weight: 800;
+}
+
+#login-form input,
+#register-form input,
+#register-form select {
+  width: 100%;
+  min-height: 64px;
+  padding: 0 18px;
+  color: var(--auth-text);
+  background: #fff;
+  border: 3px solid #cfd9dd;
+  border-radius: 19px;
+  outline: 0;
+}
+
+#register-form input,
+#register-form select {
+  min-height: 48px;
+  border-width: 2px;
+  border-radius: 13px;
+}
+
+#login-form input:focus,
+#register-form input:focus,
+#register-form select:focus {
+  border-color: var(--auth-green);
+  box-shadow: 0 0 0 4px rgba(46, 125, 50, .08);
+}
+
+#login-form label:not(:first-child),
+#register-form label:not(:first-child) {
+  margin-top: 18px;
+}
+
+.password-field { position: relative; }
+
+.password-field input { padding-right: 52px !important; }
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: .62;
+}
+
+.forgot-link {
+  justify-self: end;
+  margin: 11px 0 22px;
+  padding: 0;
+  color: var(--auth-green);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.auth-primary {
+  min-height: 66px;
+  margin-top: 2px;
+  color: #fff;
+  background: var(--auth-green);
+  border: 0;
+  border-radius: 22px;
+  font-weight: 800;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#register-form .auth-primary {
+  min-height: 50px;
+  margin-top: 22px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+.auth-primary:hover { background: var(--auth-green-dark); }
+
+.register-copy {
+  margin: 15px 0 0;
+  text-align: center;
+  color: var(--auth-muted);
+}
+
+.register-copy a,
+.back-to-login {
+  color: var(--auth-green);
+  font-weight: 800;
+}
+
+.admin-access {
+  width: 86%;
+  min-height: 41px;
+  margin: -1px auto 0;
+  display: block;
+  color: var(--auth-green);
+  background: #fff;
+  border: 1px solid #d8ddda;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transform: translateY(20px);
+}
+
+.local-products-panel {
+  padding: 48px 44px;
+  background: var(--auth-green-soft);
+}
+
+.local-products-panel img {
+  width: 100%;
+  height: 295px;
+  display: block;
+  object-fit: cover;
+  border-radius: 19px;
+}
+
+.local-products-panel h2 {
+  margin: 42px 0 0;
+  color: #24702d;
+  font-size: 31px;
+}
+
+.local-products-panel h3 {
+  margin: 2px 0 36px;
+  color: var(--auth-muted);
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.local-products-panel p {
+  color: var(--auth-muted);
+  line-height: 1.3;
+}
+
+.local-products-panel ul {
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 24px;
+  list-style: none;
+}
+
+.local-products-panel li::before {
+  content: "✓";
+  width: 25px;
+  height: 25px;
+  margin-right: 15px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--auth-green);
+  border: 1px solid var(--auth-green);
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.auth-footer {
+  padding: 54px 0 32px;
+  text-align: center;
+  color: #91a7b4;
+  font-size: 13px;
+}
+
+.auth-message {
+  margin-bottom: 18px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.auth-message.error {
+  color: var(--auth-danger);
+  background: #fdecec;
+  border: 1px solid #f4caca;
+}
+
+.auth-message.info {
+  color: #245e2a;
+  background: #eef8ef;
+  border: 1px solid #c8e3cb;
+}
+
+/* Registro */
+.register-shell {
+  width: calc(100% - 110px);
+  max-width: 1338px;
+  margin: 32px auto 70px;
+}
+
+.register-heading h1 {
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: -.9px;
+}
+
+.register-heading p {
+  margin: 5px 0 0;
+  color: var(--auth-muted);
+}
+
+.registration-success {
+  margin: -44px 0 18px 175px;
+  max-width: 646px;
+  padding: 12px 18px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  color: #2f7d37;
+  background: #eef8ef;
+  border: 1px solid #55a65b;
+  border-radius: 10px;
+}
+
+.registration-success:not([hidden]) { display: flex; }
+
+.registration-success div {
+  display: grid;
+  gap: 8px;
+}
+
+.registration-success span {
+  color: #455b62;
+  font-size: 12px;
+}
+
+.registration-success > b { font-size: 11px; }
+
+.register-progress {
+  margin: 26px 0 40px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.register-progress li {
+  position: relative;
+  min-width: 215px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #78909c;
+  font-size: 13px;
+}
+
+.register-progress li:not(:last-child)::after {
+  content: "";
+  width: 88px;
+  height: 1px;
+  margin-left: 9px;
+  background: #d8ddda;
+}
+
+.register-progress span {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d2d9d5;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.register-progress li.active,
+.register-progress li.complete { color: var(--auth-green); }
+
+.register-progress li.active span,
+.register-progress li.complete span {
+  color: #fff;
+  background: var(--auth-green);
+  border-color: var(--auth-green);
+}
+
+.register-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(340px, .77fr);
+  gap: 68px;
+  align-items: start;
+}
+
+.role-panel,
+.register-card {
+  background: #fff;
+  border: 1px solid var(--auth-border);
+  border-radius: 18px;
+}
+
+.role-panel { padding: 28px 26px 38px; }
+
+.role-panel h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.role-panel > p {
+  margin: 5px 0 28px;
+  color: var(--auth-muted);
+  font-size: 13px;
+}
+
+.role-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 38px;
+}
+
+.role-card {
+  min-height: 210px;
+  padding: 21px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: var(--auth-text);
+  background: #fff;
+  border: 1px solid #dfe5e1;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.role-card.selected {
+  color: #236d2c;
+  background: #f0f8f1;
+  border: 2px solid var(--auth-green);
+}
+
+.role-circle {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--auth-green);
+  border-radius: 50%;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.role-circle.soft {
+  color: var(--auth-green);
+  background: #eef7ef;
+}
+
+.role-card strong { font-size: 19px; }
+
+.role-card small {
+  max-width: 180px;
+  min-height: 44px;
+  color: #3c4c52;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.radio-indicator {
+  width: 31px;
+  height: 31px;
+  display: block;
+  border: 1px solid #d2d8d4;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.role-card.selected .radio-indicator {
+  border: 2px solid var(--auth-green);
+  box-shadow: inset 0 0 0 7px #fff;
+  background: var(--auth-green);
+}
+
+.register-card {
+  padding: 20px 18px 18px;
+}
+
+.register-card h2 { font-size: 18px; }
+
+.register-card .auth-subtitle {
+  margin: 4px 0 16px;
+  font-size: 12px;
+}
+
+.back-to-login {
+  margin-top: 14px;
+  display: block;
+  text-align: center;
+  font-size: 13px;
+}
+
+.register-note {
+  margin-top: 34px;
+  color: var(--auth-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+  .login-layout {
+    width: calc(100% - 36px);
+    grid-template-columns: 1fr;
+  }
+
+  .local-products-panel { display: none; }
+
+  .register-shell { width: calc(100% - 36px); }
+
+  .registration-success {
+    margin: 18px 0;
+    max-width: none;
+  }
+
+  .register-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .register-progress li { min-width: auto; flex: 1; }
+
+  .register-progress li:not(:last-child)::after { flex: 1; }
+
+  .register-card { max-width: 540px; width: 100%; }
+}
+
+@media (max-width: 620px) {
+  .auth-topbar {
+    width: calc(100% - 24px);
+    padding: 0 18px;
+  }
+
+  .auth-brand { font-size: 19px; }
+
+  .login-layout {
+    margin-top: 24px;
+    border: 0;
+  }
+
+  .login-panel { padding: 30px 18px; }
+
+  .login-card { border-width: 1px; }
+
+  .register-heading h1 { font-size: 31px; }
+
+  .register-progress b { display: none; }
+
+  .role-cards { grid-template-columns: 1fr; gap: 14px; }
+
+  .role-card { min-height: 160px; }
+}
+
+
+/* =========================================================
+   LOGIN DESKTOP — AJUSTE EXACTO AL SVG HI-FI DE FIGMA
+   Referencia: 1448 × 1086
+   ========================================================= */
+
+.auth-topbar {
+  width: calc(100% - 64px);
+  max-width: 1384px;
+  height: 78px;
+  margin: 22px auto 0;
+  padding: 0 21px;
+  border-radius: 15px;
+}
+
+.figma-leaf {
+  width: 25px;
+  height: 28px;
+  display: block;
+  flex: 0 0 25px;
+}
+
+.auth-topbar .auth-brand {
+  gap: 13px;
+  font-size: 24px;
+}
+
+.login-layout {
+  position: relative;
+  width: min(1208px, calc(100% - 64px));
+  max-width: 1208px;
+  min-height: 780px;
+  height: 780px;
+  margin: 50px auto 0;
+  grid-template-columns: 650px 558px;
+  overflow: hidden;
+  border: 1px solid #E0E0E0;
+  border-radius: 26px;
+  background: #fff;
+}
+
+.login-panel {
+  position: relative;
+  display: block;
+  padding: 88px 0 0 95px;
+}
+
+.login-card {
+  width: 437px;
+  min-height: 585px;
+  padding: 38px 24px 24px;
+  border: 3px solid #E8ECE8;
+  border-radius: 27px;
+  background: #fff;
+}
+
+.login-card .auth-card-brand {
+  margin: 0 0 24px;
+  gap: 11px;
+  font-size: 30px;
+}
+
+.login-card .auth-card-brand .figma-leaf {
+  width: 36px;
+  height: 40px;
+  flex-basis: 36px;
+}
+
+.login-card h1 {
+  font-size: 25px;
+  line-height: 1.18;
+}
+
+.login-card .auth-subtitle {
+  margin: 8px 0 31px;
+  font-size: 15px;
+}
+
+#login-form label {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+#login-form input {
+  min-height: 64px;
+  height: 64px;
+  padding: 0 18px;
+  border: 3px solid #C7D0D6;
+  border-radius: 19px;
+}
+
+#login-form label:not(:first-child) {
+  margin-top: 18px;
+}
+
+.forgot-link {
+  margin: 12px 0 24px;
+  font-size: 14px;
+}
+
+#login-form .auth-primary {
+  min-height: 69px;
+  height: 69px;
+  border-radius: 21px;
+  font-size: 18px;
+}
+
+.register-copy {
+  margin-top: 13px;
+  line-height: 1.45;
+}
+
+.register-copy a {
+  display: block;
+}
+
+.local-products-panel {
+  height: 780px;
+  padding: 50px 45px 0;
+  background: #F1F8F2;
+}
+
+.local-products-panel img {
+  width: 468px;
+  height: 300px;
+  border-radius: 22px;
+  object-fit: cover;
+}
+
+.local-products-panel h2 {
+  margin: 39px 0 0;
+  color: #23752D;
+  font-size: 31px;
+  line-height: 1.1;
+}
+
+.local-products-panel h3 {
+  margin: 4px 0 43px;
+  color: #607D8B;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.local-products-panel p {
+  margin: 0;
+  max-width: 430px;
+  color: #607D8B;
+  line-height: 1.25;
+  font-size: 14px;
+}
+
+.local-products-panel ul {
+  margin-top: 23px;
+  gap: 21px;
+}
+
+.local-products-panel li {
+  font-size: 14px;
+}
+
+.local-products-panel li::before {
+  width: 25px;
+  height: 25px;
+  margin-right: 15px;
+}
+
+.admin-access-figma {
+  position: absolute;
+  z-index: 20;
+  left: 440px;
+  bottom: 98px;
+  width: 330px;
+  min-height: 42px;
+  height: 42px;
+  margin: 0;
+  transform: none;
+  color: #2E7D32;
+  background: #fff;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-footer {
+  padding: 54px 0 32px;
+  color: #90A4AE;
+  font-size: 13px;
+}
+
+@media (max-width: 1260px) {
+  .login-layout {
+    width: calc(100% - 48px);
+    grid-template-columns: 53.8% 46.2%;
+  }
+
+  .login-panel {
+    padding-left: max(24px, calc((100% - 437px) / 2));
+  }
+
+  .local-products-panel {
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+
+  .local-products-panel img {
+    width: 100%;
+  }
+
+  .admin-access-figma {
+    left: 36.4%;
+    width: 27.3%;
+  }
+}
+
+@media (max-width: 1000px) {
+  .login-layout {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .login-panel {
+    padding: 42px 24px 24px;
+  }
+
+  .login-card {
+    width: min(437px, 100%);
+    min-height: 0;
+    margin: 0 auto;
+  }
+
+  .local-products-panel {
+    display: none;
+  }
+
+  .admin-access-figma {
+    position: static;
+    width: min(330px, calc(100% - 48px));
+    margin: 0 auto 30px;
+    display: block;
+  }
+}
+
+
+/* =========================================================
+   AJUSTE DE ALTURA PARA PORTÁTILES / VENTANAS BAJAS
+   Conserva el layout exacto del Figma en pantallas altas,
+   pero evita cortes y superposiciones cuando la altura
+   disponible es menor.
+   ========================================================= */
+@media (min-width: 1001px) and (max-height: 900px) {
+  .auth-topbar {
+    height: 68px;
+    margin-top: 16px;
+  }
+
+  .login-layout {
+    height: 650px;
+    min-height: 650px;
+    margin-top: 28px;
+  }
+
+  .login-panel {
+    padding: 34px 0 0 95px;
+  }
+
+  .login-card {
+    width: 437px;
+    min-height: 525px;
+    padding: 24px 24px 18px;
+  }
+
+  .login-card .auth-card-brand {
+    margin-bottom: 12px;
+    font-size: 27px;
+  }
+
+  .login-card .auth-card-brand .figma-leaf {
+    width: 32px;
+    height: 35px;
+    flex-basis: 32px;
+  }
+
+  .login-card h1 {
+    font-size: 22px;
+  }
+
+  .login-card .auth-subtitle {
+    margin: 5px 0 18px;
+    font-size: 14px;
+  }
+
+  #login-form label {
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+
+  #login-form input {
+    min-height: 54px;
+    height: 54px;
+  }
+
+  #login-form label:not(:first-child) {
+    margin-top: 12px;
+  }
+
+  .forgot-link {
+    margin: 8px 0 14px;
+    font-size: 13px;
+  }
+
+  #login-form .auth-primary {
+    min-height: 56px;
+    height: 56px;
+    border-radius: 18px;
+    font-size: 16px;
+  }
+
+  .register-copy {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+
+  .local-products-panel {
+    height: 650px;
+    padding: 32px 45px 0;
+  }
+
+  .local-products-panel img {
+    width: 100%;
+    height: 220px;
+  }
+
+  .local-products-panel h2 {
+    margin-top: 24px;
+    font-size: 27px;
+  }
+
+  .local-products-panel h3 {
+    margin: 2px 0 24px;
+    font-size: 18px;
+  }
+
+  .local-products-panel p {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  .local-products-panel ul {
+    margin-top: 18px;
+    gap: 13px;
+  }
+
+  .local-products-panel li {
+    font-size: 13px;
+  }
+
+  .local-products-panel li::before {
+    width: 22px;
+    height: 22px;
+    margin-right: 12px;
+  }
+
+  /* En ventanas bajas el acceso admin deja de cruzar las columnas:
+     queda centrado debajo de la tarjeta de login. */
+  .admin-access-figma {
+    left: 148px;
+    bottom: 18px;
+    width: 330px;
+    height: 38px;
+    min-height: 38px;
+  }
+
+  .auth-footer {
+    padding: 22px 0 20px;
+  }
+}

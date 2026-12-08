@@ -1,0 +1,48 @@
+/* Pantalla 07: solicitud de compra móvil. Mantiene la vista de escritorio. */
+body .request-mobile-header .ag-mobile-menu-icon,
+body .request-mobile-header .ag-mobile-navigation {display:none;}
+@media (max-width:600px) {
+  body header.request-header.request-mobile-header {width:calc(100% - 28px);min-height:52px;height:auto;margin:12px auto 0;padding:3px 12px;border-radius:10px;grid-template-columns:minmax(0,1fr) 44px;gap:4px;}
+  body header.request-mobile-header > a.request-brand {font-size:16px;gap:9px;color:#1b5e20;}
+  body .request-mobile-header .request-brand :is(b,strong) {color:#1b5e20;}
+  body .request-mobile-header .brand-leaf {width:19px;height:20px;flex:0 0 19px;}
+  body header.request-mobile-header > nav.request-nav {display:none;}
+  body header.request-mobile-header > .request-user-icon {justify-self:end;width:44px;height:44px;}
+  body .request-mobile-header .ag-account-trigger > svg:not(.ag-mobile-menu-icon) {display:none;}
+  body .request-mobile-header .ag-account-trigger > svg.ag-mobile-menu-icon {display:block;width:22px;height:22px;stroke-width:2;fill:none;stroke:currentColor;}
+  body .request-mobile-header .ag-mobile-navigation {display:block;border-bottom:1px solid var(--ag-border);padding-bottom:5px;margin-bottom:5px;}
+  body .request-mobile-header .ag-account-panel {width:min(290px,calc(100vw - 40px));max-height:calc(100dvh - 84px);overflow:auto;}
+  body .request-mobile-header .ag-account-option {min-height:44px;}
+  body .request-shell {width:calc(100% - 40px);max-width:100%;margin:24px auto 36px;}
+  body .request-heading h1 {font-size:24px;line-height:1.25;letter-spacing:-.4px;}
+  body .request-heading p {font-size:13px;line-height:1.5;margin:6px 0 0;}
+  body .request-layout {margin-top:24px;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;}
+  body .request-layout > .product-summary-card {display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;min-height:0;padding:14px;border-radius:10px;align-items:center;}
+  body .request-product-image {width:76px;height:76px;border-radius:8px;}
+  body .product-summary-copy {margin:0;min-width:0;overflow-wrap:anywhere;}
+  body .product-summary-copy h2 {font-size:16px;line-height:1.3;}
+  body .product-summary-copy strong {font-size:16px;line-height:1.3;margin-top:4px;}
+  body .product-summary-copy p {font-size:12px;line-height:1.4;margin-top:5px;}
+  body .product-summary-card .producer-summary {grid-column:1/-1;margin:0;padding-top:12px;border-top:1px solid var(--ag-border);grid-template-columns:44px minmax(0,1fr);gap:10px;}
+  body .producer-summary > img {width:44px;height:44px;}
+  body .producer-summary > div {min-width:0;overflow-wrap:anywhere;}
+  body .producer-summary h3 {font-size:14px;line-height:1.4;}
+  body .producer-summary :is(p,span) {font-size:12px;line-height:1.4;margin-top:3px;}
+  body .producer-summary b {font-size:11px;padding:4px 8px;margin-top:5px;}
+  body .product-summary-card .producer-profile-link {grid-column:1/-1;width:100%;min-height:44px;height:auto;margin:0;padding:6px 10px;grid-template-columns:22px minmax(0,1fr) 16px;gap:6px;font-size:13px;border-width:1px;border-radius:8px;}
+  body .producer-profile-link svg {width:20px;height:20px;}
+  body .request-layout > .request-form-card {min-height:0;padding:0;background:transparent;border:0;border-radius:0;}
+  body .request-form-card > h2 {font-size:16px;line-height:1.4;}
+  body #purchase-request-form {margin-top:16px;}
+  body .field-group > label {font-size:13px;line-height:1.4;margin:0 0 8px;}
+  body .quantity-control {width:min(100%,180px);height:44px;background:#fff;}
+  body .message-group {margin-top:22px;}
+  body .message-group textarea {display:block;min-height:88px;height:100px;padding:12px;font-size:16px;border-radius:8px;}
+  body .request-total-box {margin-top:22px;min-height:64px;padding:12px 14px;background:#fff;gap:5px;border-radius:9px;}
+  body .request-total-box span {font-size:13px;line-height:1.5;overflow-wrap:anywhere;}
+  body .request-actions {display:flex;flex-direction:column;gap:12px;margin-top:24px;}
+  body .request-actions button {width:100%;min-height:44px;height:auto;padding:11px 14px;border-radius:8px;font-size:14px;text-align:left;}
+  body .request-actions .btn-send {order:-1;}
+  body .request-actions .btn-cancel {color:var(--green);border-width:1px;}
+  body .request-error {overflow-wrap:anywhere;}
+}

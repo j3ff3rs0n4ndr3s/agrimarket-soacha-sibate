@@ -1,0 +1,257 @@
+@import url("./agrimarket-ui.css");
+
+:root {
+  --green: var(--ag-green);
+  --green-dark: var(--ag-green-dark);
+  --green-soft: #e5f3e6;
+  --text: var(--ag-text);
+  --muted: var(--ag-muted);
+  --border: var(--ag-border);
+  --bg: var(--ag-bg);
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--ag-font);
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* Header coherente con el flujo consumidor */
+.confirmation-header {
+  width: calc(100% - 64px);
+  max-width: 1384px;
+  height: 78px;
+  margin: 22px auto 0;
+  padding: 0 29px 0 20px;
+  display: grid;
+  grid-template-columns: 300px 1fr 80px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.confirmation-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.confirmation-brand strong { color: var(--green); }
+
+.brand-leaf {
+  width: 25px;
+  height: 28px;
+  flex: 0 0 25px;
+  display: block;
+}
+
+.confirmation-nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 54px;
+  font-size: 14px;
+}
+
+.confirmation-nav a {
+  padding: 9px 2px;
+}
+
+.confirmation-user-icon {
+  justify-self: end;
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+}
+
+.confirmation-user-icon svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Confirmación */
+.confirmation-shell {
+  width: calc(100% - 80px);
+  max-width: 1368px;
+  min-height: 780px;
+  margin: 38px auto 54px;
+  display: grid;
+  place-items: center;
+}
+
+.confirmation-card {
+  width: min(100%, 720px);
+  padding: 64px 58px 56px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.success-icon {
+  width: 118px;
+  height: 118px;
+  margin: 0 auto;
+  color: var(--green);
+}
+
+.success-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--green-soft);
+  stroke: var(--green);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.success-icon circle {
+  fill: var(--green-soft);
+}
+
+.confirmation-card h1 {
+  margin: 28px 0 0;
+  font-size: 36px;
+  line-height: 1.1;
+}
+
+.confirmation-message {
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.confirmation-summary {
+  width: min(100%, 490px);
+  margin: 26px auto 0;
+  padding: 13px 16px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+  background: #f7faf7;
+  border: 1px solid #e1e7e2;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.confirmation-summary[hidden] {
+  display: none;
+}
+
+.confirmation-summary strong {
+  color: var(--green);
+}
+
+.confirmation-actions {
+  margin-top: 34px;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.primary-action {
+  width: 274px;
+  min-height: 54px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--green);
+  border-radius: 11px;
+  font-weight: 800;
+}
+
+.primary-action:hover {
+  background: var(--green-dark);
+}
+
+.secondary-action {
+  color: var(--green);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.secondary-action:hover {
+  text-decoration: underline;
+}
+
+/* Ajuste para la altura de portátil */
+@media (min-width: 1001px) and (max-height: 900px) {
+  .confirmation-shell {
+    min-height: 610px;
+    margin-top: 28px;
+    margin-bottom: 30px;
+  }
+
+  .confirmation-card {
+    padding-top: 44px;
+    padding-bottom: 42px;
+  }
+
+  .success-icon {
+    width: 102px;
+    height: 102px;
+  }
+
+  .confirmation-card h1 {
+    margin-top: 20px;
+    font-size: 32px;
+  }
+
+  .confirmation-message {
+    margin-top: 13px;
+    font-size: 15px;
+  }
+
+  .confirmation-actions {
+    margin-top: 27px;
+  }
+}
+
+@media (max-width: 900px) {
+  .confirmation-header {
+    width: calc(100% - 28px);
+    grid-template-columns: 1fr auto;
+  }
+
+  .confirmation-nav {
+    display: none;
+  }
+
+  .confirmation-shell {
+    width: calc(100% - 36px);
+  }
+
+  .confirmation-card {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .confirmation-card h1 {
+    font-size: 29px;
+  }
+
+  .primary-action {
+    width: 100%;
+  }
+}

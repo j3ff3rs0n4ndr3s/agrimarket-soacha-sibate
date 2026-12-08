@@ -1,0 +1,55 @@
+/* Inicio del consumidor: adaptación del frame móvil de Figma (390 × 844).
+   Mantiene los controles dinámicos y no modifica el escritorio. */
+body .consumer-header .ag-mobile-menu-icon,
+body .consumer-header .ag-mobile-navigation {display:none;}
+@media (max-width:600px) {
+  body header.consumer-header {width:calc(100% - 28px);min-height:52px;height:auto;margin:12px auto 0;padding:3px 12px;border-radius:10px;grid-template-columns:minmax(0,1fr) 44px;gap:4px;}
+  body header.consumer-header > a.consumer-brand {font-size:16px;gap:9px;color:#1b5e20;}
+  body .consumer-header .consumer-brand b,body .consumer-header .consumer-brand strong {color:#1b5e20;}
+  body .consumer-header .brand-leaf {width:19px;height:20px;flex-basis:19px;}
+  body header.consumer-header > nav.consumer-nav {display:none;}
+  body .consumer-header .ag-account-trigger > svg:not(.ag-mobile-menu-icon) {display:none;}
+  body .consumer-header .ag-account-trigger > svg.ag-mobile-menu-icon {display:block;width:22px;height:22px;stroke-width:2;fill:none;stroke:currentColor;}
+  body .consumer-header .ag-mobile-navigation {display:block;border-bottom:1px solid var(--ag-border);padding-bottom:5px;margin-bottom:5px;}
+  body .consumer-header .ag-account-panel {width:min(290px,calc(100vw - 40px));max-height:calc(100dvh - 84px);overflow:auto;}
+  body .consumer-header .ag-account-option {min-height:44px;}
+  body .consumer-main {width:calc(100% - 40px);max-width:100%;margin:24px auto 40px;}
+  body .consumer-welcome h1 {font-size:23px;line-height:1.25;letter-spacing:-.3px;overflow-wrap:anywhere;}
+  body .consumer-welcome p {font-size:13px;line-height:1.5;margin-top:6px;}
+  body .consumer-search {margin-top:26px;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;}
+  body .consumer-search-field {height:44px;padding:0 10px;gap:8px;border:1px solid var(--ag-border);border-radius:8px;}
+  body .consumer-search-field svg {width:18px;height:18px;flex-basis:18px;}
+  body .consumer-search-field input {font-size:16px;min-width:0;}
+  body .consumer-search-field input::placeholder {color:var(--ag-muted);font-size:12px;}
+  body .consumer-search > button {width:auto;min-width:64px;height:44px;padding:0 10px;font-size:12px;border-radius:8px;}
+  body .category-section {margin-top:26px;}
+  body .consumer-main .section-heading {gap:8px;align-items:center;}
+  body .consumer-main .section-heading h2 {font-size:16px;line-height:1.3;min-width:0;overflow-wrap:anywhere;}
+  body .consumer-main .section-heading a {font-size:12px;margin-right:0;white-space:nowrap;}
+  body .consumer-main .section-heading a span {font-size:14px;}
+  body .category-list {margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  body .category-card,body .category-card.active {width:100%;min-width:0;height:auto;min-height:66px;padding:11px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;background:#fff;border:1px solid var(--ag-border);color:var(--ag-text);border-radius:10px;}
+  body .category-card.active {background:#e8f5e9;border-color:var(--ag-green);color:var(--ag-green-dark);}
+  body .category-card svg {display:none;}
+  body .category-card span {font-size:13px;line-height:1.25;font-weight:600;text-align:left;}
+  body .category-card span br {display:none;}
+  body .category-card span br::after {content:' ';}
+  body .category-card::after {content:'Explorar';font-size:11px;color:var(--ag-muted);}
+  body .category-card:last-child {grid-column:1/-1;min-height:48px;flex-direction:row;align-items:center;justify-content:space-between;}
+  body .recommendations-section {margin-top:30px;}
+  body .consumer-main .recommendations-grid,body .consumer-main .recommendations-grid.has-many-products {margin-top:15px;grid-template-columns:minmax(0,1fr);gap:12px;}
+  body .consumer-main .recommendations-grid[hidden] {display:none;}
+  body .consumer-main .product-card {display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:12px;padding:12px;border-radius:10px;}
+  body .consumer-main .product-card > img {width:68px;height:68px;object-fit:cover;border-radius:8px;}
+  body .consumer-main .product-copy {padding:0;min-width:0;}
+  body .consumer-main .product-copy h3 {font-size:14px;line-height:1.25;overflow-wrap:anywhere;}
+  body .consumer-main .product-copy strong {font-size:13px;font-weight:600;color:var(--ag-muted);margin-top:4px;}
+  body .consumer-main .product-copy small {font-size:11px;color:var(--ag-muted);overflow-wrap:anywhere;}
+  body .consumer-main .product-actions {grid-template-columns:minmax(0,1fr) 44px;gap:6px;margin-top:8px;}
+  body .consumer-main .product-actions > a {min-height:44px;height:auto;font-size:12px;padding:5px;text-align:center;border-radius:8px;}
+  body .consumer-main .favorite-button {width:44px;height:44px;border-radius:8px;}
+  body .consumer-main .favorite-button span {font-size:23px;}
+  body .consumer-products-empty {padding:22px 12px;}
+  body .consumer-products-empty strong {font-size:15px;}
+  body .consumer-tip {margin-top:24px;padding:12px;min-height:0;font-size:12px;line-height:1.45;}
+}
