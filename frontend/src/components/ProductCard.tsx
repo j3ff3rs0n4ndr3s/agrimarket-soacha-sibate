@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 
 interface ProductCardProps {
   id: number
@@ -38,12 +39,12 @@ export default function ProductCard({
         <p>{producer}</p>
 
         <div className="product-actions">
-          <a
+          <Link
             className="btn btn-primary product-button"
-            href={`/producto?producto=${id}`}
+            to={`/producto?producto=${id}`}
           >
             Ver productos
-          </a>
+          </Link>
 
           <button
             className={`favorite${isFavorite ? ' is-favorite' : ''}`}

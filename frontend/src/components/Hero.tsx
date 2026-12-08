@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -21,7 +23,7 @@ export default function Hero() {
         </p>
 
         <div className="hero-actions">
-          <a className="btn btn-primary" href="/catalogo">
+          <Link className="btn btn-primary" to="/catalogo">
             <span className="home-desktop-intro">
               Ver productos
             </span>
@@ -29,11 +31,11 @@ export default function Hero() {
             <span className="home-mobile-intro">
               Explorar productos
             </span>
-          </a>
+          </Link>
 
-          <a className="btn btn-outline" href="/registro">
+          <Link className="btn btn-outline" to="/registro">
             Registrarse
-          </a>
+          </Link>
         </div>
       </div>
 

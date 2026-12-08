@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import ProductCard from './ProductCard'
 
 const featuredProducts = [
@@ -46,9 +47,9 @@ export default function FeaturedProducts() {
           Productos destacados
         </h2>
 
-        <a href="/catalogo">
+        <Link to="/catalogo">
           Ver todos <span aria-hidden="true">→</span>
-        </a>
+        </Link>
       </div>
 
       <div className="product-grid">
