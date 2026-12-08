@@ -1,55 +1,203 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router'
-import HomePage from './pages/HomePage'
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+} from 'react-router'
 
-function PendingPage({ title }: { title: string }) {
+import LogoutButton from './components/LogoutButton'
+import RegisterPage from './pages/RegisterPage'
+import LoginPage from './pages/LoginPage'
+import HomePage from './pages/HomePage'
+import ProtectedRoute from './components/ProtectedRoute'
+
+function PendingPage({
+  title,
+  mostrarCerrarSesion = false,
+}: {
+  title: string
+  mostrarCerrarSesion?: boolean
+}) {
   return (
     <main className="page-shell">
       <h1>{title}</h1>
 
       <p>Módulo en desarrollo.</p>
 
-      <Link className="btn btn-primary" to="/">
-        Volver al inicio
-      </Link>
+      <div style={{
+        display: 'flex',
+        gap: '16px',
+        flexWrap: 'wrap',
+      }}>
+        <Link className="btn btn-primary" to="/">
+          Volver al inicio
+        </Link>
+
+        {mostrarCerrarSesion && <LogoutButton />}
+      </div>
     </main>
   )
 }
+
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Página principal */}
+
+        {/* Rutas públicas */}
+
         <Route path="/" element={<HomePage />} />
 
-        {/* Autenticación */}
-        <Route path="/login" element={<PendingPage title="Iniciar sesión" />} />
-        <Route path="/registro" element={<PendingPage title="Registro de usuarios" />} />
+        <Route
+  path="/login"
+  element={<LoginPage />}
+/>
+       
 
-        {/* Módulo consumidor */}
-        <Route path="/catalogo" element={<PendingPage title="Catálogo de productos" />} />
-        <Route path="/categorias" element={<PendingPage title="Categorías" />} />
-        <Route path="/producto" element={<PendingPage title="Detalle del producto" />} />
-        <Route path="/consumidor" element={<PendingPage title="Panel del consumidor" />} />
-        <Route path="/favoritos" element={<PendingPage title="Productos favoritos" />} />
-        <Route path="/solicitud-compra" element={<PendingPage title="Solicitud de compra" />} />
-        <Route path="/solicitudes" element={<PendingPage title="Mis solicitudes" />} />
+        <Route
+  path="/registro"
+  element={<RegisterPage />}
+/>
 
-        {/* Módulo productor */}
-        <Route path="/productor" element={<PendingPage title="Panel del productor" />} />
-        <Route path="/publicar-producto" element={<PendingPage title="Publicar producto" />} />
-        <Route path="/mis-productos" element={<PendingPage title="Mis productos" />} />
-        <Route path="/solicitudes-recibidas" element={<PendingPage title="Solicitudes recibidas" />} />
+        <Route
+          path="/catalogo"
+          element={<PendingPage title="Catálogo de productos" />}
+        />
 
-        {/* Módulo administrador */}
-        <Route path="/admin" element={<PendingPage title="Panel administrativo" />} />
+        <Route
+          path="/categorias"
+          element={<PendingPage title="Categorías" />}
+        />
+
+        <Route
+          path="/producto"
+          element={<PendingPage title="Detalle del producto" />}
+        />
+
+        {/* Módulo consumidor — Carlos */}
+
+        <Route
+          path="/consumidor"
+          element={
+            <ProtectedRoute roles={['consumidor']}>
+              <PendingPage
+  title="Panel del consumidor"
+  mostrarCerrarSesion
+/>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/favoritos"
+          element={
+            <ProtectedRoute roles={['consumidor']}>
+              <PendingPage title="Productos favoritos" />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/solicitud-compra"
+          element={
+            <ProtectedRoute roles={['consumidor']}>
+              <PendingPage title="Solicitud de compra" />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/solicitudes"
+          element={
+            <ProtectedRoute roles={['consumidor']}>
+              <PendingPage title="Mis solicitudes" />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/confirmacion-solicitud"
+          element={
+            <ProtectedRoute roles={['consumidor']}>
+              <PendingPage title="Confirmación de solicitud" />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Módulo productor — Juan Pablo */}
+
+        <Route
+          path="/productor"
+          element={
+            <ProtectedRoute roles={['productor']}>
+              <PendingPage
+  title="Panel del productor"
+  mostrarCerrarSesion
+/>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/publicar-producto"
+          element={
+            <ProtectedRoute roles={['productor']}>
+              <PendingPage title="Publicar producto" />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/mis-productos"
+          element={
+            <ProtectedRoute roles={['productor']}>
+              <PendingPage title="Mis productos" />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/solicitudes-recibidas"
+          element={
+            <ProtectedRoute roles={['productor']}>
+              <PendingPage title="Solicitudes recibidas" />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Módulo administrador — Lina */}
+
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute roles={['administrador']}>
+             <PendingPage
+  title="Panel administrativo"
+  mostrarCerrarSesion
+/>
+            </ProtectedRoute>
+          }
+        />
 
         {/* Pantallas compartidas */}
-        <Route path="/perfil" element={<PendingPage title="Mi perfil" />} />
-        <Route path="/confirmacion-solicitud" element={<PendingPage title="Confirmación de solicitud" />} />
+
+        <Route
+          path="/perfil"
+          element={
+            <ProtectedRoute>
+              <PendingPage title="Mi perfil" />
+            </ProtectedRoute>
+          }
+        />
 
         {/* Ruta no encontrada */}
-        <Route path="*" element={<PendingPage title="Página no encontrada" />} />
+
+        <Route
+          path="*"
+          element={<PendingPage title="Página no encontrada" />}
+        />
+
       </Routes>
     </BrowserRouter>
   )
