@@ -109,6 +109,16 @@ estilosInicio.forEach(({ link }) => {
       document.title = tituloAnterior
     }
   }, [])
+  useEffect(() => {
+  if (cuentaCreada) {
+    document
+      .getElementById('registration-success')
+      ?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+      })
+  }
+}, [cuentaCreada])
 
   function seleccionarRol(nuevoRol: RolRegistro) {
     if (formularioBloqueado) return
@@ -175,18 +185,18 @@ estilosInicio.forEach(({ link }) => {
   }
 
   function textoBoton(): string {
-    if (cargando) {
-      return 'Creando cuenta...'
-    }
-
-    if (cuentaCreada) {
-      return cuentaCreada.rol === 'productor'
-        ? 'Ir a mi panel'
-        : 'Explorar productos'
-    }
-
-    return 'Crear cuenta'
+  if (cargando) {
+    return 'Creando cuenta...'
   }
+
+  if (cuentaCreada) {
+    return cuentaCreada.rol === 'productor'
+      ? 'Ir al panel del productor'
+      : 'Ir al panel del consumidor'
+  }
+
+  return 'Crear cuenta'
+}
 
   return (
     <>
@@ -522,13 +532,13 @@ estilosInicio.forEach(({ link }) => {
               </div>
 
               <button
-                id="register-submit"
-                className="create-account-button"
-                type="submit"
-                disabled={cargando}
-              >
-                {textoBoton()}
-              </button>
+  id="register-submit"
+  className={`create-account-button${cuentaCreada ? ' success' : ''}`}
+  type="submit"
+  disabled={cargando}
+>
+  {textoBoton()}
+</button>
             </form>
           </section>
         </div>
