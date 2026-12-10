@@ -9,6 +9,7 @@ import LogoutButton from './components/LogoutButton'
 import RegisterPage from './pages/RegisterPage'
 import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
+import AdminPage from './pages/AdminPage'
 import ProtectedRoute from './components/ProtectedRoute'
 
 function PendingPage({
@@ -168,17 +169,14 @@ export default function App() {
 
         {/* Módulo administrador — Lina */}
 
-        <Route
-          path="/admin"
-          element={
-            <ProtectedRoute roles={['administrador']}>
-             <PendingPage
-  title="Panel administrativo"
-  mostrarCerrarSesion
+       <Route
+  path="/admin"
+  element={
+    <ProtectedRoute roles={['administrador']}>
+      <AdminPage />
+    </ProtectedRoute>
+  }
 />
-            </ProtectedRoute>
-          }
-        />
 
         {/* Pantallas compartidas */}
 

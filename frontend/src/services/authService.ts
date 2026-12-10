@@ -332,13 +332,55 @@ async function registrar(
     sesion: iniciarSesion(usuario),
   }
 }
+function cambiarEstadoUsuario(
+  id: string,
+  bloqueado: boolean,
+): { exito: boolean; mensaje: string } {
+  const sesion = leerSesion()
 
+  if (!sesion || sesion.rol !== 'administrador') {
+    return {
+      exito: false,
+      mensaje: 'No tienes permisos para realizar esta acción.',
+    }
+  }
+
+  const usuarios = leerUsuariosAlmacenados()
+
+  const usuario = usuarios.find(item => item.id === id)
+
+  if (!usuario) {
+    return {
+      exito: false,
+      mensaje: 'No se encontró el usuario.',
+    }
+  }
+
+  if (usuario.rol === 'administrador' || usuario.sistema) {
+    return {
+      exito: false,
+      mensaje: 'No puedes bloquear una cuenta administrativa.',
+    }
+  }
+
+  usuario.bloqueado = bloqueado
+
+  guardarUsuarios(usuarios)
+
+  return {
+    exito: true,
+    mensaje: bloqueado
+      ? 'Usuario bloqueado correctamente.'
+      : 'Usuario desbloqueado correctamente.',
+  }
+}
 export const AuthService = {
   asegurarAdministrador,
   leerUsuarios,
   leerSesion,
   cerrarSesion,
   destinoPorRol,
+  cambiarEstadoUsuario,
   login,
   registrar,
 }
