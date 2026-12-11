@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
 import ProducerHeader from '../components/ProducerHeader'
 import { useAuth } from '../hooks/useAuth'
@@ -77,55 +77,28 @@ function procesarImagen(file: File): Promise<string> {
   })
 }
 
-export default function PublicarProductoPage() {
+function FormularioProducto({ editId }: { editId: number | null }) {
   const { sesion } = useAuth()
-  const [searchParams] = useSearchParams()
-  const editId = Number(searchParams.get('editar')) || null
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  const [productoEditando, setProductoEditando] = useState<Producto | null>(null)
-  const [nombre, setNombre] = useState('')
-  const [precio, setPrecio] = useState('')
-  const [disponibilidad, setDisponibilidad] = useState<'disponible' | 'agotado'>('disponible')
-  const [categoria, setCategoria] = useState<CategoriaProducto | ''>('')
-  const [descripcion, setDescripcion] = useState('')
-  const [imageData, setImageData] = useState('')
-
-  const [errorCampos, setErrorCampos] = useState(false)
-  const [banner, setBanner] = useState<BannerEstado | null>(null)
-  const [guardadoExitoso, setGuardadoExitoso] = useState(false)
-
-  useEffect(() => {
-    const hojas = [
-      '/css/publicar-producto.css',
-      '/css/menu-cuenta.css',
-      '/css/publicar-producto-movil.css',
-    ]
-
-    const links = hojas.map((href) => {
-      const link = document.createElement('link')
-      link.rel = 'stylesheet'
-      link.href = href
-      document.head.appendChild(link)
-      return link
-    })
-
-    return () => {
-      links.forEach((link) => link.remove())
+  const estadoInicial = useMemo(() => {
+    if (!editId) {
+      return {
+        producto: null as Producto | null,
+        banner: null as BannerEstado | null,
+      }
     }
-  }, [])
-
-  useEffect(() => {
-    if (!editId) return
 
     const encontrado = ProductService.obtenerPorId(editId)
     if (!encontrado) {
-      setBanner({
-        tipo: 'error',
-        titulo: 'Producto no encontrado',
-        texto: 'El producto que intentas editar no existe.',
-      })
-      return
+      return {
+        producto: null,
+        banner: {
+          tipo: 'error' as const,
+          titulo: 'Producto no encontrado',
+          texto: 'El producto que intentas editar no existe.',
+        },
+      }
     }
 
     const esPropio =
@@ -133,27 +106,43 @@ export default function PublicarProductoPage() {
       encontrado.productor.trim().toLowerCase() === (sesion?.nombre || '').trim().toLowerCase()
 
     if (!esPropio) {
-      setBanner({
-        tipo: 'error',
-        titulo: 'No fue posible editar el producto',
-        texto: 'Este producto pertenece a otro productor.',
-      })
-      return
+      return {
+        producto: null,
+        banner: {
+          tipo: 'error' as const,
+          titulo: 'No fue posible editar el producto',
+          texto: 'Este producto pertenece a otro productor.',
+        },
+      }
     }
 
-    setProductoEditando(encontrado)
-    setNombre(encontrado.nombre || '')
-    setPrecio(String(encontrado.precio || ''))
-    setDisponibilidad(encontrado.disponible ? 'disponible' : 'agotado')
-    setCategoria(encontrado.categoria || '')
-    setDescripcion(encontrado.descripcion || '')
-    setImageData(encontrado.imagen || '')
-    setBanner({
-      tipo: 'edit',
-      titulo: 'Modo edición',
-      texto: 'Actualiza los datos del producto seleccionado.',
-    })
+    return {
+      producto: encontrado,
+      banner: {
+        tipo: 'edit' as const,
+        titulo: 'Modo edición',
+        texto: 'Actualiza los datos del producto seleccionado.',
+      },
+    }
   }, [editId, sesion])
+
+  const [productoEditando, setProductoEditando] = useState<Producto | null>(estadoInicial.producto)
+  const [nombre, setNombre] = useState(estadoInicial.producto?.nombre || '')
+  const [precio, setPrecio] = useState(
+    estadoInicial.producto ? String(estadoInicial.producto.precio) : '',
+  )
+  const [disponibilidad, setDisponibilidad] = useState<'disponible' | 'agotado'>(
+    estadoInicial.producto && !estadoInicial.producto.disponible ? 'agotado' : 'disponible',
+  )
+  const [categoria, setCategoria] = useState<CategoriaProducto | ''>(
+    estadoInicial.producto?.categoria || '',
+  )
+  const [descripcion, setDescripcion] = useState(estadoInicial.producto?.descripcion || '')
+  const [imageData, setImageData] = useState(estadoInicial.producto?.imagen || '')
+
+  const [errorCampos, setErrorCampos] = useState(false)
+  const [banner, setBanner] = useState<BannerEstado | null>(estadoInicial.banner)
+  const [guardadoExitoso, setGuardadoExitoso] = useState(false)
 
   const manejarSeleccionImagen = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -243,181 +232,209 @@ export default function PublicarProductoPage() {
       : 'Publicar producto'
 
   return (
+    <main className="publish-shell">
+      <section className="publish-heading">
+        <h1>{productoEditando ? 'Editar producto' : 'Publicar nuevo producto'}</h1>
+        <p>Completa la información para mostrar tu producto en el catálogo.</p>
+      </section>
+
+      {banner && (
+        <div className={`publish-banner ${banner.tipo}`}>
+          <div>
+            <strong>{banner.titulo}</strong>
+            <span>{banner.texto}</span>
+          </div>
+          {banner.estado && <b>{banner.estado}</b>}
+        </div>
+      )}
+
+      <section className="publish-main-card">
+        <form className="product-form" onSubmit={manejarEnvio} noValidate>
+          <div className="photo-section">
+            <label className="section-label">Fotografía</label>
+
+            <div className="photo-upload-row">
+              <button
+                className="camera-box"
+                type="button"
+                aria-label="Seleccionar fotografía"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="M18 21h7l3-5h9l3 5h7a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6V27a6 6 0 0 1 6-6Z"></path>
+                  <circle cx="32" cy="36" r="10"></circle>
+                </svg>
+                {imageData && <img src={imageData} alt="Vista previa de la fotografía" />}
+              </button>
+
+              <button
+                className="upload-copy"
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <strong>Subir imagen</strong>
+                <span>JPG o PNG</span>
+              </button>
+
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                hidden
+                onChange={manejarSeleccionImagen}
+              />
+            </div>
+          </div>
+
+          <label htmlFor="product-name">Nombre del producto</label>
+          <input
+            id="product-name"
+            type="text"
+            placeholder="Papa criolla"
+            maxLength={80}
+            value={nombre}
+            onChange={(e) => {
+              setNombre(e.target.value)
+              setGuardadoExitoso(false)
+            }}
+          />
+
+          <div className="two-columns">
+            <label>
+              Precio (COP)
+              <input
+                id="product-price"
+                type="number"
+                inputMode="numeric"
+                min={1}
+                step={100}
+                placeholder="$ 4.500"
+                value={precio}
+                onChange={(e) => {
+                  setPrecio(e.target.value)
+                  setGuardadoExitoso(false)
+                }}
+              />
+            </label>
+
+            <label>
+              Disponibilidad
+              <select
+                id="product-availability"
+                value={disponibilidad}
+                onChange={(e) => {
+                  setDisponibilidad(e.target.value as 'disponible' | 'agotado')
+                  setGuardadoExitoso(false)
+                }}
+              >
+                <option value="disponible">Disponible</option>
+                <option value="agotado">Agotado</option>
+              </select>
+            </label>
+          </div>
+
+          <label htmlFor="product-category">Categoría</label>
+          <select
+            id="product-category"
+            value={categoria}
+            onChange={(e) => {
+              setCategoria(e.target.value as CategoriaProducto | '')
+              setGuardadoExitoso(false)
+            }}
+          >
+            <option value="">Seleccione una categoría</option>
+            <option value="frutas">Frutas</option>
+            <option value="verduras">Verduras y hortalizas</option>
+            <option value="tuberculos">Tubérculos</option>
+            <option value="granos">Granos</option>
+            <option value="otros">Otros productos</option>
+          </select>
+
+          <label htmlFor="product-description">Descripción</label>
+          <textarea
+            id="product-description"
+            rows={3}
+            maxLength={350}
+            placeholder="Describe tu producto..."
+            value={descripcion}
+            onChange={(e) => {
+              setDescripcion(e.target.value)
+              setGuardadoExitoso(false)
+            }}
+          />
+
+          {errorCampos && (
+            <div className="field-error">Hay campos obligatorios pendientes.</div>
+          )}
+
+          <button
+            className={`publish-button ${guardadoExitoso ? 'success' : ''}`}
+            type="submit"
+          >
+            {textoBoton}
+          </button>
+        </form>
+
+        <aside className="publish-advice">
+          <h2>Consejos para publicar</h2>
+
+          <ol>
+            <li>
+              <b>1</b>
+              <span>Usa una fotografía clara del producto.</span>
+            </li>
+            <li>
+              <b>2</b>
+              <span>Escribe un nombre fácil de reconocer.</span>
+            </li>
+            <li>
+              <b>3</b>
+              <span>Indica precio y disponibilidad reales.</span>
+            </li>
+            <li>
+              <b>4</b>
+              <span>Describe brevemente el estado y origen.</span>
+            </li>
+          </ol>
+
+          <div className="preview-divider"></div>
+
+          <h3>Vista previa</h3>
+          <div className="live-preview">{previewTexto}</div>
+        </aside>
+      </section>
+    </main>
+  )
+}
+
+export default function PublicarProductoPage() {
+  const [searchParams] = useSearchParams()
+  const editId = Number(searchParams.get('editar')) || null
+
+  useEffect(() => {
+    const hojas = [
+      '/css/publicar-producto.css',
+      '/css/menu-cuenta.css',
+      '/css/publicar-producto-movil.css',
+    ]
+
+    const links = hojas.map((href) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = href
+      document.head.appendChild(link)
+      return link
+    })
+
+    return () => {
+      links.forEach((link) => link.remove())
+    }
+  }, [])
+
+  return (
     <>
       <ProducerHeader variant="publish" />
-
-      <main className="publish-shell">
-        <section className="publish-heading">
-          <h1>{productoEditando ? 'Editar producto' : 'Publicar nuevo producto'}</h1>
-          <p>Completa la información para mostrar tu producto en el catálogo.</p>
-        </section>
-
-        {banner && (
-          <div className={`publish-banner ${banner.tipo}`}>
-            <div>
-              <strong>{banner.titulo}</strong>
-              <span>{banner.texto}</span>
-            </div>
-            {banner.estado && <b>{banner.estado}</b>}
-          </div>
-        )}
-
-        <section className="publish-main-card">
-          <form className="product-form" onSubmit={manejarEnvio} noValidate>
-            <div className="photo-section">
-              <label className="section-label">Fotografía</label>
-
-              <div className="photo-upload-row">
-                <button
-                  className="camera-box"
-                  type="button"
-                  aria-label="Seleccionar fotografía"
-                  onClick={() => fileInputRef.current?.click()}
-                >
-                  <svg viewBox="0 0 64 64" aria-hidden="true">
-                    <path d="M18 21h7l3-5h9l3 5h7a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6V27a6 6 0 0 1 6-6Z"></path>
-                    <circle cx="32" cy="36" r="10"></circle>
-                  </svg>
-                  {imageData && <img src={imageData} alt="Vista previa de la fotografía" />}
-                </button>
-
-                <button
-                  className="upload-copy"
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                >
-                  <strong>Subir imagen</strong>
-                  <span>JPG o PNG</span>
-                </button>
-
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  hidden
-                  onChange={manejarSeleccionImagen}
-                />
-              </div>
-            </div>
-
-            <label htmlFor="product-name">Nombre del producto</label>
-            <input
-              id="product-name"
-              type="text"
-              placeholder="Papa criolla"
-              maxLength={80}
-              value={nombre}
-              onChange={(e) => {
-                setNombre(e.target.value)
-                setGuardadoExitoso(false)
-              }}
-            />
-
-            <div className="two-columns">
-              <label>
-                Precio (COP)
-                <input
-                  id="product-price"
-                  type="number"
-                  inputMode="numeric"
-                  min={1}
-                  step={100}
-                  placeholder="$ 4.500"
-                  value={precio}
-                  onChange={(e) => {
-                    setPrecio(e.target.value)
-                    setGuardadoExitoso(false)
-                  }}
-                />
-              </label>
-
-              <label>
-                Disponibilidad
-                <select
-                  id="product-availability"
-                  value={disponibilidad}
-                  onChange={(e) => {
-                    setDisponibilidad(e.target.value as 'disponible' | 'agotado')
-                    setGuardadoExitoso(false)
-                  }}
-                >
-                  <option value="disponible">Disponible</option>
-                  <option value="agotado">Agotado</option>
-                </select>
-              </label>
-            </div>
-
-            <label htmlFor="product-category">Categoría</label>
-            <select
-              id="product-category"
-              value={categoria}
-              onChange={(e) => {
-                setCategoria(e.target.value as CategoriaProducto | '')
-                setGuardadoExitoso(false)
-              }}
-            >
-              <option value="">Seleccione una categoría</option>
-              <option value="frutas">Frutas</option>
-              <option value="verduras">Verduras y hortalizas</option>
-              <option value="tuberculos">Tubérculos</option>
-              <option value="granos">Granos</option>
-              <option value="otros">Otros productos</option>
-            </select>
-
-            <label htmlFor="product-description">Descripción</label>
-            <textarea
-              id="product-description"
-              rows={3}
-              maxLength={350}
-              placeholder="Describe tu producto..."
-              value={descripcion}
-              onChange={(e) => {
-                setDescripcion(e.target.value)
-                setGuardadoExitoso(false)
-              }}
-            />
-
-            {errorCampos && (
-              <div className="field-error">Hay campos obligatorios pendientes.</div>
-            )}
-
-            <button
-              className={`publish-button ${guardadoExitoso ? 'success' : ''}`}
-              type="submit"
-            >
-              {textoBoton}
-            </button>
-          </form>
-
-          <aside className="publish-advice">
-            <h2>Consejos para publicar</h2>
-
-            <ol>
-              <li>
-                <b>1</b>
-                <span>Usa una fotografía clara del producto.</span>
-              </li>
-              <li>
-                <b>2</b>
-                <span>Escribe un nombre fácil de reconocer.</span>
-              </li>
-              <li>
-                <b>3</b>
-                <span>Indica precio y disponibilidad reales.</span>
-              </li>
-              <li>
-                <b>4</b>
-                <span>Describe brevemente el estado y origen.</span>
-              </li>
-            </ol>
-
-            <div className="preview-divider"></div>
-
-            <h3>Vista previa</h3>
-            <div className="live-preview">{previewTexto}</div>
-          </aside>
-        </section>
-      </main>
+      <FormularioProducto key={editId ?? 'nuevo'} editId={editId} />
     </>
   )
 }
