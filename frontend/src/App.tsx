@@ -10,6 +10,7 @@ import RegisterPage from './pages/RegisterPage'
 import ProductorDashboardPage from './pages/ProductorDashboardPage'
 import PublicarProductoPage from './pages/PublicarProductoPage'
 import MisProductosPage from './pages/MisProductosPage'
+import SolicitudesRecibidasPage from './pages/SolicitudesRecibidasPage'
 import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -158,12 +159,12 @@ export default function App() {
         />
 
         <Route
-          path="/solicitudes-recibidas"
-          element={
-            <ProtectedRoute roles={['productor']}>
-              <PendingPage title="Solicitudes recibidas" />
-            </ProtectedRoute>
-          }
+       path="/solicitudes-recibidas"
+       element={
+         <ProtectedRoute roles={['productor']}>
+           <SolicitudesRecibidasPage />
+         </ProtectedRoute>
+       }
         />
 
         {/* Módulo administrador — Lina */}
