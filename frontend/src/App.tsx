@@ -7,6 +7,7 @@ import {
 
 import LogoutButton from './components/LogoutButton'
 import RegisterPage from './pages/RegisterPage'
+import ProductorDashboardPage from './pages/ProductorDashboardPage'
 import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -131,10 +132,7 @@ export default function App() {
           path="/productor"
           element={
             <ProtectedRoute roles={['productor']}>
-              <PendingPage
-  title="Panel del productor"
-  mostrarCerrarSesion
-/>
+              <ProductorDashboardPage />
             </ProtectedRoute>
           }
         />
