@@ -129,7 +129,33 @@ async function asegurarAdministrador(): Promise<void> {
 }
 
 function leerSesion(): Sesion | null {
-  return Storage.obtener<Sesion>(SESSION_KEY)
+  const sesion = Storage.obtener<Sesion>(SESSION_KEY)
+
+  if (!sesion) {
+    return null
+  }
+
+  const usuario = leerUsuariosAlmacenados().find(
+    (item) => item && item.id === sesion.id,
+  )
+
+  if (
+    !usuario ||
+    usuario.bloqueado === true ||
+    usuario.rol !== sesion.rol
+  ) {
+    cerrarSesion()
+    return null
+  }
+
+  return {
+    id: usuario.id,
+    nombre: usuario.nombre,
+    email: usuario.email,
+    municipio: usuario.municipio,
+    rol: usuario.rol,
+    iniciadaEn: sesion.iniciadaEn,
+  }
 }
 
 function iniciarSesion(usuario: Usuario): Sesion {
