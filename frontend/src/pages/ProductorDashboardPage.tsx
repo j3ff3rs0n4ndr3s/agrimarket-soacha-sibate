@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import ProducerHeader from '../components/ProducerHeader'
 import { useAuth } from '../hooks/useAuth'
 import { ProductService } from '../services/productService'
+import { RequestService } from '../services/requestService'
 
 export default function ProductorDashboardPage() {
   const { sesion } = useAuth()
@@ -29,6 +30,7 @@ export default function ProductorDashboardPage() {
   }, [])
 
   const resumen = useMemo(() => ProductService.resumirMisProductos(), [])
+  const resumenSolicitudes = useMemo(() => RequestService.resumirSolicitudes(), [])
   const nombreCompleto = sesion?.nombre || 'Productor'
   const primerNombre = nombreCompleto.trim().split(/\s+/)[0] || 'Productor'
 
@@ -174,7 +176,7 @@ export default function ProductorDashboardPage() {
                   </svg>
                 </span>
                 <div>
-                  <strong className="blue-number">0</strong>
+                  <strong className="blue-number">{resumenSolicitudes.total}</strong>
                   <p>Solicitudes disponibles</p>
                 </div>
               </article>
@@ -200,7 +202,7 @@ export default function ProductorDashboardPage() {
                   </svg>
                 </span>
                 <div>
-                  <strong className="orange-number">0</strong>
+                  <strong className="orange-number">{resumenSolicitudes.pendientes}</strong>
                   <p>Solicitudes pendientes</p>
                 </div>
               </article>
