@@ -2,12 +2,18 @@ import { useState, useRef, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth'
 
-export default function ProducerHeader() {
+interface ProducerHeaderProps {
+  variant?: 'producer' | 'publish'
+}
+
+export default function ProducerHeader({ variant = 'producer' }: ProducerHeaderProps) {
   const { sesion, cerrarSesion } = useAuth()
   const [menuAbierto, setMenuAbierto] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const location = useLocation()
   const navigate = useNavigate()
+
+  const prefijo = variant === 'publish' ? 'publish' : 'producer'
 
   useEffect(() => {
     function manejarClickFuera(event: MouseEvent) {
@@ -27,8 +33,8 @@ export default function ProducerHeader() {
   const esRutaActiva = (ruta: string) => location.pathname === ruta
 
   return (
-    <header className="producer-header">
-      <Link className="producer-brand" to="/productor" aria-label="AgriMarket - Inicio productor">
+    <header className={`${prefijo}-header`}>
+      <Link className={`${prefijo}-brand`} to="/productor" aria-label="AgriMarket - Inicio productor">
         <svg className="brand-leaf" viewBox="54 50 20 22" aria-hidden="true">
           <path
             d="M73.1988 53.4265C71.0938 51.7445 67.8535 50.74 64.5307 50.74C60.4218 50.74 57.0733 52.2526 55.3455 54.8905C54.534 56.1284 54.085 57.5962 54.0108 59.25C53.9451 60.7228 54.1798 62.3522 54.708 64.1048C56.5111 58.4032 61.5484 53.9398 67.356 53.9398C67.356 53.9398 61.9221 55.4473 58.5054 60.1186C57.7252 61.1774 57.0994 62.3533 56.6487 63.607C55.6842 66.0302 55.1877 68.632 55.1886 71.26H57.622C57.622 71.26 57.2521 68.8094 57.8946 65.9921C58.8448 66.134 59.8029 66.2098 60.7624 66.2192C63 66.2192 64.5903 65.7086 65.7694 64.6129C66.8256 63.6314 67.4083 62.3113 68.0251 60.9154C68.967 58.7816 70.0339 56.3645 73.1331 54.4978C73.2205 54.4453 73.2942 54.3706 73.3476 54.2806C73.4008 54.1906 73.4322 54.088 73.4386 53.9821C73.4452 53.8762 73.4266 53.7703 73.3848 53.6737C73.3429 53.5772 73.279 53.4933 73.1988 53.4291V53.4265Z"
@@ -41,11 +47,16 @@ export default function ProducerHeader() {
         </span>
       </Link>
 
-      <nav className="producer-nav">
+      <nav className={`${prefijo}-nav`}>
         <Link className={esRutaActiva('/productor') ? 'active' : ''} to="/productor">
           Inicio
         </Link>
-        <Link className={esRutaActiva('/mis-productos') ? 'active' : ''} to="/mis-productos">
+        <Link
+          className={
+            esRutaActiva('/mis-productos') || esRutaActiva('/publicar-producto') ? 'active' : ''
+          }
+          to="/mis-productos"
+        >
           Mis productos
         </Link>
         <Link
@@ -59,7 +70,7 @@ export default function ProducerHeader() {
         </Link>
       </nav>
 
-      <div className="producer-user-icon ag-account" ref={menuRef}>
+      <div className={`${prefijo}-user-icon ag-account`} ref={menuRef}>
         <button
           className="ag-account-trigger"
           type="button"
