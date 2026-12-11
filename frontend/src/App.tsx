@@ -11,6 +11,7 @@ import ProductorDashboardPage from './pages/ProductorDashboardPage'
 import PublicarProductoPage from './pages/PublicarProductoPage'
 import MisProductosPage from './pages/MisProductosPage'
 import SolicitudesRecibidasPage from './pages/SolicitudesRecibidasPage'
+import PerfilPage from './pages/PerfilPage'
 import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -184,13 +185,13 @@ export default function App() {
         {/* Pantallas compartidas */}
 
         <Route
-          path="/perfil"
-          element={
-            <ProtectedRoute>
-              <PendingPage title="Mi perfil" />
-            </ProtectedRoute>
-          }
-        />
+       path="/perfil"
+       element={
+         <ProtectedRoute>
+           <PerfilPage />
+         </ProtectedRoute>
+       }
+      />
 
         {/* Ruta no encontrada */}
 
