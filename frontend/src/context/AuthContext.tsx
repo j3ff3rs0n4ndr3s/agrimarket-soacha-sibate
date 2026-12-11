@@ -65,20 +65,6 @@ export function AuthProvider({
     setSesion(null)
   }
 
-  return (
-    <AuthContext.Provider
-      value={{
-        sesion,
-        autenticado: sesion !== null,
-        login,
-        registrar,
-        cerrarSesion,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
-  )
-  
   function refrescarSesion(): void {
     setSesion(AuthService.leerSesion())
   }

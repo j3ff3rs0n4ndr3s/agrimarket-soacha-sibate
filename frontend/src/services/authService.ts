@@ -655,12 +655,3 @@ export const AuthService = {
   actualizarPerfil,
   cambiarPassword,
 }
-export const AuthService = {
-  asegurarAdministrador,
-  leerUsuarios,
-  leerSesion,
-  cerrarSesion,
-  destinoPorRol,
-  login,
-  registrar,
-}
