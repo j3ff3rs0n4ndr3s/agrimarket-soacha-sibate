@@ -358,6 +358,290 @@ async function registrar(
     sesion: iniciarSesion(usuario),
   }
 }
+export interface DatosActualizarPerfil {
+  nombre: string
+  email: string
+  telefono?: string
+  municipio: string
+  extra?: string
+}
+
+export interface PerfilDetallado extends Usuario {
+  telefono?: string
+  extra?: string
+  actividad?: string
+  preferencias?: string
+  tienePassword?: boolean
+}
+
+function normalizarTexto(texto: string): string {
+  return String(texto || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+}
+
+function obtenerPerfilActual(): PerfilDetallado | null {
+  const sesion = leerSesion()
+  if (!sesion) return null
+
+  const usuarios = leerUsuariosAlmacenados()
+  const encontrado = usuarios.find(
+    (item) =>
+      (sesion.id && String(item.id) === String(sesion.id)) ||
+      normalizarTexto(item.email) === normalizarTexto(sesion.email),
+  )
+
+  if (!encontrado) {
+    return {
+      id: sesion.id,
+      nombre: sesion.nombre,
+      email: sesion.email,
+      municipio: sesion.municipio || 'Soacha',
+      rol: sesion.rol,
+      telefono: '',
+      extra: '',
+      tienePassword: false,
+    }
+  }
+
+  return {
+    id: encontrado.id,
+    nombre: encontrado.nombre,
+    email: encontrado.email,
+    municipio: encontrado.municipio || sesion.municipio || 'Soacha',
+    rol: encontrado.rol,
+    creadoEn: encontrado.creadoEn,
+    bloqueado: encontrado.bloqueado,
+    sistema: encontrado.sistema,
+    telefono: (encontrado as PerfilDetallado).telefono || '',
+    extra:
+      (encontrado as PerfilDetallado).extra ||
+      (encontrado as PerfilDetallado).actividad ||
+      (encontrado as PerfilDetallado).preferencias ||
+      '',
+    tienePassword: Boolean(encontrado.passwordHash || encontrado.password),
+  }
+}
+
+function actualizarReferenciasProductor(
+  nombreAnterior: string,
+  nombreNuevo: string,
+): void {
+  if (normalizarTexto(nombreAnterior) === normalizarTexto(nombreNuevo)) return
+
+  const productos = Storage.obtener<Array<Record<string, unknown>>>(
+    'agrimarket_productos_publicados',
+    [],
+  )
+  if (Array.isArray(productos)) {
+    Storage.guardar(
+      'agrimarket_productos_publicados',
+      productos.map((producto) =>
+        normalizarTexto(String(producto.productor || '')) ===
+        normalizarTexto(nombreAnterior)
+          ? { ...producto, productor: nombreNuevo }
+          : producto,
+      ),
+    )
+  }
+
+  const solicitudes = Storage.obtener<Array<Record<string, unknown>>>(
+    'agrimarket_solicitudes',
+    [],
+  )
+  if (Array.isArray(solicitudes)) {
+    Storage.guardar(
+      'agrimarket_solicitudes',
+      solicitudes.map((solicitud) =>
+        normalizarTexto(String(solicitud.productor || '')) ===
+        normalizarTexto(nombreAnterior)
+          ? { ...solicitud, productor: nombreNuevo }
+          : solicitud,
+      ),
+    )
+  }
+}
+
+function actualizarPerfil(datos: DatosActualizarPerfil): ResultadoAuth {
+  const sesion = leerSesion()
+  if (!sesion) {
+    return { exito: false, mensaje: 'Debes iniciar sesión para editar tu perfil.' }
+  }
+
+  const nombre = String(datos.nombre || '').trim().replace(/\s+/g, ' ')
+  const email = String(datos.email || '').trim().toLowerCase()
+  const telefono = String(datos.telefono || '').trim()
+  const municipio = String(datos.municipio || 'Soacha').trim()
+  const extra = String(datos.extra || '').trim()
+
+  if (nombre.length < 3) {
+    return { exito: false, mensaje: 'Escribe un nombre válido.' }
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { exito: false, mensaje: 'Escribe un correo electrónico válido.' }
+  }
+
+  if (telefono && telefono.replace(/\D/g, '').length < 7) {
+    return {
+      exito: false,
+      mensaje: 'Escribe un teléfono válido o déjalo vacío.',
+    }
+  }
+
+  const usuarios = leerUsuariosAlmacenados()
+  const indice = usuarios.findIndex(
+    (item) =>
+      String(item.id) === String(sesion.id) ||
+      normalizarTexto(item.email) === normalizarTexto(sesion.email),
+  )
+
+  const idActual = indice >= 0 ? usuarios[indice].id : sesion.id
+  const correoOcupado = usuarios.some(
+    (item) =>
+      normalizarTexto(item.email) === normalizarTexto(email) &&
+      String(item.id) !== String(idActual),
+  )
+
+  if (correoOcupado) {
+    return { exito: false, mensaje: 'Ese correo ya pertenece a otra cuenta.' }
+  }
+
+  const nombreAnterior =
+    (indice >= 0 ? usuarios[indice].nombre : sesion.nombre) || ''
+
+  const baseUsuario: UsuarioAlmacenado =
+    indice >= 0
+      ? usuarios[indice]
+      : {
+          id: sesion.id || `usr-${crypto.randomUUID()}`,
+          nombre,
+          email,
+          municipio,
+          rol: sesion.rol,
+          creadoEn: new Date().toISOString(),
+          bloqueado: false,
+        }
+
+  const actualizado: UsuarioAlmacenado & {
+    telefono?: string
+    extra?: string
+    actualizadoEn?: string
+  } = {
+    ...baseUsuario,
+    nombre,
+    email,
+    municipio,
+    telefono,
+    extra,
+    rol: sesion.rol,
+    actualizadoEn: new Date().toISOString(),
+  }
+
+  if (indice >= 0) {
+    usuarios[indice] = actualizado
+  } else {
+    usuarios.push(actualizado)
+  }
+
+  guardarUsuarios(usuarios)
+
+  if (sesion.rol === 'productor') {
+    actualizarReferenciasProductor(nombreAnterior, nombre)
+  }
+
+  const nuevaSesion: Sesion = {
+    ...sesion,
+    id: actualizado.id,
+    nombre,
+    email,
+    municipio,
+  }
+
+  Storage.guardar(SESSION_KEY, nuevaSesion)
+  localStorage.setItem(NAME_KEY, nombre)
+  localStorage.setItem(ROLE_KEY, nuevaSesion.rol)
+
+  return {
+    exito: true,
+    mensaje: 'La información de tu perfil se actualizó correctamente.',
+    sesion: nuevaSesion,
+  }
+}
+
+async function cambiarPassword(
+  passwordActual: string,
+  nuevaPassword: string,
+  confirmarPassword: string,
+): Promise<ResultadoAuth> {
+  const sesion = leerSesion()
+  if (!sesion) {
+    return { exito: false, mensaje: 'Debes iniciar sesión.' }
+  }
+
+  const usuarios = leerUsuariosAlmacenados()
+  const indice = usuarios.findIndex(
+    (item) =>
+      String(item.id) === String(sesion.id) ||
+      normalizarTexto(item.email) === normalizarTexto(sesion.email),
+  )
+
+  if (indice < 0) {
+    return { exito: false, mensaje: 'No fue posible localizar la cuenta.' }
+  }
+
+  const usuario = usuarios[indice]
+
+  if (!usuario.passwordHash && !usuario.password) {
+    return {
+      exito: false,
+      mensaje:
+        'Esta cuenta no tiene una contraseña editable registrada en este navegador.',
+    }
+  }
+
+  let actualValida = false
+  if (usuario.passwordHash && usuario.salt) {
+    const hashIngresado = await generarHash(passwordActual, usuario.salt)
+    actualValida = hashIngresado === usuario.passwordHash
+  } else if (usuario.password) {
+    actualValida = passwordActual === String(usuario.password)
+  }
+
+  if (!actualValida) {
+    return { exito: false, mensaje: 'La contraseña actual no es correcta.' }
+  }
+
+  if (nuevaPassword.length < 6) {
+    return {
+      exito: false,
+      mensaje: 'La nueva contraseña debe tener al menos 6 caracteres.',
+    }
+  }
+
+  if (nuevaPassword !== confirmarPassword) {
+    return { exito: false, mensaje: 'Las contraseñas nuevas no coinciden.' }
+  }
+
+  const nuevoSalt = crypto.randomUUID()
+  const nuevoHash = await generarHash(nuevaPassword, nuevoSalt)
+
+  usuarios[indice] = {
+    ...usuario,
+    salt: nuevoSalt,
+    passwordHash: nuevoHash,
+    password: '',
+  }
+
+  guardarUsuarios(usuarios)
+
+  return {
+    exito: true,
+    mensaje: 'Contraseña actualizada correctamente.',
+  }
+}
 
 export const AuthService = {
   asegurarAdministrador,
@@ -367,4 +651,7 @@ export const AuthService = {
   destinoPorRol,
   login,
   registrar,
+  obtenerPerfilActual,
+  actualizarPerfil,
+  cambiarPassword,
 }

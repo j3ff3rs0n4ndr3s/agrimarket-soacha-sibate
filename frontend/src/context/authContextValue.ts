@@ -17,6 +17,8 @@ export interface AuthContextType {
   registrar: (datos: DatosRegistro) => Promise<ResultadoAuth>
 
   cerrarSesion: () => void
+
+  refrescarSesion: () => void
 }
 
 export const AuthContext = createContext<AuthContextType | null>(
