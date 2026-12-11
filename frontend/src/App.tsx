@@ -9,6 +9,7 @@ import LogoutButton from './components/LogoutButton'
 import RegisterPage from './pages/RegisterPage'
 import ProductorDashboardPage from './pages/ProductorDashboardPage'
 import PublicarProductoPage from './pages/PublicarProductoPage'
+import MisProductosPage from './pages/MisProductosPage'
 import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -148,12 +149,12 @@ export default function App() {
         />
 
         <Route
-          path="/mis-productos"
-          element={
-            <ProtectedRoute roles={['productor']}>
-              <PendingPage title="Mis productos" />
-            </ProtectedRoute>
-          }
+       path="/mis-productos"
+       element={
+         <ProtectedRoute roles={['productor']}>
+           <MisProductosPage />
+         </ProtectedRoute>
+       }
         />
 
         <Route

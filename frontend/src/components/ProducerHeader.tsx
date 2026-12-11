@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth'
 
 interface ProducerHeaderProps {
-  variant?: 'producer' | 'publish'
+  variant?: 'producer' | 'publish' | 'products' | 'requests'
 }
 
 export default function ProducerHeader({ variant = 'producer' }: ProducerHeaderProps) {
@@ -13,7 +13,7 @@ export default function ProducerHeader({ variant = 'producer' }: ProducerHeaderP
   const location = useLocation()
   const navigate = useNavigate()
 
-  const prefijo = variant === 'publish' ? 'publish' : 'producer'
+  const prefijo = variant
 
   useEffect(() => {
     function manejarClickFuera(event: MouseEvent) {
