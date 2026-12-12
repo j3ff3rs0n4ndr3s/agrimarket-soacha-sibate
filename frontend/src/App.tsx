@@ -12,6 +12,7 @@ import HomePage from './pages/HomePage'
 import ConsumidorPage from './pages/ConsumidorPage'
 import CatalogoPage from './pages/CatalogoPage'
 import ProductoPage from './pages/ProductoPage'
+import SolicitudCompraPage from './pages/SolicitudCompraPage'
 import ProtectedRoute from './components/ProtectedRoute'
 
 function PendingPage({
@@ -102,7 +103,7 @@ export default function App() {
           path="/solicitud-compra"
           element={
             <ProtectedRoute roles={['consumidor']}>
-              <PendingPage title="Solicitud de compra" />
+              <SolicitudCompraPage />
             </ProtectedRoute>
           }
         />
