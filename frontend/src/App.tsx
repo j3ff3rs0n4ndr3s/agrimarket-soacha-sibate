@@ -7,6 +7,11 @@ import {
 
 import LogoutButton from './components/LogoutButton'
 import RegisterPage from './pages/RegisterPage'
+import ProductorDashboardPage from './pages/ProductorDashboardPage'
+import PublicarProductoPage from './pages/PublicarProductoPage'
+import MisProductosPage from './pages/MisProductosPage'
+import SolicitudesRecibidasPage from './pages/SolicitudesRecibidasPage'
+import PerfilPage from './pages/PerfilPage'
 import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -131,39 +136,36 @@ export default function App() {
           path="/productor"
           element={
             <ProtectedRoute roles={['productor']}>
-              <PendingPage
-  title="Panel del productor"
-  mostrarCerrarSesion
-/>
+              <ProductorDashboardPage />
             </ProtectedRoute>
           }
         />
 
         <Route
-          path="/publicar-producto"
-          element={
-            <ProtectedRoute roles={['productor']}>
-              <PendingPage title="Publicar producto" />
-            </ProtectedRoute>
-          }
+       path="/publicar-producto"
+       element={
+         <ProtectedRoute roles={['productor']}>
+           <PublicarProductoPage />
+         </ProtectedRoute>
+       }
         />
 
         <Route
-          path="/mis-productos"
-          element={
-            <ProtectedRoute roles={['productor']}>
-              <PendingPage title="Mis productos" />
-            </ProtectedRoute>
-          }
+       path="/mis-productos"
+       element={
+         <ProtectedRoute roles={['productor']}>
+           <MisProductosPage />
+         </ProtectedRoute>
+       }
         />
 
         <Route
-          path="/solicitudes-recibidas"
-          element={
-            <ProtectedRoute roles={['productor']}>
-              <PendingPage title="Solicitudes recibidas" />
-            </ProtectedRoute>
-          }
+       path="/solicitudes-recibidas"
+       element={
+         <ProtectedRoute roles={['productor']}>
+           <SolicitudesRecibidasPage />
+         </ProtectedRoute>
+       }
         />
 
         {/* Módulo administrador — Lina */}
@@ -183,13 +185,13 @@ export default function App() {
         {/* Pantallas compartidas */}
 
         <Route
-          path="/perfil"
-          element={
-            <ProtectedRoute>
-              <PendingPage title="Mi perfil" />
-            </ProtectedRoute>
-          }
-        />
+       path="/perfil"
+       element={
+         <ProtectedRoute>
+           <PerfilPage />
+         </ProtectedRoute>
+       }
+      />
 
         {/* Ruta no encontrada */}
 

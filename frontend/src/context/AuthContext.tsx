@@ -65,6 +65,10 @@ export function AuthProvider({
     setSesion(null)
   }
 
+  function refrescarSesion(): void {
+    setSesion(AuthService.leerSesion())
+  }
+
   return (
     <AuthContext.Provider
       value={{
@@ -73,6 +77,7 @@ export function AuthProvider({
         login,
         registrar,
         cerrarSesion,
+        refrescarSesion,
       }}
     >
       {children}

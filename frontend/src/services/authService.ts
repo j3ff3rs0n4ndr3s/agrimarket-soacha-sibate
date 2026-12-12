@@ -358,6 +358,287 @@ async function registrar(
     sesion: iniciarSesion(usuario),
   }
 }
+export interface DatosActualizarPerfil {
+  nombre: string
+  email: string
+  telefono?: string
+  municipio: string
+  extra?: string
+}
+
+export interface PerfilDetallado extends Usuario {
+  telefono?: string
+  extra?: string
+  actividad?: string
+  preferencias?: string
+  tienePassword?: boolean
+}
+
+function obtenerPerfilActual(): PerfilDetallado | null {
+  const sesion = Storage.obtener<Sesion>(SESSION_KEY)
+  if (!sesion) return null
+
+  const encontrado = leerUsuariosAlmacenados().find(
+    (item) => item.id === sesion.id,
+  )
+
+  if (
+    !encontrado ||
+    encontrado.bloqueado === true ||
+    encontrado.rol !== sesion.rol
+  ) {
+    return null
+  }
+
+  const detallado = encontrado as PerfilDetallado
+
+  return {
+    id: encontrado.id,
+    nombre: encontrado.nombre,
+    email: encontrado.email,
+    municipio: encontrado.municipio || sesion.municipio || 'Soacha',
+    rol: encontrado.rol,
+    creadoEn: encontrado.creadoEn,
+    bloqueado: encontrado.bloqueado,
+    sistema: encontrado.sistema,
+    telefono: detallado.telefono || '',
+    extra:
+      detallado.extra ||
+      detallado.actividad ||
+      detallado.preferencias ||
+      '',
+    tienePassword: Boolean(encontrado.passwordHash || encontrado.password),
+  }
+}
+
+function actualizarReferenciasProductor(
+  productorId: string,
+  nombreAnterior: string,
+  nombreNuevo: string,
+): void {
+  if (!productorId || nombreAnterior.trim() === nombreNuevo.trim()) return
+
+  const productos = Storage.obtener<Array<Record<string, unknown>>>(
+    'agrimarket_productos_publicados',
+    [],
+  )
+  if (Array.isArray(productos)) {
+    Storage.guardar(
+      'agrimarket_productos_publicados',
+      productos.map((producto) =>
+        String(producto.productorId || '') === String(productorId)
+          ? { ...producto, productor: nombreNuevo }
+          : producto,
+      ),
+    )
+  }
+
+  const solicitudes = Storage.obtener<Array<Record<string, unknown>>>(
+    'agrimarket_solicitudes',
+    [],
+  )
+  if (Array.isArray(solicitudes)) {
+    Storage.guardar(
+      'agrimarket_solicitudes',
+      solicitudes.map((solicitud) =>
+        String(solicitud.productorId || '') === String(productorId)
+          ? { ...solicitud, productor: nombreNuevo }
+          : solicitud,
+      ),
+    )
+  }
+}
+
+function actualizarPerfil(datos: DatosActualizarPerfil): ResultadoAuth {
+  const sesion = leerSesion()
+  if (!sesion) {
+    return {
+      exito: false,
+      mensaje: 'Debes iniciar sesión para editar tu perfil.',
+    }
+  }
+
+  const nombre = String(datos.nombre || '').trim().replace(/\s+/g, ' ')
+  const email = String(datos.email || '').trim().toLowerCase()
+  const telefono = String(datos.telefono || '').trim()
+  const municipio = String(datos.municipio || 'Soacha').trim()
+  const extra = String(datos.extra || '').trim()
+
+  if (nombre.length < 3) {
+    return { exito: false, mensaje: 'Escribe un nombre válido.' }
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { exito: false, mensaje: 'Escribe un correo electrónico válido.' }
+  }
+
+  if (telefono && telefono.replace(/\D/g, '').length < 7) {
+    return {
+      exito: false,
+      mensaje: 'Escribe un teléfono válido o déjalo vacío.',
+    }
+  }
+
+  const usuarios = leerUsuariosAlmacenados()
+  const indice = usuarios.findIndex((item) => item.id === sesion.id)
+
+  if (indice < 0) {
+    cerrarSesion()
+    return {
+      exito: false,
+      mensaje: 'No fue posible localizar la cuenta autenticada.',
+    }
+  }
+
+  const correoOcupado = usuarios.some(
+    (item) =>
+      item.email.trim().toLowerCase() === email &&
+      item.id !== sesion.id,
+  )
+
+  if (correoOcupado) {
+    return { exito: false, mensaje: 'Ese correo ya pertenece a otra cuenta.' }
+  }
+
+  const usuarioActual = usuarios[indice]
+  const nombreAnterior = usuarioActual.nombre || sesion.nombre || ''
+
+  const actualizado: UsuarioAlmacenado & {
+    telefono?: string
+    extra?: string
+    actualizadoEn?: string
+  } = {
+    ...usuarioActual,
+    nombre,
+    email,
+    municipio,
+    telefono,
+    extra,
+    rol: sesion.rol,
+    actualizadoEn: new Date().toISOString(),
+  }
+
+  usuarios[indice] = actualizado
+  guardarUsuarios(usuarios)
+
+  if (sesion.rol === 'productor') {
+    actualizarReferenciasProductor(usuarioActual.id, nombreAnterior, nombre)
+  }
+
+  const nuevaSesion: Sesion = {
+    ...sesion,
+    id: actualizado.id,
+    nombre,
+    email,
+    municipio,
+  }
+
+  Storage.guardar(SESSION_KEY, nuevaSesion)
+  localStorage.setItem(NAME_KEY, nombre)
+  localStorage.setItem(ROLE_KEY, nuevaSesion.rol)
+
+  return {
+    exito: true,
+    mensaje: 'La información de tu perfil se actualizó correctamente.',
+    sesion: nuevaSesion,
+  }
+}
+
+async function cambiarPassword(
+  passwordActual: string,
+  nuevaPassword: string,
+  confirmarPassword: string,
+): Promise<ResultadoAuth> {
+  const sesionInicial = leerSesion()
+  if (!sesionInicial) {
+    return { exito: false, mensaje: 'Debes iniciar sesión.' }
+  }
+
+  const usuarioInicial = leerUsuariosAlmacenados().find(
+    (item) => item.id === sesionInicial.id,
+  )
+
+  if (!usuarioInicial || usuarioInicial.bloqueado === true) {
+    cerrarSesion()
+    return { exito: false, mensaje: 'No fue posible localizar la cuenta.' }
+  }
+
+  if (!usuarioInicial.passwordHash && !usuarioInicial.password) {
+    return {
+      exito: false,
+      mensaje:
+        'Esta cuenta no tiene una contraseña editable registrada en este navegador.',
+    }
+  }
+
+  let actualValida = false
+  if (usuarioInicial.passwordHash && usuarioInicial.salt) {
+    const hashIngresado = await generarHash(
+      passwordActual,
+      usuarioInicial.salt,
+    )
+    actualValida = hashIngresado === usuarioInicial.passwordHash
+  } else if (usuarioInicial.password) {
+    actualValida = passwordActual === String(usuarioInicial.password)
+  }
+
+  if (!actualValida) {
+    return { exito: false, mensaje: 'La contraseña actual no es correcta.' }
+  }
+
+  if (nuevaPassword.length < 6) {
+    return {
+      exito: false,
+      mensaje: 'La nueva contraseña debe tener al menos 6 caracteres.',
+    }
+  }
+
+  if (nuevaPassword !== confirmarPassword) {
+    return { exito: false, mensaje: 'Las contraseñas nuevas no coinciden.' }
+  }
+
+  const nuevoSalt = crypto.randomUUID()
+  const nuevoHash = await generarHash(nuevaPassword, nuevoSalt)
+
+  const sesionActual = leerSesion()
+  if (!sesionActual || sesionActual.id !== sesionInicial.id) {
+    return {
+      exito: false,
+      mensaje: 'La sesión ya no es válida. Inicia sesión nuevamente.',
+    }
+  }
+
+  const usuariosActuales = leerUsuariosAlmacenados()
+  const indiceActual = usuariosActuales.findIndex(
+    (item) => item.id === sesionActual.id,
+  )
+
+  if (
+    indiceActual < 0 ||
+    usuariosActuales[indiceActual].bloqueado === true ||
+    usuariosActuales[indiceActual].rol !== sesionActual.rol
+  ) {
+    cerrarSesion()
+    return {
+      exito: false,
+      mensaje: 'La cuenta ya no está disponible para actualizar la contraseña.',
+    }
+  }
+
+  usuariosActuales[indiceActual] = {
+    ...usuariosActuales[indiceActual],
+    salt: nuevoSalt,
+    passwordHash: nuevoHash,
+    password: '',
+  }
+
+  guardarUsuarios(usuariosActuales)
+
+  return {
+    exito: true,
+    mensaje: 'Contraseña actualizada correctamente.',
+  }
+}
 
 export const AuthService = {
   asegurarAdministrador,
@@ -367,4 +648,7 @@ export const AuthService = {
   destinoPorRol,
   login,
   registrar,
+  obtenerPerfilActual,
+  actualizarPerfil,
+  cambiarPassword,
 }
