@@ -11,6 +11,7 @@ import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
 import ConsumidorPage from './pages/ConsumidorPage'
 import CatalogoPage from './pages/CatalogoPage'
+import ProductoPage from './pages/ProductoPage'
 import ProtectedRoute from './components/ProtectedRoute'
 
 function PendingPage({
@@ -62,20 +63,20 @@ export default function App() {
   element={<RegisterPage />}
 />
 
-      <Route
-  path="/catalogo"
-  element={<CatalogoPage />}
-/>
+        <Route
+          path="/catalogo"
+          element={<CatalogoPage />}
+        />
 
         <Route
           path="/categorias"
           element={<PendingPage title="Categorías" />}
         />
 
-        <Route
-          path="/producto"
-          element={<PendingPage title="Detalle del producto" />}
-        />
+              <Route
+        path="/producto"
+        element={<ProductoPage />}
+      />  
 
         {/* Módulo consumidor — Carlos */}
 
