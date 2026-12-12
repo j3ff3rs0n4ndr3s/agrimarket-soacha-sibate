@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
 import ProducerHeader from '../components/ProducerHeader'
-import { useAuth } from '../hooks/useAuth'
 import { ProductService } from '../services/productService'
 import type { CategoriaProducto, DatosProducto, Producto } from '../types/product'
 
@@ -78,55 +77,54 @@ function procesarImagen(file: File): Promise<string> {
 }
 
 function FormularioProducto({ editId }: { editId: number | null }) {
-  const { sesion } = useAuth()
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const estadoInicial = useMemo(() => {
     if (!editId) {
       return {
         producto: null as Producto | null,
+        edicionInvalida: false,
         banner: null as BannerEstado | null,
       }
     }
 
-    const encontrado = ProductService.obtenerPorId(editId)
-    if (!encontrado) {
+    const propio = ProductService.listarMisProductos().find(
+      (item) => item.id === editId,
+    )
+
+    if (!propio) {
+      const existeEnCatalogo = ProductService.obtenerPorId(editId)
       return {
         producto: null,
+        edicionInvalida: true,
         banner: {
           tipo: 'error' as const,
-          titulo: 'Producto no encontrado',
-          texto: 'El producto que intentas editar no existe.',
-        },
-      }
-    }
-
-    const esPropio =
-      encontrado.productorId === sesion?.id ||
-      encontrado.productor.trim().toLowerCase() === (sesion?.nombre || '').trim().toLowerCase()
-
-    if (!esPropio) {
-      return {
-        producto: null,
-        banner: {
-          tipo: 'error' as const,
-          titulo: 'No fue posible editar el producto',
-          texto: 'Este producto pertenece a otro productor.',
+          titulo: existeEnCatalogo
+            ? 'No fue posible editar el producto'
+            : 'Producto no encontrado',
+          texto: existeEnCatalogo
+            ? 'No tienes permiso para editar este producto porque pertenece a otro productor.'
+            : 'El producto que intentas editar no existe o no está disponible para tu cuenta.',
         },
       }
     }
 
     return {
-      producto: encontrado,
+      producto: propio,
+      edicionInvalida: false,
       banner: {
         tipo: 'edit' as const,
         titulo: 'Modo edición',
         texto: 'Actualiza los datos del producto seleccionado.',
       },
     }
-  }, [editId, sesion])
+  }, [editId])
 
-  const [productoEditando, setProductoEditando] = useState<Producto | null>(estadoInicial.producto)
+  const [productoEditando, setProductoEditando] = useState<Producto | null>(
+    estadoInicial.producto,
+  )
+  const edicionInvalida = estadoInicial.edicionInvalida
+
   const [nombre, setNombre] = useState(estadoInicial.producto?.nombre || '')
   const [precio, setPrecio] = useState(
     estadoInicial.producto ? String(estadoInicial.producto.precio) : '',
@@ -145,6 +143,8 @@ function FormularioProducto({ editId }: { editId: number | null }) {
   const [guardadoExitoso, setGuardadoExitoso] = useState(false)
 
   const manejarSeleccionImagen = async (e: ChangeEvent<HTMLInputElement>) => {
+    if (edicionInvalida) return
+
     const file = e.target.files?.[0]
     if (!file) return
 
@@ -163,6 +163,7 @@ function FormularioProducto({ editId }: { editId: number | null }) {
 
   const manejarEnvio = (e: FormEvent) => {
     e.preventDefault()
+    if (edicionInvalida) return
 
     const nombreLimpio = nombre.trim()
     const precioValor = Number(precio)
@@ -225,16 +226,18 @@ function FormularioProducto({ editId }: { editId: number | null }) {
     CATEGORIAS_TEXTO[categoria] || 'Categoría'
   } · $${precioFormateado}/kg`
 
-  const textoBoton = guardadoExitoso
-    ? 'Publicación guardada'
-    : productoEditando
-      ? 'Guardar cambios'
-      : 'Publicar producto'
+  const textoBoton = edicionInvalida
+    ? 'Edición no disponible'
+    : guardadoExitoso
+      ? 'Publicación guardada'
+      : productoEditando
+        ? 'Guardar cambios'
+        : 'Publicar producto'
 
   return (
     <main className="publish-shell">
       <section className="publish-heading">
-        <h1>{productoEditando ? 'Editar producto' : 'Publicar nuevo producto'}</h1>
+        <h1>{productoEditando || edicionInvalida ? 'Editar producto' : 'Publicar nuevo producto'}</h1>
         <p>Completa la información para mostrar tu producto en el catálogo.</p>
       </section>
 
@@ -258,6 +261,7 @@ function FormularioProducto({ editId }: { editId: number | null }) {
                 className="camera-box"
                 type="button"
                 aria-label="Seleccionar fotografía"
+                disabled={edicionInvalida}
                 onClick={() => fileInputRef.current?.click()}
               >
                 <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -270,6 +274,7 @@ function FormularioProducto({ editId }: { editId: number | null }) {
               <button
                 className="upload-copy"
                 type="button"
+                disabled={edicionInvalida}
                 onClick={() => fileInputRef.current?.click()}
               >
                 <strong>Subir imagen</strong>
@@ -280,6 +285,7 @@ function FormularioProducto({ editId }: { editId: number | null }) {
                 ref={fileInputRef}
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
+                disabled={edicionInvalida}
                 hidden
                 onChange={manejarSeleccionImagen}
               />
@@ -292,6 +298,7 @@ function FormularioProducto({ editId }: { editId: number | null }) {
             type="text"
             placeholder="Papa criolla"
             maxLength={80}
+            disabled={edicionInvalida}
             value={nombre}
             onChange={(e) => {
               setNombre(e.target.value)
@@ -309,6 +316,7 @@ function FormularioProducto({ editId }: { editId: number | null }) {
                 min={1}
                 step={100}
                 placeholder="$ 4.500"
+                disabled={edicionInvalida}
                 value={precio}
                 onChange={(e) => {
                   setPrecio(e.target.value)
@@ -321,6 +329,7 @@ function FormularioProducto({ editId }: { editId: number | null }) {
               Disponibilidad
               <select
                 id="product-availability"
+                disabled={edicionInvalida}
                 value={disponibilidad}
                 onChange={(e) => {
                   setDisponibilidad(e.target.value as 'disponible' | 'agotado')
@@ -336,6 +345,7 @@ function FormularioProducto({ editId }: { editId: number | null }) {
           <label htmlFor="product-category">Categoría</label>
           <select
             id="product-category"
+            disabled={edicionInvalida}
             value={categoria}
             onChange={(e) => {
               setCategoria(e.target.value as CategoriaProducto | '')
@@ -356,6 +366,7 @@ function FormularioProducto({ editId }: { editId: number | null }) {
             rows={3}
             maxLength={350}
             placeholder="Describe tu producto..."
+            disabled={edicionInvalida}
             value={descripcion}
             onChange={(e) => {
               setDescripcion(e.target.value)
@@ -363,13 +374,14 @@ function FormularioProducto({ editId }: { editId: number | null }) {
             }}
           />
 
-          {errorCampos && (
+          {errorCampos && !edicionInvalida && (
             <div className="field-error">Hay campos obligatorios pendientes.</div>
           )}
 
           <button
             className={`publish-button ${guardadoExitoso ? 'success' : ''}`}
             type="submit"
+            disabled={edicionInvalida}
           >
             {textoBoton}
           </button>
@@ -412,10 +424,11 @@ export default function PublicarProductoPage() {
   const editId = Number(searchParams.get('editar')) || null
 
   useEffect(() => {
+    const base = import.meta.env.BASE_URL
     const hojas = [
-      '/css/publicar-producto.css',
-      '/css/menu-cuenta.css',
-      '/css/publicar-producto-movil.css',
+      `${base}css/publicar-producto.css`,
+      `${base}css/menu-cuenta.css`,
+      `${base}css/publicar-producto-movil.css`,
     ]
 
     const links = hojas.map((href) => {

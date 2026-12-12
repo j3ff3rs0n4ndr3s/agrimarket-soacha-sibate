@@ -49,10 +49,11 @@ export default function SolicitudesRecibidasPage() {
   const [toast, setToast] = useState<string | null>(null)
 
   useEffect(() => {
+    const base = import.meta.env.BASE_URL
     const hojas = [
-      '/css/solicitudes-recibidas.css',
-      '/css/menu-cuenta.css',
-      '/css/solicitudes-recibidas-movil.css',
+      `${base}css/solicitudes-recibidas.css`,
+      `${base}css/menu-cuenta.css`,
+      `${base}css/solicitudes-recibidas-movil.css`,
     ]
 
     const links = hojas.map((href) => {
@@ -71,8 +72,19 @@ export default function SolicitudesRecibidasPage() {
   useEffect(() => {
     const manejarStorage = (evento: StorageEvent) => {
       if (evento.key === 'agrimarket_solicitudes' || evento.key === null) {
-        setSolicitudes(RequestService.listarSolicitudesRecibidas())
+        const actualizadas = RequestService.listarSolicitudesRecibidas()
+        setSolicitudes(actualizadas)
         setResumen(RequestService.resumirSolicitudes())
+
+        setSolicitudActiva((actual) => {
+          if (!actual) return null
+          const vigente = actualizadas.find((item) => item.id === actual.id)
+          if (!vigente || vigente.estado !== actual.estado) {
+            setToast('La solicitud cambió de estado. Revisa la lista actualizada.')
+            return null
+          }
+          return vigente
+        })
       }
     }
 

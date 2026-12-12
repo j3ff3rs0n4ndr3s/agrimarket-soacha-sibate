@@ -639,6 +639,7 @@ export const ProductService = {
   obtenerPorId,
   listarMisProductos,
   listarAdministrados,
+  obtenerEstadoModeracion,
   resumirMisProductos,
   buscarProductos,
   crearProducto,

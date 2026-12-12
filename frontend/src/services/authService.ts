@@ -374,37 +374,23 @@ export interface PerfilDetallado extends Usuario {
   tienePassword?: boolean
 }
 
-function normalizarTexto(texto: string): string {
-  return String(texto || '')
-    .trim()
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-}
-
 function obtenerPerfilActual(): PerfilDetallado | null {
-  const sesion = leerSesion()
+  const sesion = Storage.obtener<Sesion>(SESSION_KEY)
   if (!sesion) return null
 
-  const usuarios = leerUsuariosAlmacenados()
-  const encontrado = usuarios.find(
-    (item) =>
-      (sesion.id && String(item.id) === String(sesion.id)) ||
-      normalizarTexto(item.email) === normalizarTexto(sesion.email),
+  const encontrado = leerUsuariosAlmacenados().find(
+    (item) => item.id === sesion.id,
   )
 
-  if (!encontrado) {
-    return {
-      id: sesion.id,
-      nombre: sesion.nombre,
-      email: sesion.email,
-      municipio: sesion.municipio || 'Soacha',
-      rol: sesion.rol,
-      telefono: '',
-      extra: '',
-      tienePassword: false,
-    }
+  if (
+    !encontrado ||
+    encontrado.bloqueado === true ||
+    encontrado.rol !== sesion.rol
+  ) {
+    return null
   }
+
+  const detallado = encontrado as PerfilDetallado
 
   return {
     id: encontrado.id,
@@ -415,21 +401,22 @@ function obtenerPerfilActual(): PerfilDetallado | null {
     creadoEn: encontrado.creadoEn,
     bloqueado: encontrado.bloqueado,
     sistema: encontrado.sistema,
-    telefono: (encontrado as PerfilDetallado).telefono || '',
+    telefono: detallado.telefono || '',
     extra:
-      (encontrado as PerfilDetallado).extra ||
-      (encontrado as PerfilDetallado).actividad ||
-      (encontrado as PerfilDetallado).preferencias ||
+      detallado.extra ||
+      detallado.actividad ||
+      detallado.preferencias ||
       '',
     tienePassword: Boolean(encontrado.passwordHash || encontrado.password),
   }
 }
 
 function actualizarReferenciasProductor(
+  productorId: string,
   nombreAnterior: string,
   nombreNuevo: string,
 ): void {
-  if (normalizarTexto(nombreAnterior) === normalizarTexto(nombreNuevo)) return
+  if (!productorId || nombreAnterior.trim() === nombreNuevo.trim()) return
 
   const productos = Storage.obtener<Array<Record<string, unknown>>>(
     'agrimarket_productos_publicados',
@@ -439,8 +426,7 @@ function actualizarReferenciasProductor(
     Storage.guardar(
       'agrimarket_productos_publicados',
       productos.map((producto) =>
-        normalizarTexto(String(producto.productor || '')) ===
-        normalizarTexto(nombreAnterior)
+        String(producto.productorId || '') === String(productorId)
           ? { ...producto, productor: nombreNuevo }
           : producto,
       ),
@@ -455,8 +441,7 @@ function actualizarReferenciasProductor(
     Storage.guardar(
       'agrimarket_solicitudes',
       solicitudes.map((solicitud) =>
-        normalizarTexto(String(solicitud.productor || '')) ===
-        normalizarTexto(nombreAnterior)
+        String(solicitud.productorId || '') === String(productorId)
           ? { ...solicitud, productor: nombreNuevo }
           : solicitud,
       ),
@@ -467,7 +452,10 @@ function actualizarReferenciasProductor(
 function actualizarPerfil(datos: DatosActualizarPerfil): ResultadoAuth {
   const sesion = leerSesion()
   if (!sesion) {
-    return { exito: false, mensaje: 'Debes iniciar sesión para editar tu perfil.' }
+    return {
+      exito: false,
+      mensaje: 'Debes iniciar sesión para editar tu perfil.',
+    }
   }
 
   const nombre = String(datos.nombre || '').trim().replace(/\s+/g, ' ')
@@ -492,45 +480,35 @@ function actualizarPerfil(datos: DatosActualizarPerfil): ResultadoAuth {
   }
 
   const usuarios = leerUsuariosAlmacenados()
-  const indice = usuarios.findIndex(
-    (item) =>
-      String(item.id) === String(sesion.id) ||
-      normalizarTexto(item.email) === normalizarTexto(sesion.email),
-  )
+  const indice = usuarios.findIndex((item) => item.id === sesion.id)
 
-  const idActual = indice >= 0 ? usuarios[indice].id : sesion.id
+  if (indice < 0) {
+    cerrarSesion()
+    return {
+      exito: false,
+      mensaje: 'No fue posible localizar la cuenta autenticada.',
+    }
+  }
+
   const correoOcupado = usuarios.some(
     (item) =>
-      normalizarTexto(item.email) === normalizarTexto(email) &&
-      String(item.id) !== String(idActual),
+      item.email.trim().toLowerCase() === email &&
+      item.id !== sesion.id,
   )
 
   if (correoOcupado) {
     return { exito: false, mensaje: 'Ese correo ya pertenece a otra cuenta.' }
   }
 
-  const nombreAnterior =
-    (indice >= 0 ? usuarios[indice].nombre : sesion.nombre) || ''
-
-  const baseUsuario: UsuarioAlmacenado =
-    indice >= 0
-      ? usuarios[indice]
-      : {
-          id: sesion.id || `usr-${crypto.randomUUID()}`,
-          nombre,
-          email,
-          municipio,
-          rol: sesion.rol,
-          creadoEn: new Date().toISOString(),
-          bloqueado: false,
-        }
+  const usuarioActual = usuarios[indice]
+  const nombreAnterior = usuarioActual.nombre || sesion.nombre || ''
 
   const actualizado: UsuarioAlmacenado & {
     telefono?: string
     extra?: string
     actualizadoEn?: string
   } = {
-    ...baseUsuario,
+    ...usuarioActual,
     nombre,
     email,
     municipio,
@@ -540,16 +518,11 @@ function actualizarPerfil(datos: DatosActualizarPerfil): ResultadoAuth {
     actualizadoEn: new Date().toISOString(),
   }
 
-  if (indice >= 0) {
-    usuarios[indice] = actualizado
-  } else {
-    usuarios.push(actualizado)
-  }
-
+  usuarios[indice] = actualizado
   guardarUsuarios(usuarios)
 
   if (sesion.rol === 'productor') {
-    actualizarReferenciasProductor(nombreAnterior, nombre)
+    actualizarReferenciasProductor(usuarioActual.id, nombreAnterior, nombre)
   }
 
   const nuevaSesion: Sesion = {
@@ -576,25 +549,21 @@ async function cambiarPassword(
   nuevaPassword: string,
   confirmarPassword: string,
 ): Promise<ResultadoAuth> {
-  const sesion = leerSesion()
-  if (!sesion) {
+  const sesionInicial = leerSesion()
+  if (!sesionInicial) {
     return { exito: false, mensaje: 'Debes iniciar sesión.' }
   }
 
-  const usuarios = leerUsuariosAlmacenados()
-  const indice = usuarios.findIndex(
-    (item) =>
-      String(item.id) === String(sesion.id) ||
-      normalizarTexto(item.email) === normalizarTexto(sesion.email),
+  const usuarioInicial = leerUsuariosAlmacenados().find(
+    (item) => item.id === sesionInicial.id,
   )
 
-  if (indice < 0) {
+  if (!usuarioInicial || usuarioInicial.bloqueado === true) {
+    cerrarSesion()
     return { exito: false, mensaje: 'No fue posible localizar la cuenta.' }
   }
 
-  const usuario = usuarios[indice]
-
-  if (!usuario.passwordHash && !usuario.password) {
+  if (!usuarioInicial.passwordHash && !usuarioInicial.password) {
     return {
       exito: false,
       mensaje:
@@ -603,11 +572,14 @@ async function cambiarPassword(
   }
 
   let actualValida = false
-  if (usuario.passwordHash && usuario.salt) {
-    const hashIngresado = await generarHash(passwordActual, usuario.salt)
-    actualValida = hashIngresado === usuario.passwordHash
-  } else if (usuario.password) {
-    actualValida = passwordActual === String(usuario.password)
+  if (usuarioInicial.passwordHash && usuarioInicial.salt) {
+    const hashIngresado = await generarHash(
+      passwordActual,
+      usuarioInicial.salt,
+    )
+    actualValida = hashIngresado === usuarioInicial.passwordHash
+  } else if (usuarioInicial.password) {
+    actualValida = passwordActual === String(usuarioInicial.password)
   }
 
   if (!actualValida) {
@@ -628,14 +600,39 @@ async function cambiarPassword(
   const nuevoSalt = crypto.randomUUID()
   const nuevoHash = await generarHash(nuevaPassword, nuevoSalt)
 
-  usuarios[indice] = {
-    ...usuario,
+  const sesionActual = leerSesion()
+  if (!sesionActual || sesionActual.id !== sesionInicial.id) {
+    return {
+      exito: false,
+      mensaje: 'La sesión ya no es válida. Inicia sesión nuevamente.',
+    }
+  }
+
+  const usuariosActuales = leerUsuariosAlmacenados()
+  const indiceActual = usuariosActuales.findIndex(
+    (item) => item.id === sesionActual.id,
+  )
+
+  if (
+    indiceActual < 0 ||
+    usuariosActuales[indiceActual].bloqueado === true ||
+    usuariosActuales[indiceActual].rol !== sesionActual.rol
+  ) {
+    cerrarSesion()
+    return {
+      exito: false,
+      mensaje: 'La cuenta ya no está disponible para actualizar la contraseña.',
+    }
+  }
+
+  usuariosActuales[indiceActual] = {
+    ...usuariosActuales[indiceActual],
     salt: nuevoSalt,
     passwordHash: nuevoHash,
     password: '',
   }
 
-  guardarUsuarios(usuarios)
+  guardarUsuarios(usuariosActuales)
 
   return {
     exito: true,

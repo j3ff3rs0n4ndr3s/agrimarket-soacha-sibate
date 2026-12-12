@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import ProducerHeader from '../components/ProducerHeader'
 import { useAuth } from '../hooks/useAuth'
@@ -9,11 +9,17 @@ export default function ProductorDashboardPage() {
   const { sesion } = useAuth()
   const navigate = useNavigate()
 
+  const [resumen, setResumen] = useState(() => ProductService.resumirMisProductos())
+  const [resumenSolicitudes, setResumenSolicitudes] = useState(() =>
+    RequestService.resumirSolicitudes(),
+  )
+
   useEffect(() => {
+    const base = import.meta.env.BASE_URL
     const hojas = [
-      '/css/productor-inicio.css',
-      '/css/menu-cuenta.css',
-      '/css/productor-movil.css',
+      `${base}css/productor-inicio.css`,
+      `${base}css/menu-cuenta.css`,
+      `${base}css/productor-movil.css`,
     ]
 
     const links = hojas.map((href) => {
@@ -29,8 +35,25 @@ export default function ProductorDashboardPage() {
     }
   }, [])
 
-  const resumen = useMemo(() => ProductService.resumirMisProductos(), [])
-  const resumenSolicitudes = useMemo(() => RequestService.resumirSolicitudes(), [])
+  useEffect(() => {
+    const clavesRelevantes = new Set([
+      'agrimarket_productos_publicados',
+      'agrimarket_productos_eliminados',
+      'agrimarket_moderacion_productos',
+      'agrimarket_solicitudes',
+    ])
+
+    const manejarStorage = (evento: StorageEvent) => {
+      if (evento.key === null || clavesRelevantes.has(evento.key)) {
+        setResumen(ProductService.resumirMisProductos())
+        setResumenSolicitudes(RequestService.resumirSolicitudes())
+      }
+    }
+
+    window.addEventListener('storage', manejarStorage)
+    return () => window.removeEventListener('storage', manejarStorage)
+  }, [])
+
   const nombreCompleto = sesion?.nombre || 'Productor'
   const primerNombre = nombreCompleto.trim().split(/\s+/)[0] || 'Productor'
 
@@ -147,7 +170,7 @@ export default function ProductorDashboardPage() {
                     <path d="M6 27c.5-5.2 4.4-8.3 10-8.3S25.5 21.8 26 27"></path>
                   </svg>
                 </span>
-                <b>Visitas al perfil</b>
+                <b>Mi perfil</b>
               </button>
             </div>
           </aside>
@@ -163,7 +186,7 @@ export default function ProductorDashboardPage() {
                 </span>
                 <div>
                   <strong className="green-number">{resumen.activos}</strong>
-                  <p>Productos publicados</p>
+                  <p>Productos activos</p>
                 </div>
               </article>
 
@@ -177,7 +200,7 @@ export default function ProductorDashboardPage() {
                 </span>
                 <div>
                   <strong className="blue-number">{resumenSolicitudes.total}</strong>
-                  <p>Solicitudes disponibles</p>
+                  <p>Solicitudes recibidas</p>
                 </div>
               </article>
 
@@ -190,7 +213,7 @@ export default function ProductorDashboardPage() {
                 </span>
                 <div>
                   <strong className="red-number">{resumen.agotados}</strong>
-                  <p>Producto agotado</p>
+                  <p>Productos agotados</p>
                 </div>
               </article>
 

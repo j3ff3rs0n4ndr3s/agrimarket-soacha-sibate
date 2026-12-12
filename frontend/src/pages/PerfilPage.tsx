@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth'
 import { AuthService } from '../services/authService'
+import type { Sesion } from '../types/auth'
 
 function iniciales(nombre: string): string {
   const partes = String(nombre || 'Usuario')
@@ -14,19 +15,19 @@ function iniciales(nombre: string): string {
   return `${partes[0][0]}${partes[1][0]}`.toUpperCase()
 }
 
-export default function PerfilPage() {
-  const { sesion, cerrarSesion, refrescarSesion } = useAuth()
+function PerfilContenido({ sesion }: { sesion: Sesion }) {
+  const { cerrarSesion, refrescarSesion } = useAuth()
   const navigate = useNavigate()
   const menuRef = useRef<HTMLDivElement>(null)
   const [menuAbierto, setMenuAbierto] = useState(false)
 
-  const perfilInicial = AuthService.obtenerPerfilActual()
+  const [perfilInicial] = useState(() => AuthService.obtenerPerfilActual())
 
-  const [nombre, setNombre] = useState(perfilInicial?.nombre || sesion?.nombre || '')
-  const [email, setEmail] = useState(perfilInicial?.email || sesion?.email || '')
+  const [nombre, setNombre] = useState(perfilInicial?.nombre || sesion.nombre || '')
+  const [email, setEmail] = useState(perfilInicial?.email || sesion.email || '')
   const [telefono, setTelefono] = useState(perfilInicial?.telefono || '')
   const [municipio, setMunicipio] = useState(
-    String(perfilInicial?.municipio || sesion?.municipio || '').includes('Sibaté')
+    String(perfilInicial?.municipio || sesion.municipio || '').includes('Sibaté')
       ? 'Sibaté'
       : 'Soacha',
   )
@@ -40,9 +41,15 @@ export default function PerfilPage() {
   const [nuevaPassword, setNuevaPassword] = useState('')
   const [confirmarPassword, setConfirmarPassword] = useState('')
   const [errorPassword, setErrorPassword] = useState<string | null>(null)
+  const [cambiandoPassword, setCambiandoPassword] = useState(false)
 
   useEffect(() => {
-    const hojas = ['/css/perfil.css', '/css/menu-cuenta.css', '/css/perfil-movil.css']
+    const base = import.meta.env.BASE_URL
+    const hojas = [
+      `${base}css/perfil.css`,
+      `${base}css/menu-cuenta.css`,
+      `${base}css/perfil-movil.css`,
+    ]
 
     const links = hojas.map((href) => {
       const link = document.createElement('link')
@@ -73,14 +80,6 @@ export default function PerfilPage() {
     return () => window.clearTimeout(timer)
   }, [mensajeExito])
 
-  if (!sesion) {
-    return <Navigate to="/login" replace />
-  }
-
-  if (sesion.rol === 'administrador') {
-    return <Navigate to="/admin" replace />
-  }
-
   const esProductor = sesion.rol === 'productor'
   const rutaInicio = esProductor ? '/productor' : '/consumidor'
 
@@ -98,6 +97,7 @@ export default function PerfilPage() {
 
     if (!resultado.exito) {
       setErrorPerfil(resultado.mensaje)
+      refrescarSesion()
       return
     }
 
@@ -120,21 +120,29 @@ export default function PerfilPage() {
 
   const manejarCambiarPassword = async (e: FormEvent) => {
     e.preventDefault()
+    if (cambiandoPassword) return
+
     setErrorPassword(null)
+    setCambiandoPassword(true)
 
-    const resultado = await AuthService.cambiarPassword(
-      passwordActual,
-      nuevaPassword,
-      confirmarPassword,
-    )
+    try {
+      const resultado = await AuthService.cambiarPassword(
+        passwordActual,
+        nuevaPassword,
+        confirmarPassword,
+      )
 
-    if (!resultado.exito) {
-      setErrorPassword(resultado.mensaje)
-      return
+      if (!resultado.exito) {
+        setErrorPassword(resultado.mensaje)
+        refrescarSesion()
+        return
+      }
+
+      setModalPasswordAbierto(false)
+      setMensajeExito(resultado.mensaje)
+    } finally {
+      setCambiandoPassword(false)
     }
-
-    setModalPasswordAbierto(false)
-    setMensajeExito(resultado.mensaje)
   }
 
   const manejarCerrarSesion = () => {
@@ -410,7 +418,9 @@ export default function PerfilPage() {
         <div
           className="password-modal"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setModalPasswordAbierto(false)
+            if (!cambiandoPassword && e.target === e.currentTarget) {
+              setModalPasswordAbierto(false)
+            }
           }}
         >
           <div
@@ -423,6 +433,7 @@ export default function PerfilPage() {
               className="password-close"
               type="button"
               aria-label="Cerrar"
+              disabled={cambiandoPassword}
               onClick={() => setModalPasswordAbierto(false)}
             >
               ×
@@ -437,6 +448,7 @@ export default function PerfilPage() {
                 <input
                   type="password"
                   autoComplete="current-password"
+                  disabled={cambiandoPassword}
                   value={passwordActual}
                   onChange={(e) => setPasswordActual(e.target.value)}
                 />
@@ -448,6 +460,7 @@ export default function PerfilPage() {
                   type="password"
                   minLength={6}
                   autoComplete="new-password"
+                  disabled={cambiandoPassword}
                   value={nuevaPassword}
                   onChange={(e) => setNuevaPassword(e.target.value)}
                 />
@@ -459,6 +472,7 @@ export default function PerfilPage() {
                   type="password"
                   minLength={6}
                   autoComplete="new-password"
+                  disabled={cambiandoPassword}
                   value={confirmarPassword}
                   onChange={(e) => setConfirmarPassword(e.target.value)}
                 />
@@ -470,12 +484,13 @@ export default function PerfilPage() {
                 <button
                   className="btn-outline"
                   type="button"
+                  disabled={cambiandoPassword}
                   onClick={() => setModalPasswordAbierto(false)}
                 >
                   Cancelar
                 </button>
-                <button className="btn-save" type="submit">
-                  Guardar contraseña
+                <button className="btn-save" type="submit" disabled={cambiandoPassword}>
+                  {cambiandoPassword ? 'Guardando...' : 'Guardar contraseña'}
                 </button>
               </div>
             </form>
@@ -484,4 +499,18 @@ export default function PerfilPage() {
       )}
     </>
   )
+}
+
+export default function PerfilPage() {
+  const { sesion } = useAuth()
+
+  if (!sesion) {
+    return <Navigate to="/login" replace />
+  }
+
+  if (sesion.rol === 'administrador') {
+    return <Navigate to="/admin" replace />
+  }
+
+  return <PerfilContenido key={sesion.id} sesion={sesion} />
 }

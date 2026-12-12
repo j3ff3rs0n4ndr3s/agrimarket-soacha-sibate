@@ -6,6 +6,7 @@ import {
   expect,
   beforeEach,
   afterEach,
+  vi,
 } from 'vitest'
 
 import { AuthService } from '../services/authService'
@@ -342,5 +343,205 @@ describe('AuthService - Validación de sesiones y bloqueos', () => {
     expect(
       AuthService.leerSesion(),
     ).toBeNull()
+  })
+  it('debe actualizar el perfil por ID sin afectar productos ni solicitudes de otro productor con el mismo nombre', () => {
+    const productorA: Usuario = {
+      id: 'productor-homonimo-01',
+      nombre: 'Carlos Mendoza',
+      email: 'carlos1@example.com',
+      municipio: 'Soacha',
+      rol: 'productor',
+      bloqueado: false,
+    }
+
+    const productorB: Usuario = {
+      id: 'productor-homonimo-02',
+      nombre: 'Carlos Mendoza',
+      email: 'carlos2@example.com',
+      municipio: 'Sibaté',
+      rol: 'productor',
+      bloqueado: false,
+    }
+
+    guardarUsuarios([consumidor, productorA, productorB])
+
+    localStorage.setItem(
+      'agrimarket_productos_publicados',
+      JSON.stringify([
+        {
+          id: 501,
+          nombre: 'Papa pastusa',
+          precio: 3000,
+          unidad: 'kg',
+          productor: 'Carlos Mendoza',
+          productorId: productorA.id,
+          categoria: 'tuberculos',
+          disponible: true,
+          imagen: 'assets/papa.jpg',
+          fecha: Date.now(),
+        },
+        {
+          id: 502,
+          nombre: 'Fresa fresca',
+          precio: 5000,
+          unidad: 'kg',
+          productor: 'Carlos Mendoza',
+          productorId: productorB.id,
+          categoria: 'frutas',
+          disponible: true,
+          imagen: 'assets/fresa.jpg',
+          fecha: Date.now(),
+        },
+      ]),
+    )
+
+    localStorage.setItem(
+      'agrimarket_solicitudes',
+      JSON.stringify([
+        {
+          id: 701,
+          productoId: 501,
+          producto: 'Papa pastusa',
+          productor: 'Carlos Mendoza',
+          productorId: productorA.id,
+          comprador: consumidor.nombre,
+          compradorId: consumidor.id,
+          cantidad: 2,
+          unidad: 'kg',
+          precioUnitario: 3000,
+          totalEstimado: 6000,
+          mensaje: '',
+          estado: 'Pendiente',
+          fecha: new Date().toISOString(),
+        },
+        {
+          id: 702,
+          productoId: 502,
+          producto: 'Fresa fresca',
+          productor: 'Carlos Mendoza',
+          productorId: productorB.id,
+          comprador: consumidor.nombre,
+          compradorId: consumidor.id,
+          cantidad: 1,
+          unidad: 'kg',
+          precioUnitario: 5000,
+          totalEstimado: 5000,
+          mensaje: '',
+          estado: 'Pendiente',
+          fecha: new Date().toISOString(),
+        },
+      ]),
+    )
+
+    activarSesion(productorA)
+
+    const resultado = AuthService.actualizarPerfil({
+      nombre: 'Carlos Alberto Mendoza',
+      email: '  CARLOS1@EXAMPLE.COM ',
+      telefono: '3101234567',
+      municipio: 'Sibaté',
+      extra: 'Cultivo de papa',
+    })
+
+    expect(resultado.exito).toBe(true)
+    expect(resultado.sesion?.email).toBe('carlos1@example.com')
+    expect(leerUsuarios()).toHaveLength(3)
+
+    const perfilActual = AuthService.obtenerPerfilActual()
+    expect(perfilActual?.id).toBe(productorA.id)
+    expect(perfilActual?.nombre).toBe('Carlos Alberto Mendoza')
+    expect(perfilActual?.telefono).toBe('3101234567')
+
+    const productos = JSON.parse(
+      localStorage.getItem('agrimarket_productos_publicados') || '[]',
+    ) as Array<{ id: number; productor: string }>
+
+    expect(productos.find((p) => p.id === 501)?.productor).toBe(
+      'Carlos Alberto Mendoza',
+    )
+    expect(productos.find((p) => p.id === 502)?.productor).toBe(
+      'Carlos Mendoza',
+    )
+
+    const solicitudes = JSON.parse(
+      localStorage.getItem('agrimarket_solicitudes') || '[]',
+    ) as Array<{ id: number; productor: string }>
+
+    expect(solicitudes.find((s) => s.id === 701)?.productor).toBe(
+      'Carlos Alberto Mendoza',
+    )
+    expect(solicitudes.find((s) => s.id === 702)?.productor).toBe(
+      'Carlos Mendoza',
+    )
+  })
+
+  it('debe rechazar correos duplicados y cuentas bloqueadas al actualizar perfil', () => {
+    guardarUsuarios([consumidor, productor])
+    activarSesion(productor)
+
+    const duplicado = AuthService.actualizarPerfil({
+      nombre: productor.nombre,
+      email: 'CONSUMIDOR@example.com',
+      municipio: 'Sibaté',
+    })
+
+    expect(duplicado.exito).toBe(false)
+
+    bloquearUsuario(productor.id)
+
+    const bloqueado = AuthService.actualizarPerfil({
+      nombre: 'Nuevo Nombre',
+      email: productor.email,
+      municipio: 'Sibaté',
+    })
+
+    expect(bloqueado.exito).toBe(false)
+    expect(AuthService.obtenerPerfilActual()).toBeNull()
+  })
+
+  it('debe actualizar la contraseña y evitar sobrescribir si la cuenta es bloqueada durante la operación', async () => {
+    const registro = await AuthService.registrar({
+      nombre: 'Productor Clave',
+      email: 'clave@example.com',
+      municipio: 'Soacha',
+      rol: 'productor',
+      password: 'Password123',
+    })
+
+    expect(registro.exito).toBe(true)
+    const idUsuario = registro.sesion!.id
+
+    const cambioOk = await AuthService.cambiarPassword(
+      'Password123',
+      'NuevaClave456',
+      'NuevaClave456',
+    )
+    expect(cambioOk.exito).toBe(true)
+
+    const originalDeriveBits = crypto.subtle.deriveBits.bind(crypto.subtle)
+    let llamadas = 0
+    const spy = vi
+      .spyOn(crypto.subtle, 'deriveBits')
+      .mockImplementation(async (...args) => {
+        llamadas += 1
+        if (llamadas === 2) {
+          bloquearUsuario(idUsuario)
+        }
+        return originalDeriveBits(...args)
+      })
+
+    const cambioBloqueado = await AuthService.cambiarPassword(
+      'NuevaClave456',
+      'OtraClave789',
+      'OtraClave789',
+    )
+
+    spy.mockRestore()
+
+    expect(cambioBloqueado.exito).toBe(false)
+    expect(
+      leerUsuarios().find((u) => u.id === idUsuario)?.bloqueado,
+    ).toBe(true)
+    expect(AuthService.leerSesion()).toBeNull()
   })
 })

@@ -692,4 +692,94 @@ describe('ProductService - Robustez del almacenamiento', () => {
 
     expect(ProductService.listarCatalogo()).toHaveLength(24)
   })
+  describe('ProductService - Propiedad estricta por productorId', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  afterEach(() => {
+    localStorage.clear()
+  })
+
+  it('debe filtrar productos propios por productorId aunque otro productor tenga el mismo nombre', () => {
+    localStorage.setItem(
+      'agrimarket_usuarios',
+      JSON.stringify([
+        {
+          id: 'prod-homonimo-1',
+          nombre: 'Laura Gómez',
+          email: 'laura1@example.com',
+          municipio: 'Soacha',
+          rol: 'productor',
+          bloqueado: false,
+        },
+        {
+          id: 'prod-homonimo-2',
+          nombre: 'Laura Gómez',
+          email: 'laura2@example.com',
+          municipio: 'Sibaté',
+          rol: 'productor',
+          bloqueado: false,
+        },
+      ]),
+    )
+
+    localStorage.setItem(
+      'agrimarket_productos_publicados',
+      JSON.stringify([
+        {
+          id: 901,
+          nombre: 'Tomate chonto',
+          precio: 3800,
+          unidad: 'kg',
+          productor: 'Laura Gómez',
+          productorId: 'prod-homonimo-1',
+          categoria: 'verduras',
+          disponible: true,
+          imagen: 'assets/tomate.jpg',
+          fecha: Date.now(),
+        },
+        {
+          id: 902,
+          nombre: 'Cebolla cabezona',
+          precio: 2900,
+          unidad: 'kg',
+          productor: 'Laura Gómez',
+          productorId: 'prod-homonimo-2',
+          categoria: 'verduras',
+          disponible: true,
+          imagen: 'assets/cebolla.jpg',
+          fecha: Date.now(),
+        },
+      ]),
+    )
+
+    localStorage.setItem(
+      'agrimarket_sesion',
+      JSON.stringify({
+        id: 'prod-homonimo-1',
+        nombre: 'Laura Gómez',
+        email: 'laura1@example.com',
+        municipio: 'Soacha',
+        rol: 'productor',
+        iniciadaEn: new Date().toISOString(),
+      }),
+    )
+
+    const propios = ProductService.listarMisProductos()
+    expect(propios).toHaveLength(1)
+    expect(propios[0].id).toBe(901)
+
+    const edicionAjena = ProductService.editarProducto(902, {
+      nombre: 'Cebolla alterada',
+      precio: 1000,
+      unidad: 'kg',
+      categoria: 'verduras',
+      disponible: true,
+      imagen: 'assets/cebolla.jpg',
+    })
+
+    expect(edicionAjena.exito).toBe(false)
+    expect(ProductService.obtenerEstadoModeracion(901)).toBe('publicado')
+  })
 })
