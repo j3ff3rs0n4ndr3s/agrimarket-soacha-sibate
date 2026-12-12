@@ -13,6 +13,7 @@ import ConsumidorPage from './pages/ConsumidorPage'
 import CatalogoPage from './pages/CatalogoPage'
 import ProductoPage from './pages/ProductoPage'
 import SolicitudCompraPage from './pages/SolicitudCompraPage'
+import ConfirmacionSolicitudPage from './pages/ConfirmacionSolicitudPage'
 import ProtectedRoute from './components/ProtectedRoute'
 
 function PendingPage({
@@ -121,7 +122,7 @@ export default function App() {
           path="/confirmacion-solicitud"
           element={
             <ProtectedRoute roles={['consumidor']}>
-              <PendingPage title="Confirmación de solicitud" />
+              <ConfirmacionSolicitudPage />
             </ProtectedRoute>
           }
         />
