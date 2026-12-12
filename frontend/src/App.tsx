@@ -9,6 +9,7 @@ import LogoutButton from './components/LogoutButton'
 import RegisterPage from './pages/RegisterPage'
 import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
+import ConsumidorPage from './pages/ConsumidorPage'
 import ProtectedRoute from './components/ProtectedRoute'
 
 function PendingPage({
@@ -77,17 +78,14 @@ export default function App() {
 
         {/* Módulo consumidor — Carlos */}
 
-        <Route
-          path="/consumidor"
-          element={
-            <ProtectedRoute roles={['consumidor']}>
-              <PendingPage
-  title="Panel del consumidor"
-  mostrarCerrarSesion
+    <Route
+  path="/consumidor"
+  element={
+    <ProtectedRoute roles={['consumidor']}>
+      <ConsumidorPage />
+    </ProtectedRoute>
+  }
 />
-            </ProtectedRoute>
-          }
-        />
 
         <Route
           path="/favoritos"
