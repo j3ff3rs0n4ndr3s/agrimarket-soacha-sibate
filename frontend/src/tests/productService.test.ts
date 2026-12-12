@@ -692,7 +692,9 @@ describe('ProductService - Robustez del almacenamiento', () => {
 
     expect(ProductService.listarCatalogo()).toHaveLength(24)
   })
-  describe('ProductService - Propiedad estricta por productorId', () => {
+})
+
+describe('ProductService - Propiedad estricta por productorId', () => {
   beforeEach(() => {
     localStorage.clear()
   })
