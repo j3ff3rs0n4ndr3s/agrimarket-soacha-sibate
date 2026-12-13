@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router'
 
 import Header from '../components/Header'
 import ConsumidorLayout from '../layouts/ConsumidorLayout'
+import FavoritoButton from '../components/FavoritoButton'
 import { useAuth } from '../hooks/useAuth'
 import { ProductService } from '../services/productService'
 import type { CategoriaProducto } from '../types/product'
@@ -71,6 +72,9 @@ const estilosCatalogo = `
   }
   body .catalog-shell .catalog-product-card .product-actions {
     grid-template-columns: minmax(0, 1fr);
+  }
+  body .catalog-shell .catalog-product-card .product-actions:has(.favorite-button) {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center;
   }
   body .catalog-shell .catalog-product-card .product-button {
     width: 100%;
@@ -407,6 +411,7 @@ function CatalogoContenido() {
                     <Link className="btn btn-primary product-button" to={`/producto?producto=${producto.id}`}>
                       Ver producto
                     </Link>
+                    <FavoritoButton producto={producto} />
                   </div>
                 </div>
               </article>

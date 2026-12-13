@@ -15,6 +15,8 @@ import ProductoPage from './pages/ProductoPage'
 import SolicitudCompraPage from './pages/SolicitudCompraPage'
 import ConfirmacionSolicitudPage from './pages/ConfirmacionSolicitudPage'
 import MisSolicitudesPage from './pages/MisSolicitudesPage'
+import CategoriasPage from './pages/CategoriasPage'
+import FavoritosPage from './pages/FavoritosPage'
 import ProtectedRoute from './components/ProtectedRoute'
 
 function PendingPage({
@@ -73,7 +75,7 @@ export default function App() {
 
         <Route
           path="/categorias"
-          element={<PendingPage title="Categorías" />}
+          element={<CategoriasPage />}
         />
 
               <Route
@@ -96,7 +98,7 @@ export default function App() {
           path="/favoritos"
           element={
             <ProtectedRoute roles={['consumidor']}>
-              <PendingPage title="Productos favoritos" />
+              <FavoritosPage />
             </ProtectedRoute>
           }
         />

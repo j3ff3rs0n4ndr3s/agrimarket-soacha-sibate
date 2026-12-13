@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 
 import Header from '../components/Header'
 import ConsumidorLayout from '../layouts/ConsumidorLayout'
+import FavoritoButton from '../components/FavoritoButton'
 import { useAuth } from '../hooks/useAuth'
 import { ProductService } from '../services/productService'
 import type { CategoriaProducto, Producto } from '../types/product'
@@ -222,6 +223,7 @@ function DetalleContenido({ producto }: { producto: Producto }) {
               {agotado ? 'Producto agotado' : 'Solicitar compra'}
             </button>
             <Link to="/catalogo" className="btn detail-back-button">Volver</Link>
+            <FavoritoButton producto={producto} />
           </div>
           {feedback && <p id="purchase-feedback" className="purchase-feedback" role="alert">{feedback}</p>}
         </section>

@@ -4,6 +4,7 @@ import type { FormEvent } from 'react'
 import { Link } from 'react-router'
 
 import ConsumidorLayout from '../layouts/ConsumidorLayout'
+import FavoritoButton from '../components/FavoritoButton'
 import { useAuth } from '../hooks/useAuth'
 import { ProductService } from '../services/productService'
 import type { CategoriaProducto } from '../types/product'
@@ -134,7 +135,7 @@ export default function ConsumidorPage() {
           <div className="section-heading">
             <h2>Categorías</h2>
 
-            <Link to="/catalogo">
+            <Link to="/categorias">
               Ver todas <span>→</span>
             </Link>
           </div>
@@ -247,6 +248,7 @@ export default function ConsumidorPage() {
                       >
                         Ver productos
                       </Link>
+                      <FavoritoButton producto={producto} />
                     </div>
                   </div>
                 </article>
