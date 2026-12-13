@@ -640,6 +640,62 @@ async function cambiarPassword(
   }
 }
 
+// ===============================
+// ADMINISTRACIÓN DE USUARIOS
+// ===============================
+
+function listarUsuariosAdmin(): Usuario[] {
+  return leerUsuarios();
+}
+
+function cambiarEstadoUsuario(
+  id: string,
+  bloqueado: boolean,
+): { exito: boolean; mensaje: string } {
+
+  const usuarios = leerUsuariosAlmacenados();
+
+  const indice = usuarios.findIndex(
+    (usuario) => usuario.id === id,
+  );
+
+  if (indice === -1) {
+    return {
+      exito: false,
+      mensaje: 'Usuario no encontrado.',
+    };
+  }
+
+  if (usuarios[indice].sistema === true) {
+    return {
+      exito: false,
+      mensaje: 'No se puede modificar una cuenta del sistema.',
+    };
+  }
+
+  usuarios[indice] = {
+    ...usuarios[indice],
+    bloqueado,
+  };
+
+  guardarUsuarios(usuarios);
+
+  return {
+    exito: true,
+    mensaje: bloqueado
+      ? 'Usuario bloqueado correctamente.'
+      : 'Usuario activado correctamente.',
+  };
+}
+
+function bloquearUsuario(id: string) {
+  return cambiarEstadoUsuario(id, true);
+}
+
+function activarUsuario(id: string) {
+  return cambiarEstadoUsuario(id, false);
+}
+
 export const AuthService = {
   asegurarAdministrador,
   leerUsuarios,
@@ -651,4 +707,10 @@ export const AuthService = {
   obtenerPerfilActual,
   actualizarPerfil,
   cambiarPassword,
-}
+
+  // Funciones administrativas
+  listarUsuariosAdmin,
+  cambiarEstadoUsuario,
+  bloquearUsuario,
+  activarUsuario,
+};

@@ -23,7 +23,7 @@ import MisSolicitudesPage from './pages/MisSolicitudesPage'
 import CategoriasPage from './pages/CategoriasPage'
 import FavoritosPage from './pages/FavoritosPage'
 import ProtectedRoute from './components/ProtectedRoute'
-
+import AdminPage from './pages/AdminPage'
 function PendingPage({
   title,
   mostrarCerrarSesion = false,
@@ -175,17 +175,14 @@ export default function App() {
 
         {/* Módulo administrador — Lina */}
 
-        <Route
-          path="/admin"
-          element={
-            <ProtectedRoute roles={['administrador']}>
-             <PendingPage
-  title="Panel administrativo"
-  mostrarCerrarSesion
+       <Route
+  path="/admin"
+  element={
+    <ProtectedRoute roles={['administrador']}>
+      <AdminPage />
+    </ProtectedRoute>
+  }
 />
-            </ProtectedRoute>
-          }
-        />
 
         {/* Pantallas compartidas */}
 
