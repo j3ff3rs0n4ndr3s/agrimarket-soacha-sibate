@@ -14,6 +14,14 @@ import SolicitudesRecibidasPage from './pages/SolicitudesRecibidasPage'
 import PerfilPage from './pages/PerfilPage'
 import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
+import ConsumidorPage from './pages/ConsumidorPage'
+import CatalogoPage from './pages/CatalogoPage'
+import ProductoPage from './pages/ProductoPage'
+import SolicitudCompraPage from './pages/SolicitudCompraPage'
+import ConfirmacionSolicitudPage from './pages/ConfirmacionSolicitudPage'
+import MisSolicitudesPage from './pages/MisSolicitudesPage'
+import CategoriasPage from './pages/CategoriasPage'
+import FavoritosPage from './pages/FavoritosPage'
 import ProtectedRoute from './components/ProtectedRoute'
 
 function PendingPage({
@@ -67,38 +75,35 @@ export default function App() {
 
         <Route
           path="/catalogo"
-          element={<PendingPage title="Catálogo de productos" />}
+          element={<CatalogoPage />}
         />
 
         <Route
           path="/categorias"
-          element={<PendingPage title="Categorías" />}
+          element={<CategoriasPage />}
         />
 
-        <Route
-          path="/producto"
-          element={<PendingPage title="Detalle del producto" />}
-        />
+              <Route
+        path="/producto"
+        element={<ProductoPage />}
+      />  
 
         {/* Módulo consumidor — Carlos */}
 
-        <Route
-          path="/consumidor"
-          element={
-            <ProtectedRoute roles={['consumidor']}>
-              <PendingPage
-  title="Panel del consumidor"
-  mostrarCerrarSesion
+    <Route
+  path="/consumidor"
+  element={
+    <ProtectedRoute roles={['consumidor']}>
+      <ConsumidorPage />
+    </ProtectedRoute>
+  }
 />
-            </ProtectedRoute>
-          }
-        />
 
         <Route
           path="/favoritos"
           element={
             <ProtectedRoute roles={['consumidor']}>
-              <PendingPage title="Productos favoritos" />
+              <FavoritosPage />
             </ProtectedRoute>
           }
         />
@@ -107,7 +112,7 @@ export default function App() {
           path="/solicitud-compra"
           element={
             <ProtectedRoute roles={['consumidor']}>
-              <PendingPage title="Solicitud de compra" />
+              <SolicitudCompraPage />
             </ProtectedRoute>
           }
         />
@@ -116,7 +121,7 @@ export default function App() {
           path="/solicitudes"
           element={
             <ProtectedRoute roles={['consumidor']}>
-              <PendingPage title="Mis solicitudes" />
+              <MisSolicitudesPage />
             </ProtectedRoute>
           }
         />
@@ -125,7 +130,7 @@ export default function App() {
           path="/confirmacion-solicitud"
           element={
             <ProtectedRoute roles={['consumidor']}>
-              <PendingPage title="Confirmación de solicitud" />
+              <ConfirmacionSolicitudPage />
             </ProtectedRoute>
           }
         />
