@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./AdminPage.css";
 import AdminUsersPage from "./AdminUsersPage";
 
@@ -24,17 +24,17 @@ const formatoCOP = (valor: number) =>
 export default function AdminPage() {
   const [seccion, setSeccion] = useState<Seccion>("dashboard");
 
-  const [productos, setProductos] = useState<ProductoAdministrado[]>([]);
-  const [solicitudes, setSolicitudes] = useState<Solicitud[]>([]);
+ const [productos, setProductos] = useState<ProductoAdministrado[]>(
+  () => ProductService.listarAdministrados()
+);
 
-  const [resumen, setResumen] = useState<ResumenSolicitudes>({
-    total: 0,
-    pendientes: 0,
-    aceptadas: 0,
-    rechazadas: 0,
-    canceladas: 0,
-    finalizadas: 0,
-  });
+const [solicitudes, setSolicitudes] = useState<Solicitud[]>(
+  () => RequestService.listarSolicitudesAdministradas()
+);
+
+const [resumen, setResumen] = useState<ResumenSolicitudes>(
+  () => RequestService.resumirSolicitudes()
+);
 
   const [mensaje, setMensaje] = useState("");
 
@@ -50,14 +50,6 @@ export default function AdminPage() {
     setResumen(RequestService.resumirSolicitudes());
   }
 
-  function cargarDatos() {
-    cargarProductos();
-    cargarSolicitudes();
-  }
-
-  useEffect(() => {
-    cargarDatos();
-  }, []);
 
   function cambiarSeccion(nuevaSeccion: Seccion) {
     setSeccion(nuevaSeccion);

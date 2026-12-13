@@ -1,20 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { AuthService } from '../services/authService';
 import type { Usuario } from '../types/auth';
 
 export default function AdminUsersPage() {
-  const [usuarios, setUsuarios] = useState<Usuario[]>([]);
+const [usuarios, setUsuarios] = useState<Usuario[]>(
+  () => AuthService.listarUsuariosAdmin()
+);
   const [busqueda, setBusqueda] = useState('');
 
   function cargarUsuarios() {
     setUsuarios(AuthService.listarUsuariosAdmin());
-  }
-
-  useEffect(() => {
-    cargarUsuarios();
-  }, []);
-
-  function cambiarEstado(usuario: Usuario) {
+  }function cambiarEstado(usuario: Usuario) {
     const resultado = usuario.bloqueado
       ? AuthService.activarUsuario(usuario.id)
       : AuthService.bloquearUsuario(usuario.id);
