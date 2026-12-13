@@ -645,6 +645,12 @@ async function cambiarPassword(
 // ===============================
 
 function listarUsuariosAdmin(): Usuario[] {
+  const sesion = leerSesion();
+
+  if (!sesion || sesion.rol !== 'administrador') {
+    return [];
+  }
+
   return leerUsuarios();
 }
 
@@ -652,6 +658,14 @@ function cambiarEstadoUsuario(
   id: string,
   bloqueado: boolean,
 ): { exito: boolean; mensaje: string } {
+    const sesion = leerSesion();
+
+  if (!sesion || sesion.rol !== 'administrador') {
+    return {
+      exito: false,
+      mensaje: 'No tienes permisos para realizar esta acción.',
+    };
+  }
 
   const usuarios = leerUsuariosAlmacenados();
 
