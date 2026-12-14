@@ -1,5 +1,5 @@
 import {
-  BrowserRouter,
+  HashRouter,
   Routes,
   Route,
   Link,
@@ -55,7 +55,7 @@ function PendingPage({
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
 
         {/* Rutas públicas */}
@@ -203,6 +203,6 @@ export default function App() {
         />
 
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
