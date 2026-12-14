@@ -27,9 +27,9 @@ export default function Header() {
 
         <Link to="/catalogo">Productos</Link>
 
-        <Link to="/catalogo#categorias">Categorías</Link>
+        <Link to="/categorias">Categorías</Link>
 
-        <a href="#sobre-nosotros">Sobre nosotros</a>
+<Link to="/sobre-nosotros">Sobre nosotros</Link>
       </nav>
 
       <div className="header-actions">
@@ -65,7 +65,7 @@ export default function Header() {
           <Link to="/" aria-current="page">Inicio</Link>
           <Link to="/catalogo">Productos</Link>
           <Link to="/categorias">Categorías</Link>
-          <a href="#beneficios">Sobre nosotros</a>
+          <Link to="/sobre-nosotros">Sobre nosotros</Link>
           <Link to="/login">Iniciar sesión</Link>
           <Link to="/registro">Registrarse</Link>
         </nav>

@@ -194,7 +194,28 @@ export default function App() {
          </ProtectedRoute>
        }
       />
+<Route
+  path="/sobre-nosotros"
+  element={
+    <main className="page-shell">
+      <h1>Sobre nosotros</h1>
 
+      <p>
+        AgriMarket conecta productores agrícolas locales
+        con consumidores de Soacha y Sibaté.
+      </p>
+
+      <p>
+        Promovemos el comercio directo, los precios justos
+        y el desarrollo sostenible de nuestra comunidad.
+      </p>
+
+      <Link className="btn btn-primary" to="/">
+        Volver al inicio
+      </Link>
+    </main>
+  }
+/>
         {/* Ruta no encontrada */}
 
         <Route
